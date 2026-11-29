@@ -1,0 +1,8 @@
+{
+  "category-shortcut:convert-current-note": [
+    {
+      "modifiers": ["Mod", "Alt"],
+      "key": "B"
+    }
+  ]
+}

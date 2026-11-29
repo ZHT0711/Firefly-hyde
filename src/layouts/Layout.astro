@@ -17,6 +17,7 @@ import {
 	analyticsConfig,
 	backgroundWallpaper,
 	expressiveCodeConfig,
+	musicPlayerConfig,
 	profileConfig,
 	siteConfig,
 } from "@/config";
@@ -34,6 +35,7 @@ import { url } from "@/utils/url-utils";
 import "@/styles/main.css";
 import "@/styles/variables.styl";
 import "@/styles/markdown-extend.styl";
+import "@/styles/firefly-lite.css";
 import "@rehype-callouts-theme";
 
 interface Props {
@@ -64,6 +66,9 @@ const shouldShowTopHighlight =
 	navbarTransparentMode === "full" || navbarTransparentMode === "semifull";
 
 const enableBanner = backgroundWallpaper.mode === "banner";
+const isMusicPage = /\/music\/?$/.test(Astro.url.pathname);
+const showMusicFeatures =
+	isMusicPage || musicPlayerConfig.showMiniPlayer || musicPlayerConfig.showInNavbar;
 
 let pageTitle: string;
 if (title) {
@@ -572,12 +577,12 @@ const siteLang = lang.replace("_", "-");
     <div id="progress-bar"></div>
     <ScrollProgressBar />
     <TitleChange />
-    <GlobalAudio />
+    {showMusicFeatures && <GlobalAudio />}
 
     <!-- 页面顶部渐变高光效果 - 只在full和semifull模式下显示 -->
     {shouldShowTopHighlight && <div class="top-gradient-highlight" />}
     <ConfigCarrier />
-    <MusicManager />
+    {showMusicFeatures && <MusicManager />}
     <slot />
 
 

@@ -47,6 +47,7 @@ const className = Astro.props.class;
 const processedImage = processCoverImageSync(image, entry.id);
 const apiUrls = getApiUrlList(image, entry.id);
 const hasCover =
+	siteConfig.postListLayout.showCover &&
 	processedImage !== undefined &&
 	processedImage !== null &&
 	processedImage !== "";

@@ -3,7 +3,6 @@ import Live2DWidget from "@components/features/Live2DWidget.astro";
 import SpineModel from "@components/features/SpineModel.astro";
 import Footer from "@components/layout/Footer.astro";
 import Navbar from "@components/layout/Navbar.astro";
-import SideBar from "@components/layout/SideBar.astro";
 import WelcomeToast from "@components/widget/WelcomeToast.astro"; //欢迎提示组件
 import type { MarkdownHeading } from "astro";
 import { Icon } from "astro-icon/components";
@@ -33,8 +32,6 @@ import { getBackgroundImages, isHomePage } from "@/utils/layout-utils";
 import {
 	generateGridClasses,
 	generateMainContentClasses,
-	generateRightSidebarClasses,
-	generateSidebarClasses,
 	getResponsiveSidebarConfig,
 	type ResponsiveSidebarConfig,
 } from "@/utils/responsive-utils";
@@ -212,11 +209,6 @@ const updatedGridConfig: ResponsiveSidebarConfig = {
 };
 
 const { gridCols } = generateGridClasses(updatedGridConfig);
-const sidebarClass = generateSidebarClasses(updatedGridConfig);
-const rightSidebarClass =
-	effectiveIsBothSidebars || sidebarLayoutConfig.position === "right"
-		? generateRightSidebarClasses(updatedGridConfig)
-		: "";
 const mainContentClass = generateMainContentClasses(updatedGridConfig);
 const staticBarClass = mainContentClass.replace("transition-main", "").trim();
 
@@ -872,13 +864,6 @@ const hasMultipleImages =
                 <>
                     {sidebarLayoutConfig.enable ? (
                         <div id="left-sidebar-wrapper" class="contents" data-hide-sidebar-on-post={hideSidebarOnPostPage ? "true" : "false"} style="contain: layout style paint;">
-                            {effectiveHasLeftComponents && (
-                                <SideBar
-                                    side={effectiveIsBothSidebars ? "left" : undefined}
-                                    class={sidebarClass}
-                                    headings={headings}
-                                />
-                            )}
                         </div>
                     ) : (
                         <div id="left-sidebar-wrapper" class="hidden"></div>
@@ -887,9 +872,6 @@ const hasMultipleImages =
                 </>
             ) : (
                 <div id="left-sidebar-dynamic" class="contents transition-swup-fade">
-                    {effectiveIsBothSidebars && effectiveHasLeftComponents && (
-						<SideBar side="left" class={sidebarClass} headings={headings}></SideBar>
-                    )}
                 </div>
             )}
                     
@@ -924,9 +906,6 @@ const hasMultipleImages =
                 <>
                     {sidebarLayoutConfig.enable ? (
                         <div id="right-sidebar-static" class="contents" data-hide-sidebar-on-post={hideSidebarOnPostPage ? "true" : "false"}>
-                            {(effectiveIsBothSidebars || sidebarLayoutConfig.position === "right") && effectiveHasRightComponents && (
-								<SideBar side="right" class={rightSidebarClass} headings={headings}></SideBar>
-                            )}
                         </div>
                     ) : (
                         <div id="right-sidebar-static" class="hidden"></div>
@@ -935,16 +914,6 @@ const hasMultipleImages =
                 </>
             ) : (
                 <div id="right-sidebar-dynamic" class="contents transition-swup-fade">
-                    {effectiveIsBothSidebars && effectiveHasRightComponents && (
-						<SideBar side="right" class={rightSidebarClass} headings={headings}></SideBar>
-                    )}
-                </div>
-            )}
-
-            {/* 移动端底部组件 - 768px及以下显示 */}
-            {sidebarLayoutConfig.mobileBottomComponents && sidebarLayoutConfig.mobileBottomComponents.length > 0 && (
-                <div id="mobile-bottom-sidebar" class="col-span-1 block md:hidden mt-4">
-					<SideBar side="bottom" headings={headings}></SideBar>
                 </div>
             )}
 

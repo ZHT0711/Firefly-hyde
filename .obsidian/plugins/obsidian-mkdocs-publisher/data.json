@@ -1,0 +1,133 @@
+{
+  "github": {
+    "user": "ZHT0711",
+    "repo": "Firefly-hyde",
+    "branch": "main",
+    "automaticallyMergePR": true,
+    "dryRun": {
+      "enable": false,
+      "folderName": "__enveloppe_verification"
+    },
+    "tokenSecret": "",
+    "api": {
+      "tiersForApi": "Github Free/Pro/Team (default)",
+      "hostname": ""
+    },
+    "workflow": {
+      "commitMessage": "publish: 更新 Obsidian 博客文章",
+      "name": ""
+    },
+    "otherRepo": [],
+    "verifiedRepo": false,
+    "rateLimit": 0
+  },
+  "upload": {
+    "behavior": "obsidian",
+    "defaultName": "",
+    "rootFolder": "",
+    "yamlFolderKey": "",
+    "frontmatterTitle": {
+      "enable": false,
+      "key": "title"
+    },
+    "replaceTitle": [],
+    "replacePath": [
+      {
+        "regex": "Notes/博客",
+        "replacement": "src/content/posts"
+      }
+    ],
+    "autoclean": {
+      "includeAttachments": false,
+      "enable": false,
+      "excluded": []
+    },
+    "folderNote": {
+      "enable": false,
+      "rename": "index.md",
+      "addTitle": {
+        "enable": false,
+        "key": "title"
+      }
+    },
+    "metadataExtractorPath": ""
+  },
+  "conversion": {
+    "hardbreak": false,
+    "dataview": false,
+    "censorText": [
+      {
+        "entry": "/\\/Firefly-hyde\\/public\\/blog-images\\//g",
+        "replace": "/Firefly-hyde/blog-images/",
+        "after": true,
+        "inCodeBlocks": false
+      },
+      {
+        "entry": "/(?<!!)\\[([^\\]]+)\\]\\(\\/Firefly-hyde\\/src\\/content\\/posts\\/[^)]+\\)/g",
+        "replace": "$1",
+        "after": true,
+        "inCodeBlocks": false
+      }
+    ],
+    "tags": {
+      "inline": false,
+      "exclude": [],
+      "fields": []
+    },
+    "links": {
+      "internal": true,
+      "unshared": false,
+      "wiki": true,
+      "wikiDisplayText": true,
+      "slugify": "disable",
+      "unlink": true,
+      "relativePath": false,
+      "textPrefix": "/Firefly-hyde/",
+      "slugifyAnchor": "disable"
+    }
+  },
+  "embed": {
+    "attachments": true,
+    "overrideAttachments": [],
+    "keySendFile": [
+      "image"
+    ],
+    "notes": false,
+    "folder": "public/blog-images",
+    "convertEmbedToLinks": "links",
+    "charConvert": "",
+    "unHandledObsidianExt": [],
+    "sendSimpleLinks": true,
+    "forcePush": true,
+    "useObsidianFolder": false
+  },
+  "plugin": {
+    "shareKey": "share",
+    "fileMenu": true,
+    "editorMenu": true,
+    "excludedFolder": [
+      "/^(?!Notes\\/博客\\/)/",
+      "/(^|\\/)[_.][^/]*(?:\\/|$)/"
+    ],
+    "copyLink": {
+      "enable": false,
+      "links": "",
+      "removePart": [],
+      "addCmd": false,
+      "transform": {
+        "toUri": true,
+        "slugify": "disable",
+        "applyRegex": []
+      }
+    },
+    "noticeError": true,
+    "displayModalRepoEditing": true,
+    "setFrontmatterKey": "Set",
+    "shareAll": {
+      "enable": false,
+      "excludedFileName": "_"
+    },
+    "dev": false,
+    "migrated": true
+  }
+}

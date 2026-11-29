@@ -1,69 +1,26 @@
 ---
-import ArchivePanel from "@components/controls/ArchivePanel.svelte";
-import I18nKey from "@i18n/i18nKey";
-import { i18n } from "@i18n/translation";
-import MainGridLayout from "@layouts/MainGridLayout.astro";
-import { getArchiveList } from "@/utils/content-utils";
+import MainGridLayout from "@/layouts/MainGridLayout.astro";
+import { getSortedPosts } from "@/utils/content-utils";
+import { formatDateToYYYYMMDD } from "@/utils/date-utils";
+import { getPostUrlBySlug } from "@/utils/url-utils";
 
-// 获取归档列表（posts + moments + bangumi + life）
-const archiveList = await getArchiveList();
-
-// 计算各类型数量
-const postsCount = archiveList.filter((item) => item.type === "post").length;
-const momentsCount = archiveList.filter(
-	(item) => item.type === "moment",
-).length;
-const bangumiCount = archiveList.filter(
-	(item) => item.type === "bangumi",
-).length;
-const lifeCount = archiveList.filter((item) => item.type === "life").length;
-const totalCount = postsCount + momentsCount + bangumiCount + lifeCount;
+const posts = await getSortedPosts();
 ---
 
-<MainGridLayout title={i18n(I18nKey.archive)}>
-      <!-- 统计信息 -->
-    <div class="card-base px-8 py-6 mb-6">
-        <div class="flex flex-wrap gap-6 justify-center text-center">
-            <div class="flex flex-col">
-                <span class="text-3xl font-bold text-amber-500">{postsCount}</span>
-                <span class="text-sm text-30 mt-1">{i18n(I18nKey.postList)}</span>
-            </div>
-            <div class="w-px bg-neutral-200 dark:bg-neutral-700"></div>
-            <div class="flex flex-col">
-                <span class="text-3xl font-bold text-(--primary)">{momentsCount}</span>
-                <span class="text-sm text-30 mt-1">{i18n(I18nKey.moments)}</span>
-            </div>
-            <div class="w-px bg-neutral-200 dark:bg-neutral-700"></div>
-            <div class="flex flex-col">
-                <span class="text-3xl font-bold text-red-500 dark:text-red-400">{bangumiCount}</span>
-                <span class="text-sm text-30 mt-1">{i18n(I18nKey.bangumi)}</span>
-            </div>
-            <div class="w-px bg-neutral-200 dark:bg-neutral-700"></div>
-            <div class="flex flex-col">
-                <span class="text-3xl font-bold text-emerald-600 dark:text-emerald-400">{lifeCount}</span>
-                <span class="text-sm text-30 mt-1">生活</span>
-            </div>
-            <div class="w-px bg-neutral-200 dark:bg-neutral-700"></div>
-            <div class="flex flex-col">
-                <span class="text-3xl font-bold text-(--primary)">{totalCount}</span>
-                <span class="text-sm text-30 mt-1">总计</span>
-            </div>
-        </div>
-    </div>
-  <ArchivePanel sortedPosts={archiveList} client:only="svelte" />
-  <script is:inline>
-    (function() {
-      var p = new URLSearchParams(location.search);
-      var cat = p.get("category") || "";
-      var tag = p.get("tag") || "";
-      var unc = p.get("uncategorized");
-      var t = cat || (unc ? "未分类" : "") || (tag ? "#" + tag : "");
-      if (t) {
-        requestAnimationFrame(function() {
-          var el = document.querySelector(".banner-page-title-text");
-          if (el) el.textContent = t;
-        });
-      }
-    })();
-  </script>
+<MainGridLayout title="文章" description="文章归档">
+	<section class="editorial-archive" aria-labelledby="archive-title">
+		<h1 id="archive-title">文章</h1>
+		<ol>
+			{posts.map((post) => (
+				<li>
+					<a href={getPostUrlBySlug(post.id)}>
+						<span class="editorial-archive-title">{post.data.title}</span>
+						<time datetime={post.data.published.toISOString()}>
+							{formatDateToYYYYMMDD(post.data.published)}
+						</time>
+					</a>
+				</li>
+			))}
+		</ol>
+	</section>
 </MainGridLayout>

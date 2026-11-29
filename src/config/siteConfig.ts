@@ -6,10 +6,10 @@ const SITE_LANG = "zh_CN";
 
 export const siteConfig: SiteConfig = {
 	// 站点标题
-	title: "SKOWOSYのCODING SPACE",
+	title: "SKOWOSY",
 
 	// 站点副标题
-	subtitle: "A NORMAL CODING LOVER !",
+	subtitle: "",
 
 	// 站点 URL（部署后如果换了域名，记得同步修改这里）
 	site_url: "https://zht0711.github.io/Firefly-hyde",
@@ -37,24 +37,24 @@ export const siteConfig: SiteConfig = {
 	// 主题色
 	themeColor: {
 		// 主题色的默认色相，范围从 0 到 360。例如：红色：0，青色：200，蓝绿色：250，粉色：345
-		hue: 270,
+		hue: 210,
 		// 是否对访问者隐藏主题色选择器
-		fixed: false,
+		fixed: true,
 		// 默认模式："light" 亮色，"dark" 暗色，"system" 跟随系统
-		defaultMode: "system",
+		defaultMode: "light",
 	},
 
 	// 页面整体宽度（单位：rem）
 	// 数值越大可以让页面内容区域更宽
 	// 在使用单侧栏边栏时，建议调低一些宽度以获得更好的视觉效果。
-	pageWidth: 105,
+	pageWidth: 60,
 
 	// 网站Card样式配置
 	card: {
 		// 是否开启卡片边框和阴影，开启后让网站更有立体感
-		border: true,
+		border: false,
 		// 是否让卡片风格跟随主题色相
-		followTheme: true,
+		followTheme: false,
 	},
 
 	// Favicon 配置
@@ -78,14 +78,14 @@ export const siteConfig: SiteConfig = {
 		// 3. 本地图片（src目录，自动优化但会增加构建时间）: { type: "image", value: "assets/images/logo.webp", alt: "Logo" }
 		// 4. 网络图片: { type: "url", value: "https://example.com/logo.png", alt: "Logo" }
 		logo: {
-			type: "image",
-			value: "assets/images/logo.webp",
-			alt: "🍀",
+			type: "icon",
+			value: "",
+			alt: "",
 		},
 		// 导航栏标题
-		title: "SKOWOSY",
+		title: "skowosy",
 		// 全宽导航栏，导航栏是否占满屏幕宽度
-		widthFull: true,
+		widthFull: false,
 		// 导航菜单对齐方式，left：左对齐，center：居中
 		menuAlign: "center",
 		// 导航栏图标和标题是否跟随主题色
@@ -104,28 +104,16 @@ export const siteConfig: SiteConfig = {
 	// 页面开关配置 - 控制特定页面的访问权限，设为false会返回404并自动隐藏对应的导航栏菜单项
 	pages: {
 		// 友链页面开关
-		friends: true,
-		// 打赏页面开关
-		// 已关闭：原来是主题作者的收款码，配置你自己的收款码后再开启
+		friends: false,
 		sponsor: false,
-		// 留言板页面开关，需要配置评论系统
-		guestbook: true,
-		// 番组计划页面开关，含追番、游戏、书籍和音乐
-		// 已关闭：原配置是主题作者的 Bangumi UID，配置你自己的 UID 后再开启
+		guestbook: false,
 		bangumi: false,
-		// 相册页面开关
-		gallery: true,
-		// 设备页面开关
-		devices: true,
-		// 日记页面开关
-		diary: true,
-		// 项目页面开关
-		projects: true,
-		// 时间线页面开关
-		timeline: true,
-		// 技能页面开关
-		skills: true,
-		// 追番页面开关（配置好你自己的 Bangumi/Bilibili UID 后再开启）
+		gallery: false,
+		devices: false,
+		diary: false,
+		projects: false,
+		timeline: false,
+		skills: false,
 		anime: false,
 	},
 	// 日记页面配置
@@ -143,7 +131,7 @@ export const siteConfig: SiteConfig = {
 	},
 
 	// 分类导航栏开关，在首页和归档页顶部显示分类快捷导航
-	categoryBar: true,
+	categoryBar: false,
 
 	// 归档页是否折叠非最新年份文章，禁用后默认展开全部年份
 	foldArticle: true,
@@ -151,19 +139,19 @@ export const siteConfig: SiteConfig = {
 	// 文章列表布局配置
 	postListLayout: {
 		// 默认布局模式："list" 列表模式（单列布局），"grid" 网格模式（多列布局）
-		defaultMode: "grid",
+		defaultMode: "list",
 		// 移动端默认布局模式，不设置则跟随 defaultMode
-		mobileDefaultMode: "grid",
+		mobileDefaultMode: "list",
 		// 是否在文章列表中显示标签
-		showTags: true,
+		showTags: false,
 		// 文章简介显示行数，设为 0 则不截断
 		descriptionLines: 2,
 		// 是否允许用户切换布局
-		allowSwitch: true,
+		allowSwitch: false,
 		// 是否允许用户切换文章封面图显示
-		allowCoverSwitch: true,
+		allowCoverSwitch: false,
 		// 默认是否显示文章封面图
-		showCover: true,
+		showCover: false,
 		// 网格布局配置，仅在 defaultMode 为 "grid" 或允许切换布局时生效
 		grid: {
 			// 是否开启瀑布流布局，同时有封面图和无封面图的混合文章推荐开启
@@ -184,11 +172,11 @@ export const siteConfig: SiteConfig = {
 			enablePythonMarkdownAdmonitions: false,
 		},
 		// 文章页底部的"上次编辑时间"卡片开关
-		showLastModified: true,
+		showLastModified: false,
 		// 文章过期阈值（天数），超过此天数才显示"上次编辑"卡片
 		outdatedThreshold: 30,
 		// 是否开启分享海报生成功能
-		sharePoster: true,
+		sharePoster: false,
 		// OpenGraph图片功能，注意开启后要渲染很长时间，不建议本地调试的时候开启
 		generateOgImages: false,
 	},

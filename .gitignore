@@ -36,9 +36,20 @@ Firefly-docs/
 
 cache/
 package/
+# Track only shareable Obsidian settings; never publish workspace or plugin credentials.
 .obsidian/
+!.obsidian/
+.obsidian/*
+!.obsidian/app.json
+!.obsidian/appearance.json
+!.obsidian/community-plugins.json
+!.obsidian/core-plugins.json
+!.obsidian/daily-notes.json
+!.obsidian/hotkeys.json
+!.obsidian/templates.json
+!.obsidian/plugins/
+.obsidian/plugins/*
+!.obsidian/plugins/obsidian-mkdocs-publisher/
+!.obsidian/plugins/obsidian-mkdocs-publisher/data.json
 .edgeone/
 scripts/fill-descriptions.ts
-# obsidian 同步日志
-scripts/sync.log
-scripts/.obsidian-sync-manifest.json
