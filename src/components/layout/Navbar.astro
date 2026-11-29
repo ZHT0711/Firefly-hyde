@@ -62,7 +62,6 @@ function filterLinks(link: NavBarLink): NavBarLink | null {
 let links: NavBarLink[] = navBarConfig.links
 	.map(filterLinks)
 	.filter((link): link is NavBarLink => link !== null);
-
 ---
 <div id="navbar" class="z-50" style={`--navbar-glass-blur: ${navbarBlur}px;`} data-transparent-mode={navbarTransparentMode} data-enable-blur={String(navbarEnableBlur)} data-is-home={isHomePageCheck} data-full-width={navbarWidthFull}>
     <div class:list={[

@@ -68,7 +68,9 @@ const shouldShowTopHighlight =
 const enableBanner = backgroundWallpaper.mode === "banner";
 const isMusicPage = /\/music\/?$/.test(Astro.url.pathname);
 const showMusicFeatures =
-	isMusicPage || musicPlayerConfig.showMiniPlayer || musicPlayerConfig.showInNavbar;
+	isMusicPage ||
+	musicPlayerConfig.showMiniPlayer ||
+	musicPlayerConfig.showInNavbar;
 
 let pageTitle: string;
 if (title) {

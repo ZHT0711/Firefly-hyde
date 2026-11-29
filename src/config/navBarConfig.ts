@@ -1,4 +1,8 @@
-import type { NavBarConfig, NavBarLink, NavBarSearchConfig } from "../types/navBarConfig";
+import type {
+	NavBarConfig,
+	NavBarLink,
+	NavBarSearchConfig,
+} from "../types/navBarConfig";
 import { NavBarSearchMethod } from "../types/navBarConfig";
 
 export const navBarSearchConfig: NavBarSearchConfig = {
