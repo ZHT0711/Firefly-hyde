@@ -1,0 +1,117 @@
+---
+// ANSI Shadow lettering, matching the style of the Neovim dashboard.
+const letters = {
+	s: ["███████╗", "██╔════╝", "███████╗", "╚════██║", "███████║", "╚══════╝"],
+	k: ["██╗  ██╗", "██║ ██╔╝", "█████╔╝ ", "██╔═██╗ ", "██║  ██╗", "╚═╝  ╚═╝"],
+	o: [
+		" ██████╗ ",
+		"██╔═══██╗",
+		"██║   ██║",
+		"██║   ██║",
+		"╚██████╔╝",
+		" ╚═════╝ ",
+	],
+	w: [
+		"██╗    ██╗",
+		"██║    ██║",
+		"██║ █╗ ██║",
+		"██║███╗██║",
+		"╚███╔███╔╝",
+		" ╚══╝╚══╝ ",
+	],
+	y: [
+		"██╗   ██╗",
+		"╚██╗ ██╔╝",
+		" ╚████╔╝ ",
+		"  ╚██╔╝  ",
+		"   ██║   ",
+		"   ╚═╝   ",
+	],
+};
+const name = [
+	letters.s,
+	letters.k,
+	letters.o,
+	letters.w,
+	letters.o,
+	letters.s,
+	letters.y,
+];
+const wordmark = Array.from({ length: 6 }, (_, row) =>
+	name.map((letter) => letter[row]).join(" "),
+).join("\n");
+---
+
+<header class="home-intro" aria-labelledby="home-name">
+  <h1 id="home-name" class="sr-only">skowosy</h1>
+  <p class="home-prompt" aria-hidden="true"><span>~</span> $ whoami</p>
+  <pre class="home-wordmark" aria-hidden="true">{wordmark}</pre>
+  <div class="home-signature">
+    <p>代码、学术与生活的片段。</p>
+    <span aria-hidden="true">sk.</span>
+  </div>
+</header>
+
+<style>
+  .home-intro {
+    container-type: inline-size;
+    min-width: 0;
+    padding-block: 0.75rem 1.5rem;
+    border-bottom: 1px solid var(--line-divider);
+  }
+
+  .home-prompt {
+    margin: 0;
+    color: var(--content-meta);
+    font-family: var(--font-editorial-mono);
+    font-size: 0.75rem;
+    line-height: 1.5;
+  }
+
+  .home-prompt span {
+    color: var(--primary);
+  }
+
+  .home-wordmark {
+    width: fit-content;
+    max-width: 100%;
+    margin: 1.5rem 0;
+    padding: 0;
+    color: var(--deep-text);
+    background: transparent;
+    font-family: var(--font-editorial-mono);
+    font-size: clamp(5px, 2.25vw, 14px);
+    font-weight: 400;
+    font-style: normal;
+    font-variant-ligatures: none;
+    letter-spacing: 0;
+    line-height: 1;
+    white-space: pre;
+  }
+
+  @supports (font-size: 1cqi) {
+    .home-wordmark {
+      font-size: min(2.25cqi, 14px);
+    }
+  }
+
+  .home-signature {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1rem;
+    color: var(--content-meta);
+  }
+
+  .home-signature p {
+    margin: 0;
+    font-size: 0.8rem;
+    letter-spacing: 0.05em;
+  }
+
+  .home-signature > span {
+    color: var(--deep-text);
+    font-family: var(--font-editorial-mono);
+    font-size: 0.85rem;
+  }
+</style>

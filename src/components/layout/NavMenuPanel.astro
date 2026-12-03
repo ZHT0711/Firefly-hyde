@@ -73,6 +73,10 @@ const processedLinks = Astro.props.links;
 <style>
     @reference "../../styles/main.css";
 
+    #nav-menu-panel {
+        width: min(14rem, calc(100vw - 2rem));
+    }
+
     .mobile-submenu {
         @apply max-h-0 overflow-hidden transition-all duration-300 ease-in-out;
     }

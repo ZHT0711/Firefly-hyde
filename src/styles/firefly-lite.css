@@ -54,7 +54,7 @@ body {
   backdrop-filter: none !important;
 }
 
-#navbar > div > div {
+#navbar .navbar-inner {
   width: min(100%, 50rem) !important;
   max-width: 50rem !important;
   grid-template-columns: 1fr auto 1fr;
@@ -88,7 +88,7 @@ body {
   color: var(--primary) !important;
 }
 
-#navbar > div > div > :last-child {
+#navbar .navbar-inner > :last-child {
   justify-self: end;
 }
 
@@ -369,11 +369,11 @@ body {
 }
 
 @media (max-width: 1023px) {
-  #navbar > div > div {
+  #navbar .navbar-inner {
     grid-template-columns: 1fr auto;
   }
 
-  #navbar > div > div > div:nth-child(2) {
+  #navbar .navbar-inner > div:nth-child(2) {
     display: none !important;
   }
 
