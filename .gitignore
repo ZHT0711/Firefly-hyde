@@ -53,3 +53,7 @@ package/
 !.obsidian/plugins/obsidian-mkdocs-publisher/data.json
 .edgeone/
 scripts/fill-descriptions.ts
+
+# local browser test artifacts
+test-results/
+playwright-report/

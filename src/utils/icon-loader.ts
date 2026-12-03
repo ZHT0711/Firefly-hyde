@@ -257,8 +257,43 @@ class IconLoader {
 export const iconLoader = IconLoader.getInstance();
 
 // 导出便捷函数
-export const initIconLoader = (options?: IconifyLoadOptions) =>
-	iconLoader.loadIconify(options);
+let iconObserver: MutationObserver | undefined;
+
+// Inline SVGs do not need Iconify. Observe once so dynamically inserted custom
+// icons (including Swup navigation) still trigger the existing retrying loader.
+export function initIconLoader(options?: IconifyLoadOptions): Promise<void> {
+	if (document.querySelector("iconify-icon")) {
+		iconObserver?.disconnect();
+		iconObserver = undefined;
+		return iconLoader.loadIconify(options);
+	}
+	if (!iconObserver) {
+		iconObserver = new MutationObserver((records) => {
+			const hasIcon = records.some((record) =>
+				[...record.addedNodes].some(
+					(node) =>
+						node instanceof Element &&
+						(node.matches("iconify-icon") ||
+							node.querySelector("iconify-icon")),
+				),
+			);
+			if (hasIcon) {
+				iconObserver?.disconnect();
+				iconObserver = undefined;
+				iconLoader
+					.loadIconify(options)
+					.catch((error) =>
+						console.warn("Dynamic icon loading failed:", error),
+					);
+			}
+		});
+		iconObserver.observe(document.documentElement, {
+			childList: true,
+			subtree: true,
+		});
+	}
+	return Promise.resolve();
+}
 export const loadIconify = (options?: IconifyLoadOptions) =>
 	iconLoader.loadIconify(options);
 export const preloadIcons = (icons: string[]) => iconLoader.preloadIcons(icons);

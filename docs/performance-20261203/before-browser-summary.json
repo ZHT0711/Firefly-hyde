@@ -1,0 +1,37 @@
+{
+	"label": "before-valid-summary",
+	"provenance": "Valid measurements recorded earlier in this session. Raw baseline runs were not persisted before compaction; this file reconstructs only the recorded summary, not individual samples.",
+	"settings": {
+		"widths": [1365, 390],
+		"height": 900,
+		"samplesPerWidth": 5,
+		"cpuThrottle": 4,
+		"latency": 40,
+		"downloadThroughput": 1600000,
+		"uploadThroughput": 750000
+	},
+	"readiness": "load + complete + no SSR islands + window.swup + networkidle",
+	"common": {
+		"jsBytes": 313333,
+		"cssBytes": 293706,
+		"requests": 36,
+		"iconifyRequests": 1,
+		"pagefindModuleRequests": 2
+	},
+	"summary": [
+		{
+			"width": 1365,
+			"lcp": 548,
+			"dcl": 2489.9
+		},
+		{
+			"width": 390,
+			"lcp": 364,
+			"dcl": 2255.9
+		}
+	],
+	"limitations": [
+		"No paired/interleaved control and no baseline raw sample variance available.",
+		"Earlier incomplete samples with DCL=0 were invalid and excluded."
+	]
+}

@@ -1,2 +1,5 @@
 *.js linguist-language=astro
 * text=auto eol=lf
+
+# Preserve raw verification logs byte-for-byte so recorded SHA-256 hashes remain valid.
+docs/performance-20261203/*.log -text -whitespace

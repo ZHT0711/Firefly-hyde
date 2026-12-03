@@ -1,10 +1,29 @@
 ---
-import "@fancyapps/ui/dist/fancybox/fancybox.css";
-import "@/styles/fancybox-custom.css";
 // Fancybox 管理器组件
 ---
 
 <script>
+  import stylesheetUrl from "@/styles/fancybox.css?url";
+
+  let stylesReady: Promise<void> | undefined;
+  function loadStyles(): Promise<void> {
+    if (stylesReady) return stylesReady;
+    const link = document.createElement("link");
+    link.rel = "stylesheet";
+    link.href = stylesheetUrl;
+    link.dataset.fireflyFancybox = "";
+    stylesReady = new Promise<void>((resolve, reject) => {
+      link.onload = () => resolve();
+      link.onerror = () => {
+        link.remove();
+        stylesReady = undefined;
+        reject(new Error("Fancybox stylesheet failed to load"));
+      };
+      document.head.appendChild(link);
+    });
+    return stylesReady;
+  }
+
   let Fancybox: any;
   const IMG_SELECTOR = ".custom-md img, #post-cover img, .moment-images img";
   const LINK_SELECTOR = ".moment-images a[data-fancybox], [data-fancybox]:not(.moment-images a)";
@@ -143,9 +162,15 @@ import "@/styles/fancybox-custom.css";
   async function setup() {
     if (!document.querySelector(IMG_SELECTOR) && !document.querySelector(LINK_SELECTOR)) return;
 
-    if (!Fancybox) {
-      const mod = await import("@fancyapps/ui");
+    try {
+      const [mod] = await Promise.all([
+        import("@fancyapps/ui"),
+        loadStyles(),
+      ]);
       Fancybox = mod.Fancybox;
+    } catch (error) {
+      console.debug("[Fancybox] Loading failed:", error);
+      return;
     }
 
     const commonOptions = getCommonOptions();

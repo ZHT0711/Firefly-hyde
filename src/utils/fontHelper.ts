@@ -20,6 +20,7 @@ export function collectUsedFontCssVars(
 	config: FontSelectionConfig,
 ): Set<string> {
 	const used = new Set<string>();
+	if (!config.enable) return used;
 
 	const sel = config.selected;
 	if (Array.isArray(sel)) {
@@ -51,18 +52,28 @@ export function collectUsedFontCssVars(
  * @returns 转换后的访问路径，或 null 表示无法转换
  */
 export function toPublicPath(rawSrc: string): string | null {
-	// 已是绝对路径（包括 /public/ 前缀的路径，去掉 /public 前缀）
-	if (rawSrc.startsWith("/")) {
-		const match = rawSrc.match(/^\/public\/(.+)$/);
-		return match ? `/${match[1]}` : rawSrc;
+	const normalized = rawSrc.replaceAll("\\", "/");
+	if (normalized.startsWith("//")) return null;
+	const publicMatch = normalized.match(/^(?:\.\/|\/)?public\/(.+)$/);
+	const candidate = publicMatch
+		? `/${publicMatch[1]}`
+		: normalized.startsWith("/")
+			? normalized
+			: null;
+	if (!candidate) return null;
+	try {
+		const decoded = decodeURIComponent(candidate).replaceAll("\\", "/");
+		if (
+			/[?#:]/.test(decoded) ||
+			[...decoded].some((char) => char.charCodeAt(0) < 32) ||
+			decoded
+				.split("/")
+				.slice(1)
+				.some((part) => !part || part === "." || part === "..")
+		)
+			return null;
+		return candidate;
+	} catch {
+		return null;
 	}
-
-	// 匹配 public/ 前缀的各种写法
-	const match = rawSrc.match(/^\.?\/?public\/(.+)$/);
-	if (match) {
-		return `/${match[1]}`;
-	}
-
-	// 相对路径且不含 public/ 前缀，无法安全转换
-	return null;
 }

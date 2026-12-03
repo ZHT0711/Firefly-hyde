@@ -1,0 +1,26 @@
+
+Running 1 test using 1 worker
+
+  x  1 tests\browser\lightbox-styles.spec.ts:43:1 › lightbox CSS stays lazy and survives Swup navigation and history (1.1s)
+
+
+  1) tests\browser\lightbox-styles.spec.ts:43:1 › lightbox CSS stays lazy and survives Swup navigation and history 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: false
+    Received: true
+
+      56 | 		}),
+      57 | 	);
+    > 58 | 	expect(containsLightboxRules).toBe(false);
+         | 	                              ^
+      59 | 	await insertImage(page);
+      60 | 	await expectStyledLightbox(page);
+      61 | 	const stylesheet = page.locator("link[data-firefly-fancybox]");
+        at E:\Firefly-hyde\tests\browser\lightbox-styles.spec.ts:58:32
+
+    Error Context: test-results\lightbox-styles-lightbox-C-bf570-Swup-navigation-and-history\error-context.md
+
+  1 failed
+    tests\browser\lightbox-styles.spec.ts:43:1 › lightbox CSS stays lazy and survives Swup navigation and history 

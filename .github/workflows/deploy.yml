@@ -37,6 +37,9 @@ jobs:
       - name: Install dependencies
         run: pnpm install --no-frozen-lockfile
       
+      - name: Check and run property regressions
+        run: pnpm check:tests && pnpm test
+
       - name: Build site
         run: pnpm run build
 

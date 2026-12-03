@@ -1,0 +1,84 @@
+
+> firefly@6.13.5 check E:\Firefly-hyde
+> astro check
+
+[2m17:47:17[22m [34m[content][39m Syncing content
+[2m17:47:17[22m [34m[content][39m Synced content
+[2m17:47:17[22m [34m[types][39m Generated [2m1.91s[22m
+[2m17:47:17[22m [34m[check][39m Getting diagnostics for Astro files in E:\Firefly-hyde...
+[96msrc/components/moments/MomentCard.astro[0m:[93m16[0m:[93m52[0m - [93mwarning[0m[90m ts(6133): [0m'device' is declared but its value is never read.
+
+[7m16[0m const { author, avatar, published, tags, location, device, pinned } =
+[7m  [0m [93m                                                   ~~~~~~[0m
+[96msrc/components/moments/MomentCard.astro[0m:[93m49[0m:[93m19[0m - [93mwarning[0m[90m ts(6133): [0m'src' is declared but its value is never read.
+
+[7m49[0m     onerror="this.src='data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22%23999%22><circle cx=%2212%22 cy=%228%22 r=%224%22/><path d=%22M20 21a8 8 0 1 0-16 0%22/></svg>'"
+[7m  [0m [93m                  ~~~[0m
+[96msrc/components/moments/MomentCard.astro[0m:[93m572[0m:[93m37[0m - [93mwarning[0m[90m ts(6133): [0m'idx' is declared but its value is never read.
+
+[7m572[0m    images.slice(0, 9).forEach((img, idx) => {
+[7m   [0m [93m                                    ~~~[0m
+
+[96msrc/components/moments/MomentsCover.astro[0m:[93m43[0m:[93m23[0m - [93mwarning[0m[90m ts(6133): [0m'src' is declared but its value is never read.
+
+[7m43[0m         onerror="this.src='data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22%23999%22><circle cx=%2212%22 cy=%228%22 r=%224%22/><path d=%22M20 21a8 8 0 1 0-16 0%22/></svg>'"
+[7m  [0m [93m                      ~~~[0m
+
+[96msrc/components/widgets/GlobalAudio.astro[0m:[93m1619[0m:[93m56[0m - [93mwarning[0m[90m ts(6133): [0m'wIdx' is declared but its value is never read.
+
+[7m1619[0m                      let wordHtml = line.words.map((w, wIdx) => {
+[7m    [0m [93m                                                       ~~~~[0m
+
+[96msrc/pages/admin/moments.astro[0m:[93m751[0m:[93m14[0m - [93mwarning[0m[90m ts(6133): [0m'deleteMoment' is declared but its value is never read.
+
+[7m751[0m     function deleteMoment(id) {
+[7m   [0m [93m             ~~~~~~~~~~~~[0m
+[96msrc/pages/admin/moments.astro[0m:[93m646[0m:[93m14[0m - [93mwarning[0m[90m ts(6133): [0m'editMoment' is declared but its value is never read.
+
+[7m646[0m     function editMoment(id) {
+[7m   [0m [93m             ~~~~~~~~~~[0m
+[96msrc/pages/admin/moments.astro[0m:[93m482[0m:[93m14[0m - [93mwarning[0m[90m ts(6133): [0m'removeImage' is declared but its value is never read.
+
+[7m482[0m     function removeImage(i) {
+[7m   [0m [93m             ~~~~~~~~~~~[0m
+
+[96msrc/pages/admin/notebooks.astro[0m:[93m713[0m:[93m14[0m - [93mwarning[0m[90m ts(6133): [0m'deleteEntry' is declared but its value is never read.
+
+[7m713[0m     function deleteEntry(id) {
+[7m   [0m [93m             ~~~~~~~~~~~[0m
+[96msrc/pages/admin/notebooks.astro[0m:[93m649[0m:[93m24[0m - [93mwarning[0m[90m ts(80006): [0mThis may be converted to an async function.
+
+[7m649[0m         fetchGist.then(function(gist) {
+[7m   [0m [93m                       ~~~~~~~~[0m
+[96msrc/pages/admin/notebooks.astro[0m:[93m606[0m:[93m14[0m - [93mwarning[0m[90m ts(6133): [0m'editEntry' is declared but its value is never read.
+
+[7m606[0m     function editEntry(id) {
+[7m   [0m [93m             ~~~~~~~~~[0m
+[96msrc/pages/admin/notebooks.astro[0m:[93m575[0m:[93m67[0m - [93mwarning[0m[90m ts(6133): [0m'l' is declared but its value is never read.
+
+[7m575[0m       html = html.replace(/```(\w*)\n([\s\S]*?)```/g, function(m, l, c) { return '<pre><code>' + esc(c) + '</code></pre>'; });
+[7m   [0m [93m                                                                  ~[0m
+[96msrc/pages/admin/notebooks.astro[0m:[93m575[0m:[93m64[0m - [93mwarning[0m[90m ts(6133): [0m'm' is declared but its value is never read.
+
+[7m575[0m       html = html.replace(/```(\w*)\n([\s\S]*?)```/g, function(m, l, c) { return '<pre><code>' + esc(c) + '</code></pre>'; });
+[7m   [0m [93m                                                               ~[0m
+
+[96msrc/pages/life/notebooks/remote-entry.astro[0m:[93m10[0m:[93m7[0m - [93mwarning[0m[90m ts(6198): [0mAll destructured elements are unused.
+
+[7m10[0m const { notebook, id } = Astro.params;
+[7m  [0m [93m      ~~~~~~~~~~~~~~~~[0m
+[96msrc/pages/life/notebooks/remote-entry.astro[0m:[93m3[0m:[93m1[0m - [93mwarning[0m[90m ts(6133): [0m'externalNotebooksConfig' is declared but its value is never read.
+
+[7m3[0m import { externalNotebooksConfig } from "@/config/externalNotebooksConfig";
+[7m [0m [93m~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+[96msrc/utils/content-utils.ts[0m:[93m144[0m:[93m14[0m - [93mwarning[0m[90m ts(6133): [0m'key' is declared but its value is never read.
+
+[7m144[0m  for (const [key, info] of Object.entries(categoryMap)) {
+[7m   [0m [93m             ~~~[0m
+
+Result (231 files): 
+- 0 errors
+- 0 warnings
+- 16 hints
+

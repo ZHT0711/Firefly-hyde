@@ -1,0 +1,46 @@
+
+> firefly@6.13.5 test E:\Firefly-hyde
+> tsx --test tests/*.test.ts
+
+✔ counterexample: a base-prefixed URL used to acquire a second base prefix (2.9367ms)
+✔ counterexample: a URL query used to lose protocol and repeated slashes (1.0247ms)
+✔ counterexample: the font public-path conversion used to accept traversal (0.7863ms)
+✔ counterexample: prototype keys used to be mistaken for translation tables (0.3357ms)
+✔ counterexample: equal publication dates used to break comparator reflexivity (1.1764ms)
+✔ counterexample: numeric request generations collide past Number precision (0.4446ms)
+✔ counterexample: per-page concurrency is not a global concurrency cap (2.8649ms)
+✔ URL-1: base-prefix normalization is idempotent for local routes (43.029ms)
+✔ URL-2: query and hash payloads are not path-normalized (35.995ms)
+✔ URL-3: every external destination is preserved byte for byte (10.1501ms)
+✔ URL-4: base segment boundaries cannot confuse similarly named routes (12.7403ms)
+✔ FONT-1: disabled fonts contribute no browser or build resources (11.6206ms)
+✔ FONT-2: enabled font selection is a deduplicated union excluding system (20.2289ms)
+✔ FONT-3: public font paths resolve strictly inside public (21.3447ms)
+✔ FONT-4: traversal, encoded traversal, network roots and Windows drives are rejected (8.3354ms)
+✔ I18N-1: every key of every configured locale has equivalent fallback semantics (9.6785ms)
+✔ I18N-2: inherited object names can never masquerade as languages (5.8634ms)
+✔ I18N-3: browser specialization equals SSR; SSR and unrelated modules are untouched (506.2304ms)
+✔ SORT-1: post comparison is reflexive and antisymmetric (10.398ms)
+✔ SORT-2: post ordering is transitive, with pinned posts before unpinned posts (15.5252ms)
+✔ SEARCH-1: arbitrary completion order cannot overwrite the latest request (102.9895ms)
+✔ SEARCH-2: paged fragments preserve order and never exceed the concurrency bound (46.3776ms)
+✔ SEARCH-3: pagination retains all results exactly once, rather than deleting a feature (80.6101ms)
+✔ SEARCH-4: the first page of 10,000 matches needs only 20 fragment loads (14.6067ms)
+✔ SEARCH-5: invalid page contracts and failed fragments reject explicitly (1.6522ms)
+✔ synchronous abort inside data preserves its reason and handles late rejection (4.341ms)
+✔ a synchronous data exception stops later workers (1.3179ms)
+✔ an empty page installs no abort listener (2.2133ms)
+✔ abort listener is removed after success (2.4502ms)
+✔ abort listener is removed after failure (0.5604ms)
+✔ abort listener is removed after abort (0.7565ms)
+✔ fragment failure stops scheduling the rest of a page (18.8654ms)
+✔ aborting a pending page rejects promptly and starts no more fragments (5.0649ms)
+✔ an already-aborted page does not invoke data at all (0.9308ms)
+ℹ tests 34
+ℹ suites 0
+ℹ pass 34
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1680.928

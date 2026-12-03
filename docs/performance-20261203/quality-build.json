@@ -1,0 +1,1462 @@
+{
+  "revision": "e197b67756c056f46bc11a66233a493a361613af",
+  "routes": {
+    "404.html": {
+      "bytes": 87353,
+      "contentHash": "e928e240a202af0c3049306ece679a27b3fa9a2660cd335f7d0495091ddbffaf"
+    },
+    "about/index.html": {
+      "bytes": 85036,
+      "contentHash": "f1a607da30dc4c7ebdf32d198d329b302accaf7b0614620135f0fcbb3611cc22"
+    },
+    "admin/index.html": {
+      "bytes": 18952,
+      "contentHash": "ae379cefb8f96efc4859721209dcefc17bd4328bc603869a960ff6608eea37b9"
+    },
+    "admin/moments/index.html": {
+      "bytes": 33033,
+      "contentHash": "c404b46f32339aafaf6d79c2a6903372ac05f4d4bb75f31d5e49ac6f1213e8f9"
+    },
+    "admin/notebooks/index.html": {
+      "bytes": 33489,
+      "contentHash": "f6e38c191d33b3bc10634843121ab00cc20edf12f454d6b8330376448747d351"
+    },
+    "anime/index.html": {
+      "bytes": 304,
+      "contentHash": "8e766c580365f453bbba6f7044461206f217bb2c585cb8d678c831bf4dcae289"
+    },
+    "archive/index.html": {
+      "bytes": 85344,
+      "contentHash": "21235739aa9ef0e58db1384e37b45afdc0bb1e43fc12e793ef2a6eafa638f582"
+    },
+    "bangumi/index.html": {
+      "bytes": 306,
+      "contentHash": "fede69ad50a6e0d44a4addc324ebcc15ae5cc4d40349c151b84765735fa2ff39"
+    },
+    "blog/cpp的for循环一些事/index.html": {
+      "bytes": 161470,
+      "contentHash": "d2cfd0c3c726cd33d435d4bcc3d792ca1e4463b9c5f4ed632ef937ef9353407f"
+    },
+    "blog/rime-学习笔记/lua笔记/index.html": {
+      "bytes": 152570,
+      "contentHash": "19ee333b9c6c4123f57b64cab284008ea7e250f451e0ebaedfd80802766717bc"
+    },
+    "blog/rime-学习笔记/patch方法论/index.html": {
+      "bytes": 181977,
+      "contentHash": "eb51b94031281f2740b1a3876139c9df4c632ce48f36886e3e04a5833e469236"
+    },
+    "blog/化学学习笔记/在不饱和度的计算中为啥不考虑氧元素/index.html": {
+      "bytes": 157504,
+      "contentHash": "d742f2f86ce982a29d3291146e9e47b08b3004d39cacc2c809d15bc3e757963c"
+    },
+    "blog/物理学习笔记/热力学为啥相同质量的冰的分子势能比水低/index.html": {
+      "bytes": 156496,
+      "contentHash": "11bc12f1e4514f41363f2bff1a797893dad9b99cd77abce9eacfc8c21faa7691"
+    },
+    "blog/线性代数/index.html": {
+      "bytes": 151917,
+      "contentHash": "b1b787fdeace0bb56c29ef4ad7ec47c1ef094bbdd98b9bd995d23200f899d59c"
+    },
+    "blog/英语学习笔记/从句解析/index.html": {
+      "bytes": 171768,
+      "contentHash": "2ddfafa4d7e3f645dafac0438e65384244b27c4d796a87aed1ebcf67d3ebefe3"
+    },
+    "categories/RIME 学习笔记/index.html": {
+      "bytes": 103990,
+      "contentHash": "041f3f44ef338ecb896c8ca0f7dcf71b1d6d7ba5152d3e700605c5a62ece1262"
+    },
+    "categories/index.html": {
+      "bytes": 90980,
+      "contentHash": "5d7228acffdff6deae565905c6158d396d0ccac1bd4f611d889a11517a7da1ed"
+    },
+    "categories/化学学习笔记/index.html": {
+      "bytes": 99508,
+      "contentHash": "924fcee73d9f66c7b1bc0d20abf0cf06931412e52c11b3674910bdc5c370aacf"
+    },
+    "categories/未分类/index.html": {
+      "bytes": 104200,
+      "contentHash": "84c173409b4e9caf76e674e880b0150b4be24e37a924b343f4ee2c7ff20f26ca"
+    },
+    "categories/物理学习笔记/index.html": {
+      "bytes": 99652,
+      "contentHash": "2c4c808cc812a0cb3253f18a629396fd3ed648d73d20483ccdb06df383a5a8e5"
+    },
+    "categories/英语学习笔记/index.html": {
+      "bytes": 99604,
+      "contentHash": "b13041f1ba3012f9936300239cbdad27cf1499546556cb3dfdca19d965862e24"
+    },
+    "devices/index.html": {
+      "bytes": 306,
+      "contentHash": "8f8f51af6dfe4715037425a8d3c86be66a0356c3b2d6c11ee1c54eef61b9e9d7"
+    },
+    "diary/index.html": {
+      "bytes": 304,
+      "contentHash": "1972fe6086bab3c595c3ef1499757951257071e449300ac7a858b60b2226e37c"
+    },
+    "friends/index.html": {
+      "bytes": 306,
+      "contentHash": "b59045b2bb60cb1588ecadf98fa318690dd3856c03cb4a351f997f77b5f10312"
+    },
+    "gallery/index.html": {
+      "bytes": 306,
+      "contentHash": "a6ac85a21bf94aedfc34173bcfbb2e15a0f4759cddfbeaa5897e10264cc6cf3b"
+    },
+    "guestbook/index.html": {
+      "bytes": 308,
+      "contentHash": "a3143ba71d0e530978bde0fa9b2fc27d2cdb6249a58770e1d9a117409f191f2d"
+    },
+    "index.html": {
+      "bytes": 123453,
+      "contentHash": "90974b402ca8a896241f6526a149b0027e0bf798e8d38e7b4ca78f7291df86b1"
+    },
+    "life/notebooks/remote-entry/index.html": {
+      "bytes": 90441,
+      "contentHash": "a8a83b1f47c129642d2cbf94f38c8daf5ce7ef4eedc1f6467087b973499c4906"
+    },
+    "moments/index.html": {
+      "bytes": 93283,
+      "contentHash": "689a29b37b2cbd6384be30ff0ef8c94bc7f9e2ce01656045f67ae6880fd30a5d"
+    },
+    "moments/pinned/index.html": {
+      "bytes": 86575,
+      "contentHash": "1ea22937d663063557557b0eddc5b2bc23edbdf6492866ae24782305814b37e4"
+    },
+    "music/index.html": {
+      "bytes": 1033910,
+      "contentHash": "6a4cfa2a4edaeac3490889119a6b6c279f1954989cf78583f9c6eed03c6b2c45"
+    },
+    "posts/cpp的for循环一些事/index.html": {
+      "bytes": 161493,
+      "contentHash": "7c06b963c0629ad1ada784b4dafe852948252da9631d2e5241f3a91f24a21867"
+    },
+    "posts/rime-学习笔记/lua笔记/index.html": {
+      "bytes": 152593,
+      "contentHash": "9ebe257cd60a18fd112798dc1c5de16ff7ef924d322abb51d32e37474cb5852b"
+    },
+    "posts/rime-学习笔记/patch方法论/index.html": {
+      "bytes": 182000,
+      "contentHash": "cb320731cf067b4f05b73ae7a816ed2b9cd331018fb1de35836705e9f407e1c2"
+    },
+    "posts/化学学习笔记/在不饱和度的计算中为啥不考虑氧元素/index.html": {
+      "bytes": 157527,
+      "contentHash": "4c3303e7afdcc69cbfbf584f788a5fcab51c3923e5c6dcfe57c0803a0d5909d2"
+    },
+    "posts/物理学习笔记/热力学为啥相同质量的冰的分子势能比水低/index.html": {
+      "bytes": 156519,
+      "contentHash": "0f896b63e26b7810873a010c1cc45b72c4637333625a17c63c9dde977547c5d3"
+    },
+    "posts/线性代数/index.html": {
+      "bytes": 151940,
+      "contentHash": "8ffbf2f05c021d82c0bb1a5f315cd4d516ad6bce6eb8b7fb5e46be6e54df38b3"
+    },
+    "posts/英语学习笔记/从句解析/index.html": {
+      "bytes": 171791,
+      "contentHash": "dc43dae46cfc5d590d1d77886b8910ab35443496978eca93f83ac16df3a4b24e"
+    },
+    "projects/index.html": {
+      "bytes": 307,
+      "contentHash": "0d97a2a592b8cbaa0a493f4663e7a9cf21439cdde09cfa1e1701434b971ba513"
+    },
+    "rss/index.html": {
+      "bytes": 91746,
+      "contentHash": "862e76e4082524e14641c4032573321a6219210924c88bf6fa107308f3169c0c"
+    },
+    "search/index.html": {
+      "bytes": 86630,
+      "contentHash": "f66b36450dc3678eaa475f009b24dddb64083dc71d5eec1f347e4381b453df7f"
+    },
+    "skills/index.html": {
+      "bytes": 305,
+      "contentHash": "837b4010229a71b6cae5e10ea7fa98b61a7dc01dee7fe186bf8e69232992a086"
+    },
+    "sponsor/index.html": {
+      "bytes": 306,
+      "contentHash": "9b49a8833a2be4fa98d28258ca04a3539dbe4e8ac10d010d97ddacf97df30448"
+    },
+    "tags/index.html": {
+      "bytes": 96739,
+      "contentHash": "c193e59e147eac5b1698746c7499c3158dfbe484e29a0d084418b75243adf43a"
+    },
+    "timeline/index.html": {
+      "bytes": 307,
+      "contentHash": "d08600cfebe10921b4cb472b0b29c498f390eab47b118771edd37dc7f0370bfb"
+    }
+  },
+  "assets": {
+    "_astro/AdvancedSearch.BJbNhWZG.js": 6775,
+    "_astro/AnimeGrid.B6LKvZjC.js": 15853,
+    "_astro/ArticlePage.7l_Uc7bS.css": 32232,
+    "_astro/ArticlePage.astro_astro_type_script_index_0_lang.CndxTznC.js": 7643,
+    "_astro/BangumiGrid.e-4IWoPc.js": 12392,
+    "_astro/CopyMessage.CIHWNps4.js": 919,
+    "_astro/FancyboxManager.astro_astro_type_script_index_0_lang.DWGXekLt.js": 3409,
+    "_astro/FloatingTOC.astro_astro_type_script_index_0_lang.C6Zc-pmx.js": 3106,
+    "_astro/Icon.D3UXrD45.js": 13029,
+    "_astro/Layout.astro_astro_type_script_index_0_lang.B5dYfdK6.js": 15373,
+    "_astro/LightDarkSwitch.QZCgplhO.js": 4179,
+    "_astro/Live2DWidget.astro_astro_type_script_index_0_lang.CTmysgN4.js": 665410,
+    "_astro/MainGridLayout.d1QPr5Rc.css": 289566,
+    "_astro/Markdown.B-7SeH_u.css": 4661,
+    "_astro/MomentCard.CqawqJvy.css": 4107,
+    "_astro/MomentCard.DtOsSC6s.css": 7806,
+    "_astro/Navbar.astro_astro_type_script_index_0_lang.BoUmP8ZZ.js": 4250,
+    "_astro/PioMessageBox.astro_astro_type_script_index_0_lang.TQmmDYg5.js": 4169,
+    "_astro/PostCard.CrGryA3V.css": 4140,
+    "_astro/SharePoster.Cdjwyk_-.js": 32014,
+    "_astro/SidebarTOC.astro_astro_type_script_index_0_lang.BH5BqTF9.js": 961,
+    "_astro/Swup.CYwIjo74.js": 68,
+    "_astro/Swup.modern.B23JsPER.js": 21483,
+    "_astro/SwupA11yPlugin.BKEwe29U.js": 5267,
+    "_astro/SwupHeadPlugin.CJV9x5S0.js": 2581,
+    "_astro/SwupPreloadPlugin.DR_56eLj.js": 6063,
+    "_astro/SwupScriptsPlugin.KOkp8JHL.js": 1100,
+    "_astro/TabNav.DBXKaHlU.js": 5244,
+    "_astro/Weather.C7FuIOmU.css": 5586,
+    "_astro/client.DYHegwi2.js": 55278,
+    "_astro/client.svelte.Be95fyCT.js": 906,
+    "_astro/disclose-version.DwdwGuwu.js": 66,
+    "_astro/dist.M9UCDXH-.js": 114825,
+    "_astro/ec.1m9xu.css": 28756,
+    "_astro/ec.xb3ii.js": 7946,
+    "_astro/icon-loader.58_l8PFk.js": 3067,
+    "_astro/index.modern.DGWg1a9q.js": 1767,
+    "_astro/layout-styles.DkghobkV.css": 15551,
+    "_astro/legacy.CpDwTclC.js": 46,
+    "_astro/moments.C43x6K8O.css": 6932,
+    "_astro/moments.CRuV0Z0j.js": 8838,
+    "_astro/moments.astro_astro_type_script_index_0_lang.BU5vRYv-.js": 31,
+    "_astro/navbar.CqtaDMak.css": 8847,
+    "_astro/page.CthM4Pg-.js": 2211,
+    "_astro/pinned.BuJoaEb0.css": 6365,
+    "_astro/pinned.astro_astro_type_script_index_0_lang.BU5vRYv-.js": 31,
+    "_astro/preload-helper.oq_gtD5K.js": 1440,
+    "_astro/projects.astro_astro_type_script_index_0_lang.B9vFH7Pz.js": 51,
+    "_astro/rolldown-runtime.b3L32Ng1.js": 695,
+    "_astro/setting-utils.CEpzAQmL.js": 14938,
+    "_astro/skills.astro_astro_type_script_index_0_lang.DANhNLKg.js": 101,
+    "_astro/timeline.astro_astro_type_script_index_0_lang.DANhNLKg.js": 101,
+    "_astro/toc-utils.v8pB1RDh.js": 5273,
+    "_astro/translation.DyThRJhs.js": 27443,
+    "_astro/url-utils.B7mAibK4.js": 465,
+    "_astro/widget-responsive.CvXhHjEC.css": 6454
+  },
+  "source": {
+    "playwright.config.ts": {
+      "bytes": 527,
+      "lines": 21
+    },
+    "scripts/audit-bug-history.mjs": {
+      "bytes": 2113,
+      "lines": 65
+    },
+    "scripts/audit-site.mjs": {
+      "bytes": 2962,
+      "lines": 99
+    },
+    "scripts/benchmark-search.ts": {
+      "bytes": 1607,
+      "lines": 58
+    },
+    "scripts/measure-browser.ts": {
+      "bytes": 4390,
+      "lines": 143
+    },
+    "scripts/vite-site-translations.ts": {
+      "bytes": 999,
+      "lines": 28
+    },
+    "src/components/pages/ArticleBody.astro": {
+      "bytes": 4101,
+      "lines": 104
+    },
+    "src/components/pages/ArticlePage.astro": {
+      "bytes": 12655,
+      "lines": 366
+    },
+    "src/i18n/catalog.ts": {
+      "bytes": 1003,
+      "lines": 37
+    },
+    "src/i18n/site-translation.ts": {
+      "bytes": 335,
+      "lines": 7
+    },
+    "src/utils/base-path.ts": {
+      "bytes": 757,
+      "lines": 18
+    },
+    "src/utils/pagefind-loader.ts": {
+      "bytes": 742,
+      "lines": 25
+    },
+    "src/utils/post-order.ts": {
+      "bytes": 567,
+      "lines": 14
+    },
+    "src/utils/search-results.ts": {
+      "bytes": 2224,
+      "lines": 80
+    },
+    "astro.config.mjs": {
+      "bytes": 10354,
+      "lines": 349
+    },
+    "postcss.config.mjs": {
+      "bytes": 216,
+      "lines": 10
+    },
+    "public/js/devices-page-handler.js": {
+      "bytes": 8243,
+      "lines": 217
+    },
+    "public/js/filter-tabs-handler.js": {
+      "bytes": 2103,
+      "lines": 74
+    },
+    "scripts/generate-icons.js": {
+      "bytes": 6431,
+      "lines": 270
+    },
+    "scripts/generate-lqips.ts": {
+      "bytes": 3681,
+      "lines": 141
+    },
+    "scripts/new-post.js": {
+      "bytes": 1363,
+      "lines": 60
+    },
+    "scripts/quarantine-bad-posts.mjs": {
+      "bytes": 1717,
+      "lines": 72
+    },
+    "scripts/subset-fonts.ts": {
+      "bytes": 9677,
+      "lines": 328
+    },
+    "src/components/analytics/GoogleAnalytics.astro": {
+      "bytes": 473,
+      "lines": 20
+    },
+    "src/components/analytics/La51Analytics.astro": {
+      "bytes": 1150,
+      "lines": 49
+    },
+    "src/components/analytics/MicrosoftClarity.astro": {
+      "bytes": 470,
+      "lines": 15
+    },
+    "src/components/analytics/UmamiAnalytics.astro": {
+      "bytes": 1981,
+      "lines": 89
+    },
+    "src/components/atoms/FilterTabs.astro": {
+      "bytes": 1987,
+      "lines": 114
+    },
+    "src/components/atoms/Icon/Icon.astro": {
+      "bytes": 3185,
+      "lines": 158
+    },
+    "src/components/atoms/Icon/types.ts": {
+      "bytes": 196,
+      "lines": 10
+    },
+    "src/components/atoms/index.ts": {
+      "bytes": 60,
+      "lines": 2
+    },
+    "src/components/comment/Artalk.astro": {
+      "bytes": 1342,
+      "lines": 50
+    },
+    "src/components/comment/Disqus.astro": {
+      "bytes": 974,
+      "lines": 37
+    },
+    "src/components/comment/Giscus.astro": {
+      "bytes": 1729,
+      "lines": 64
+    },
+    "src/components/comment/Twikoo.astro": {
+      "bytes": 2503,
+      "lines": 94
+    },
+    "src/components/comment/Waline.astro": {
+      "bytes": 622,
+      "lines": 25
+    },
+    "src/components/comment/index.astro": {
+      "bytes": 3418,
+      "lines": 78
+    },
+    "src/components/common/ButtonLink.astro": {
+      "bytes": 1262,
+      "lines": 44
+    },
+    "src/components/common/ButtonTag.astro": {
+      "bytes": 355,
+      "lines": 14
+    },
+    "src/components/common/ClientPagination.svelte": {
+      "bytes": 5690,
+      "lines": 187
+    },
+    "src/components/common/CopyMessage.svelte": {
+      "bytes": 2877,
+      "lines": 141
+    },
+    "src/components/common/CoverImage.astro": {
+      "bytes": 9099,
+      "lines": 354
+    },
+    "src/components/common/DropdownItem.astro": {
+      "bytes": 820,
+      "lines": 42
+    },
+    "src/components/common/DropdownItem.svelte": {
+      "bytes": 1003,
+      "lines": 48
+    },
+    "src/components/common/DropdownPanel.astro": {
+      "bytes": 277,
+      "lines": 16
+    },
+    "src/components/common/DropdownPanel.svelte": {
+      "bytes": 443,
+      "lines": 21
+    },
+    "src/components/common/FloatingButton.astro": {
+      "bytes": 3755,
+      "lines": 150
+    },
+    "src/components/common/Icon.svelte": {
+      "bytes": 2072,
+      "lines": 81
+    },
+    "src/components/common/ImageWrapper.astro": {
+      "bytes": 3660,
+      "lines": 136
+    },
+    "src/components/common/Markdown.astro": {
+      "bytes": 307,
+      "lines": 13
+    },
+    "src/components/common/Pagination.astro": {
+      "bytes": 5791,
+      "lines": 208
+    },
+    "src/components/common/PioMessageBox.astro": {
+      "bytes": 10787,
+      "lines": 310
+    },
+    "src/components/common/WidgetLayout.astro": {
+      "bytes": 4898,
+      "lines": 137
+    },
+    "src/components/controls/ArchivePanel.svelte": {
+      "bytes": 10430,
+      "lines": 331
+    },
+    "src/components/controls/BackToComment.astro": {
+      "bytes": 1338,
+      "lines": 48
+    },
+    "src/components/controls/BackToHome.astro": {
+      "bytes": 1317,
+      "lines": 51
+    },
+    "src/components/controls/BackToTop.astro": {
+      "bytes": 1809,
+      "lines": 65
+    },
+    "src/components/controls/DisplaySettings.svelte": {
+      "bytes": 3363,
+      "lines": 99
+    },
+    "src/components/controls/DisplaySettingsIntegrated.svelte": {
+      "bytes": 40818,
+      "lines": 986
+    },
+    "src/components/controls/FloatingControls.astro": {
+      "bytes": 1749,
+      "lines": 82
+    },
+    "src/components/controls/FloatingTOC.astro": {
+      "bytes": 10780,
+      "lines": 362
+    },
+    "src/components/controls/LayoutSwitchButton.svelte": {
+      "bytes": 4687,
+      "lines": 171
+    },
+    "src/components/controls/LightDarkSwitch.svelte": {
+      "bytes": 5352,
+      "lines": 158
+    },
+    "src/components/controls/ScrollDownIndicator.astro": {
+      "bytes": 1001,
+      "lines": 34
+    },
+    "src/components/controls/Search.svelte": {
+      "bytes": 8779,
+      "lines": 244
+    },
+    "src/components/controls/WallpaperSwitch.svelte": {
+      "bytes": 3020,
+      "lines": 80
+    },
+    "src/components/features/BackgroundPlayer.astro": {
+      "bytes": 7445,
+      "lines": 228
+    },
+    "src/components/features/EncryptedContent.astro": {
+      "bytes": 6838,
+      "lines": 210
+    },
+    "src/components/features/EncryptedPost.astro": {
+      "bytes": 204,
+      "lines": 14
+    },
+    "src/components/features/FancyboxManager.astro": {
+      "bytes": 6460,
+      "lines": 205
+    },
+    "src/components/features/FontSetup.astro": {
+      "bytes": 3084,
+      "lines": 91
+    },
+    "src/components/features/KatexManager.astro": {
+      "bytes": 82,
+      "lines": 4
+    },
+    "src/components/features/Live2DWidget.astro": {
+      "bytes": 7675,
+      "lines": 259
+    },
+    "src/components/features/MusicManager.astro": {
+      "bytes": 18899,
+      "lines": 508
+    },
+    "src/components/features/MusicPlayer.astro": {
+      "bytes": 40336,
+      "lines": 918
+    },
+    "src/components/features/SakuraEffect.astro": {
+      "bytes": 9355,
+      "lines": 379
+    },
+    "src/components/features/ScrollProgressBar.astro": {
+      "bytes": 2856,
+      "lines": 101
+    },
+    "src/components/features/SpineModel.astro": {
+      "bytes": 15666,
+      "lines": 461
+    },
+    "src/components/features/TitleChange.astro": {
+      "bytes": 743,
+      "lines": 28
+    },
+    "src/components/features/TypewriterText.astro": {
+      "bytes": 5629,
+      "lines": 203
+    },
+    "src/components/features/devices/DeviceCard.astro": {
+      "bytes": 4953,
+      "lines": 159
+    },
+    "src/components/features/diary/MomentCard.astro": {
+      "bytes": 16619,
+      "lines": 670
+    },
+    "src/components/features/diary/index.ts": {
+      "bytes": 85,
+      "lines": 3
+    },
+    "src/components/features/diary/types.ts": {
+      "bytes": 186,
+      "lines": 10
+    },
+    "src/components/features/page-header/PageHeader.astro": {
+      "bytes": 566,
+      "lines": 24
+    },
+    "src/components/features/page-header/index.ts": {
+      "bytes": 85,
+      "lines": 3
+    },
+    "src/components/features/page-header/types.ts": {
+      "bytes": 90,
+      "lines": 6
+    },
+    "src/components/features/projects/ProjectCard.astro": {
+      "bytes": 5087,
+      "lines": 193
+    },
+    "src/components/features/projects/index.ts": {
+      "bytes": 87,
+      "lines": 3
+    },
+    "src/components/features/projects/types.ts": {
+      "bytes": 532,
+      "lines": 27
+    },
+    "src/components/features/skills/SkillCard.astro": {
+      "bytes": 4010,
+      "lines": 177
+    },
+    "src/components/features/skills/index.ts": {
+      "bytes": 83,
+      "lines": 3
+    },
+    "src/components/features/skills/types.ts": {
+      "bytes": 103,
+      "lines": 6
+    },
+    "src/components/features/timeline/TimelineCard.astro": {
+      "bytes": 8532,
+      "lines": 348
+    },
+    "src/components/features/timeline/index.ts": {
+      "bytes": 89,
+      "lines": 3
+    },
+    "src/components/features/timeline/types.ts": {
+      "bytes": 572,
+      "lines": 29
+    },
+    "src/components/layout/CategoryBar.astro": {
+      "bytes": 14517,
+      "lines": 449
+    },
+    "src/components/layout/ConfigCarrier.astro": {
+      "bytes": 221,
+      "lines": 12
+    },
+    "src/components/layout/DropdownMenu.astro": {
+      "bytes": 6226,
+      "lines": 187
+    },
+    "src/components/layout/Footer.astro": {
+      "bytes": 3272,
+      "lines": 100
+    },
+    "src/components/layout/NavMenuPanel.astro": {
+      "bytes": 5824,
+      "lines": 122
+    },
+    "src/components/layout/Navbar.astro": {
+      "bytes": 11880,
+      "lines": 286
+    },
+    "src/components/layout/PostCard.astro": {
+      "bytes": 10845,
+      "lines": 391
+    },
+    "src/components/layout/PostMeta.astro": {
+      "bytes": 5927,
+      "lines": 187
+    },
+    "src/components/layout/PostPage.astro": {
+      "bytes": 13571,
+      "lines": 431
+    },
+    "src/components/layout/SideBar.astro": {
+      "bytes": 7724,
+      "lines": 247
+    },
+    "src/components/misc/Icon.astro": {
+      "bytes": 641,
+      "lines": 35
+    },
+    "src/components/misc/License.astro": {
+      "bytes": 2163,
+      "lines": 71
+    },
+    "src/components/misc/RecommendedPost.astro": {
+      "bytes": 8950,
+      "lines": 229
+    },
+    "src/components/misc/SharePoster.svelte": {
+      "bytes": 14923,
+      "lines": 537
+    },
+    "src/components/moments/MomentCard.astro": {
+      "bytes": 14943,
+      "lines": 633
+    },
+    "src/components/moments/MomentsCover.astro": {
+      "bytes": 4013,
+      "lines": 179
+    },
+    "src/components/pages/AdvancedSearch.svelte": {
+      "bytes": 7723,
+      "lines": 215
+    },
+    "src/components/pages/anime/AnimeCard.svelte": {
+      "bytes": 5316,
+      "lines": 144
+    },
+    "src/components/pages/anime/AnimeDetailModal.svelte": {
+      "bytes": 7468,
+      "lines": 200
+    },
+    "src/components/pages/anime/AnimeGrid.svelte": {
+      "bytes": 5904,
+      "lines": 206
+    },
+    "src/components/pages/bangumi/BangumiGrid.svelte": {
+      "bytes": 7218,
+      "lines": 242
+    },
+    "src/components/pages/bangumi/BangumiSection.svelte": {
+      "bytes": 4621,
+      "lines": 190
+    },
+    "src/components/pages/bangumi/Card.svelte": {
+      "bytes": 5149,
+      "lines": 152
+    },
+    "src/components/pages/bangumi/FilterControls.svelte": {
+      "bytes": 842,
+      "lines": 33
+    },
+    "src/components/pages/bangumi/TabNav.svelte": {
+      "bytes": 1748,
+      "lines": 64
+    },
+    "src/components/pages/gallery/AlbumCard.astro": {
+      "bytes": 3465,
+      "lines": 106
+    },
+    "src/components/pages/gallery/PhotoCard.astro": {
+      "bytes": 817,
+      "lines": 33
+    },
+    "src/components/widget/Advertisement.astro": {
+      "bytes": 6387,
+      "lines": 213
+    },
+    "src/components/widget/AiSummary.astro": {
+      "bytes": 5629,
+      "lines": 242
+    },
+    "src/components/widget/Announcement.astro": {
+      "bytes": 2059,
+      "lines": 67
+    },
+    "src/components/widget/Calendar.astro": {
+      "bytes": 23889,
+      "lines": 648
+    },
+    "src/components/widget/Categories.astro": {
+      "bytes": 1248,
+      "lines": 39
+    },
+    "src/components/widget/Music.astro": {
+      "bytes": 748,
+      "lines": 23
+    },
+    "src/components/widget/Profile.astro": {
+      "bytes": 5677,
+      "lines": 118
+    },
+    "src/components/widget/QuoteOfTheDay.astro": {
+      "bytes": 1952,
+      "lines": 85
+    },
+    "src/components/widget/RelationshipTimer.astro": {
+      "bytes": 4456,
+      "lines": 131
+    },
+    "src/components/widget/Schedule.astro": {
+      "bytes": 7264,
+      "lines": 201
+    },
+    "src/components/widget/SidebarTOC.astro": {
+      "bytes": 2837,
+      "lines": 120
+    },
+    "src/components/widget/SiteInfo.astro": {
+      "bytes": 8784,
+      "lines": 293
+    },
+    "src/components/widget/SiteStats.astro": {
+      "bytes": 5830,
+      "lines": 189
+    },
+    "src/components/widget/SpineModel.astro": {
+      "bytes": 13628,
+      "lines": 400
+    },
+    "src/components/widget/Tags.astro": {
+      "bytes": 1305,
+      "lines": 34
+    },
+    "src/components/widget/UmamiStats.astro": {
+      "bytes": 6568,
+      "lines": 199
+    },
+    "src/components/widget/Weather.astro": {
+      "bytes": 21488,
+      "lines": 793
+    },
+    "src/components/widget/WelcomeToast.astro": {
+      "bytes": 4549,
+      "lines": 113
+    },
+    "src/components/widgets/GlobalAudio.astro": {
+      "bytes": 88964,
+      "lines": 1789
+    },
+    "src/components/widgets/MusicPlayer.astro": {
+      "bytes": 28853,
+      "lines": 441
+    },
+    "src/components/widgets/TimeGreeting.astro": {
+      "bytes": 5362,
+      "lines": 134
+    },
+    "src/config/analyticsConfig.ts": {
+      "bytes": 1579,
+      "lines": 50
+    },
+    "src/config/announcementConfig.ts": {
+      "bytes": 470,
+      "lines": 24
+    },
+    "src/config/backgroundWallpaper.ts": {
+      "bytes": 7596,
+      "lines": 190
+    },
+    "src/config/commentConfig.ts": {
+      "bytes": 3092,
+      "lines": 88
+    },
+    "src/config/coverImageConfig.ts": {
+      "bytes": 1007,
+      "lines": 37
+    },
+    "src/config/effectsConfig.ts": {
+      "bytes": 1079,
+      "lines": 59
+    },
+    "src/config/expressiveCodeConfig.ts": {
+      "bytes": 893,
+      "lines": 33
+    },
+    "src/config/externalMomentsConfig.ts": {
+      "bytes": 1174,
+      "lines": 31
+    },
+    "src/config/externalNotebooksConfig.ts": {
+      "bytes": 2230,
+      "lines": 77
+    },
+    "src/config/fontConfig.ts": {
+      "bytes": 3898,
+      "lines": 114
+    },
+    "src/config/footerConfig.ts": {
+      "bytes": 248,
+      "lines": 9
+    },
+    "src/config/friendsConfig.ts": {
+      "bytes": 1632,
+      "lines": 55
+    },
+    "src/config/galleryConfig.ts": {
+      "bytes": 486,
+      "lines": 14
+    },
+    "src/config/index.ts": {
+      "bytes": 2454,
+      "lines": 63
+    },
+    "src/config/licenseConfig.ts": {
+      "bytes": 292,
+      "lines": 11
+    },
+    "src/config/musicConfig.ts": {
+      "bytes": 2477,
+      "lines": 72
+    },
+    "src/config/navBarConfig.ts": {
+      "bytes": 497,
+      "lines": 23
+    },
+    "src/config/pioConfig.ts": {
+      "bytes": 4254,
+      "lines": 186
+    },
+    "src/config/plantumlConfig.ts": {
+      "bytes": 1312,
+      "lines": 38
+    },
+    "src/config/profileConfig.ts": {
+      "bytes": 1043,
+      "lines": 40
+    },
+    "src/config/relationshipConfig.ts": {
+      "bytes": 411,
+      "lines": 15
+    },
+    "src/config/sidebarConfig.ts": {
+      "bytes": 10048,
+      "lines": 394
+    },
+    "src/config/siteConfig.ts": {
+      "bytes": 8464,
+      "lines": 252
+    },
+    "src/config/sponsorConfig.ts": {
+      "bytes": 1517,
+      "lines": 63
+    },
+    "src/constants/constants.ts": {
+      "bytes": 802,
+      "lines": 27
+    },
+    "src/constants/icon.ts": {
+      "bytes": 772,
+      "lines": 45
+    },
+    "src/constants/icons.ts": {
+      "bytes": 12576,
+      "lines": 78
+    },
+    "src/content.config.ts": {
+      "bytes": 2900,
+      "lines": 98
+    },
+    "src/data/devices.ts": {
+      "bytes": 346,
+      "lines": 18
+    },
+    "src/data/diary.ts": {
+      "bytes": 1325,
+      "lines": 53
+    },
+    "src/data/moments.ts": {
+      "bytes": 15383,
+      "lines": 529
+    },
+    "src/data/music.ts": {
+      "bytes": 727,
+      "lines": 28
+    },
+    "src/data/projects.ts": {
+      "bytes": 2087,
+      "lines": 81
+    },
+    "src/data/skills.ts": {
+      "bytes": 536,
+      "lines": 21
+    },
+    "src/data/timeline.ts": {
+      "bytes": 124,
+      "lines": 4
+    },
+    "src/env.d.ts": {
+      "bytes": 852,
+      "lines": 37
+    },
+    "src/global.d.ts": {
+      "bytes": 2272,
+      "lines": 101
+    },
+    "src/i18n/i18nKey.ts": {
+      "bytes": 15697,
+      "lines": 491
+    },
+    "src/i18n/languages/en.ts": {
+      "bytes": 17944,
+      "lines": 503
+    },
+    "src/i18n/languages/ja.ts": {
+      "bytes": 20650,
+      "lines": 502
+    },
+    "src/i18n/languages/ru.ts": {
+      "bytes": 24804,
+      "lines": 506
+    },
+    "src/i18n/languages/zh_CN.ts": {
+      "bytes": 17580,
+      "lines": 492
+    },
+    "src/i18n/languages/zh_TW.ts": {
+      "bytes": 17625,
+      "lines": 494
+    },
+    "src/i18n/translation.ts": {
+      "bytes": 261,
+      "lines": 10
+    },
+    "src/layouts/Layout.astro": {
+      "bytes": 65845,
+      "lines": 1719
+    },
+    "src/layouts/MainGridLayout.astro": {
+      "bytes": 41840,
+      "lines": 951
+    },
+    "src/pages/404.astro": {
+      "bytes": 2658,
+      "lines": 74
+    },
+    "src/pages/[...page].astro": {
+      "bytes": 2251,
+      "lines": 71
+    },
+    "src/pages/about.astro": {
+      "bytes": 666,
+      "lines": 23
+    },
+    "src/pages/admin/index.astro": {
+      "bytes": 19952,
+      "lines": 516
+    },
+    "src/pages/admin/moments.astro": {
+      "bytes": 34357,
+      "lines": 785
+    },
+    "src/pages/admin/notebooks.astro": {
+      "bytes": 33810,
+      "lines": 752
+    },
+    "src/pages/anime.astro": {
+      "bytes": 13033,
+      "lines": 349
+    },
+    "src/pages/api/allPostMeta.json.ts": {
+      "bytes": 528,
+      "lines": 20
+    },
+    "src/pages/archive.astro": {
+      "bytes": 784,
+      "lines": 27
+    },
+    "src/pages/bangumi.astro": {
+      "bytes": 10644,
+      "lines": 305
+    },
+    "src/pages/blog/[...slug].astro": {
+      "bytes": 430,
+      "lines": 16
+    },
+    "src/pages/categories/[category].astro": {
+      "bytes": 17924,
+      "lines": 522
+    },
+    "src/pages/categories/index.astro": {
+      "bytes": 2838,
+      "lines": 70
+    },
+    "src/pages/devices.astro": {
+      "bytes": 5235,
+      "lines": 232
+    },
+    "src/pages/diary.astro": {
+      "bytes": 4160,
+      "lines": 139
+    },
+    "src/pages/friends.astro": {
+      "bytes": 10945,
+      "lines": 297
+    },
+    "src/pages/gallery/[album].astro": {
+      "bytes": 6486,
+      "lines": 166
+    },
+    "src/pages/gallery/index.astro": {
+      "bytes": 8112,
+      "lines": 216
+    },
+    "src/pages/guestbook.astro": {
+      "bytes": 3089,
+      "lines": 91
+    },
+    "src/pages/life/notebooks/remote-entry.astro": {
+      "bytes": 5263,
+      "lines": 243
+    },
+    "src/pages/moments.astro": {
+      "bytes": 14712,
+      "lines": 489
+    },
+    "src/pages/moments/pinned.astro": {
+      "bytes": 10136,
+      "lines": 339
+    },
+    "src/pages/music.astro": {
+      "bytes": 888,
+      "lines": 29
+    },
+    "src/pages/og/[...slug].ts": {
+      "bytes": 8680,
+      "lines": 355
+    },
+    "src/pages/posts/[...slug].astro": {
+      "bytes": 419,
+      "lines": 16
+    },
+    "src/pages/projects.astro": {
+      "bytes": 2965,
+      "lines": 114
+    },
+    "src/pages/robots.txt.ts": {
+      "bytes": 318,
+      "lines": 17
+    },
+    "src/pages/rss.astro": {
+      "bytes": 7378,
+      "lines": 159
+    },
+    "src/pages/rss.xml.ts": {
+      "bytes": 2398,
+      "lines": 64
+    },
+    "src/pages/search.astro": {
+      "bytes": 475,
+      "lines": 16
+    },
+    "src/pages/skills.astro": {
+      "bytes": 3360,
+      "lines": 132
+    },
+    "src/pages/sponsor.astro": {
+      "bytes": 9341,
+      "lines": 217
+    },
+    "src/pages/tags/index.astro": {
+      "bytes": 4443,
+      "lines": 107
+    },
+    "src/pages/timeline.astro": {
+      "bytes": 3042,
+      "lines": 123
+    },
+    "src/plugins/mermaid-render-script.js": {
+      "bytes": 17860,
+      "lines": 692
+    },
+    "src/plugins/plantuml-encoder.js": {
+      "bytes": 5163,
+      "lines": 149
+    },
+    "src/plugins/plantuml-render-script.js": {
+      "bytes": 12825,
+      "lines": 436
+    },
+    "src/plugins/rehype-component-github-card.mjs": {
+      "bytes": 3738,
+      "lines": 96
+    },
+    "src/plugins/rehype-email-protection.mjs": {
+      "bytes": 3364,
+      "lines": 130
+    },
+    "src/plugins/rehype-external-links.mjs": {
+      "bytes": 1104,
+      "lines": 44
+    },
+    "src/plugins/rehype-figure.mjs": {
+      "bytes": 1782,
+      "lines": 65
+    },
+    "src/plugins/rehype-mermaid.mjs": {
+      "bytes": 1578,
+      "lines": 66
+    },
+    "src/plugins/rehype-plantuml.mjs": {
+      "bytes": 2900,
+      "lines": 114
+    },
+    "src/plugins/remark-directive-rehype.js": {
+      "bytes": 2447,
+      "lines": 103
+    },
+    "src/plugins/remark-excerpt.js": {
+      "bytes": 466,
+      "lines": 18
+    },
+    "src/plugins/remark-image-grid.js": {
+      "bytes": 4241,
+      "lines": 170
+    },
+    "src/plugins/remark-mermaid.js": {
+      "bytes": 677,
+      "lines": 25
+    },
+    "src/plugins/remark-plantuml.js": {
+      "bytes": 2327,
+      "lines": 73
+    },
+    "src/plugins/remark-reading-time.mjs": {
+      "bytes": 492,
+      "lines": 16
+    },
+    "src/styles/anime-bangumi.css": {
+      "bytes": 1434,
+      "lines": 38
+    },
+    "src/styles/banner-title.css": {
+      "bytes": 1807,
+      "lines": 63
+    },
+    "src/styles/custom-scrollbar.css": {
+      "bytes": 831,
+      "lines": 38
+    },
+    "src/styles/expressive-code.css": {
+      "bytes": 1890,
+      "lines": 61
+    },
+    "src/styles/fancybox-custom.css": {
+      "bytes": 2248,
+      "lines": 121
+    },
+    "src/styles/firefly-lite.css": {
+      "bytes": 8569,
+      "lines": 409
+    },
+    "src/styles/gallery.css": {
+      "bytes": 184,
+      "lines": 8
+    },
+    "src/styles/layout-styles.css": {
+      "bytes": 27188,
+      "lines": 831
+    },
+    "src/styles/main.css": {
+      "bytes": 18687,
+      "lines": 590
+    },
+    "src/styles/markdown-extend.styl": {
+      "bytes": 19853,
+      "lines": 647
+    },
+    "src/styles/markdown.css": {
+      "bytes": 4239,
+      "lines": 222
+    },
+    "src/styles/mouse.css": {
+      "bytes": 621,
+      "lines": 25
+    },
+    "src/styles/navbar.css": {
+      "bytes": 13511,
+      "lines": 321
+    },
+    "src/styles/photoswipe.css": {
+      "bytes": 859,
+      "lines": 33
+    },
+    "src/styles/scrollbar.css": {
+      "bytes": 1918,
+      "lines": 84
+    },
+    "src/styles/tags.css": {
+      "bytes": 523,
+      "lines": 15
+    },
+    "src/styles/toc.css": {
+      "bytes": 2963,
+      "lines": 154
+    },
+    "src/styles/transition.css": {
+      "bytes": 3546,
+      "lines": 131
+    },
+    "src/styles/variables.styl": {
+      "bytes": 10282,
+      "lines": 330
+    },
+    "src/styles/waves.css": {
+      "bytes": 6256,
+      "lines": 204
+    },
+    "src/styles/widget-responsive.css": {
+      "bytes": 9592,
+      "lines": 488
+    },
+    "src/types/RelationshipConfig.ts": {
+      "bytes": 198,
+      "lines": 10
+    },
+    "src/types/analyticsConfig.ts": {
+      "bytes": 1369,
+      "lines": 27
+    },
+    "src/types/anime.ts": {
+      "bytes": 839,
+      "lines": 18
+    },
+    "src/types/announcementConfig.ts": {
+      "bytes": 486,
+      "lines": 15
+    },
+    "src/types/backgroundWallpaper.ts": {
+      "bytes": 4690,
+      "lines": 112
+    },
+    "src/types/bangumi.ts": {
+      "bytes": 1423,
+      "lines": 57
+    },
+    "src/types/commentConfig.ts": {
+      "bytes": 1545,
+      "lines": 64
+    },
+    "src/types/config.ts": {
+      "bytes": 1727,
+      "lines": 54
+    },
+    "src/types/coverImageConfig.ts": {
+      "bytes": 387,
+      "lines": 10
+    },
+    "src/types/effectsConfig.ts": {
+      "bytes": 884,
+      "lines": 28
+    },
+    "src/types/expressiveCodeConfig.ts": {
+      "bytes": 777,
+      "lines": 24
+    },
+    "src/types/fontConfig.ts": {
+      "bytes": 2556,
+      "lines": 85
+    },
+    "src/types/footerConfig.ts": {
+      "bytes": 167,
+      "lines": 5
+    },
+    "src/types/friendsConfig.ts": {
+      "bytes": 727,
+      "lines": 19
+    },
+    "src/types/galleryConfig.ts": {
+      "bytes": 711,
+      "lines": 19
+    },
+    "src/types/licenseConfig.ts": {
+      "bytes": 80,
+      "lines": 6
+    },
+    "src/types/musicConfig.ts": {
+      "bytes": 1764,
+      "lines": 58
+    },
+    "src/types/navBarConfig.ts": {
+      "bytes": 353,
+      "lines": 21
+    },
+    "src/types/pioConfig.ts": {
+      "bytes": 3170,
+      "lines": 76
+    },
+    "src/types/plantumlConfig.ts": {
+      "bytes": 656,
+      "lines": 17
+    },
+    "src/types/profileConfig.ts": {
+      "bytes": 166,
+      "lines": 12
+    },
+    "src/types/sidebarConfig.ts": {
+      "bytes": 3329,
+      "lines": 88
+    },
+    "src/types/siteConfig.ts": {
+      "bytes": 6028,
+      "lines": 205
+    },
+    "src/types/sponsorConfig.ts": {
+      "bytes": 1338,
+      "lines": 30
+    },
+    "src/utils/build-platform.ts": {
+      "bytes": 1829,
+      "lines": 68
+    },
+    "src/utils/content-utils.ts": {
+      "bytes": 13531,
+      "lines": 471
+    },
+    "src/utils/crypto-utils.ts": {
+      "bytes": 1377,
+      "lines": 48
+    },
+    "src/utils/date-utils.ts": {
+      "bytes": 2194,
+      "lines": 85
+    },
+    "src/utils/fontHelper.ts": {
+      "bytes": 2270,
+      "lines": 80
+    },
+    "src/utils/gallery-utils.ts": {
+      "bytes": 1862,
+      "lines": 62
+    },
+    "src/utils/gist-api.ts": {
+      "bytes": 4514,
+      "lines": 240
+    },
+    "src/utils/icon-loader.ts": {
+      "bytes": 6866,
+      "lines": 302
+    },
+    "src/utils/image-utils.ts": {
+      "bytes": 3301,
+      "lines": 125
+    },
+    "src/utils/language-utils.ts": {
+      "bytes": 1017,
+      "lines": 41
+    },
+    "src/utils/layout-utils.ts": {
+      "bytes": 2409,
+      "lines": 88
+    },
+    "src/utils/lqip-utils.ts": {
+      "bytes": 2473,
+      "lines": 79
+    },
+    "src/utils/navigation-utils.ts": {
+      "bytes": 3659,
+      "lines": 174
+    },
+    "src/utils/responsive-utils.ts": {
+      "bytes": 6329,
+      "lines": 227
+    },
+    "src/utils/sakura-manager.ts": {
+      "bytes": 8876,
+      "lines": 396
+    },
+    "src/utils/setting-utils.ts": {
+      "bytes": 41037,
+      "lines": 1391
+    },
+    "src/utils/timeFormat.ts": {
+      "bytes": 1206,
+      "lines": 45
+    },
+    "src/utils/toc-utils.ts": {
+      "bytes": 10898,
+      "lines": 456
+    },
+    "src/utils/url-utils.ts": {
+      "bytes": 1995,
+      "lines": 65
+    },
+    "svelte.config.js": {
+      "bytes": 121,
+      "lines": 6
+    }
+  },
+  "sourceLines": 53566
+}

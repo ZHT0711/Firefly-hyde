@@ -37,6 +37,9 @@ jobs:
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
+      - name: Check and run property regressions
+        run: pnpm check:tests && pnpm test
+
       - name: Run Astro Check
         run: pnpm astro check
 
@@ -65,3 +68,13 @@ jobs:
 
       - name: Run Astro Build
         run: pnpm astro build
+
+      - name: Prepare browser regression dependencies
+        if: matrix.node == 22
+        run: |
+          pnpm exec pagefind --site dist
+          pnpm exec playwright install --with-deps chromium
+
+      - name: Run browser regressions
+        if: matrix.node == 22
+        run: pnpm test:browser

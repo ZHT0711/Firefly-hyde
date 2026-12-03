@@ -1,0 +1,28 @@
+
+> firefly@6.13.5 test:browser E:\Firefly-hyde
+> playwright test
+
+
+Running 19 tests using 1 worker
+
+  ok  1 tests\browser\lightbox-styles.spec.ts:46:1 › lightbox CSS stays lazy and survives Swup navigation and history (5.4s)
+  ok  2 tests\browser\lightbox-styles.spec.ts:86:1 › lightbox waits for its CSS before binding images (2.0s)
+  ok  3 tests\browser\lightbox-styles.spec.ts:109:1 › failed lightbox CSS can retry on the next content event (2.3s)
+  ok  4 tests\browser\search-errors.spec.ts:4:1 › first-page fragment failure shows an error and recovers through search retry (677ms)
+  ok  5 tests\browser\search-errors.spec.ts:41:1 › late pagination rejection cannot restore an error after new input (1.0s)
+  ok  6 tests\browser\search-reliability.spec.ts:4:1 › pagination failures are visible and retry preserves completed pages (749ms)
+  ok  7 tests\browser\search-reliability.spec.ts:49:2 › obsolete fragment batches stop after input (934ms)
+  ok  8 tests\browser\search-reliability.spec.ts:49:2 › obsolete fragment batches stop after unmount (905ms)
+  ok  9 tests\browser\site.spec.ts:6:2 › home is readable and avoids unused libraries at 390px (588ms)
+  ok 10 tests\browser\site.spec.ts:6:2 › home is readable and avoids unused libraries at 768px (610ms)
+  ok 11 tests\browser\site.spec.ts:6:2 › home is readable and avoids unused libraries at 1024px (598ms)
+  ok 12 tests\browser\site.spec.ts:6:2 › home is readable and avoids unused libraries at 1365px (578ms)
+  ok 13 tests\browser\site.spec.ts:25:1 › real Pagefind search loads once without a HEAD probe (606ms)
+  ok 14 tests\browser\site.spec.ts:38:1 › failed Pagefind module imports can be retried without reloading (968ms)
+  ok 15 tests\browser\site.spec.ts:54:1 › generated result counts paginate completely with only visible fragments fetched (2.4s)
+  ok 16 tests\browser\site.spec.ts:93:1 › late responses cannot overwrite newer input or resurrect cleared results (1.6s)
+  ok 17 tests\browser\site.spec.ts:135:1 › dark mode and Swup retain state across navigation and history (1.2s)
+  ok 18 tests\browser\site.spec.ts:156:1 › dynamically inserted custom icons still initialize the loader exactly once (608ms)
+  ok 19 tests\browser\site.spec.ts:179:1 › Fancybox still opens dynamically inserted SVG images (899ms)
+
+  19 passed (40.5s)

@@ -9,6 +9,11 @@ export const ja: Translation = {
 	[Key.searchNoResults]: "結果が見つかりません。",
 	[Key.searchTypeSomething]: "検索キーワードを入力してください。",
 	[Key.searchLoading]: "検索中...",
+	[Key.searchUnavailable]: "検索は一時的に利用できません。",
+	[Key.searchRetry]: "検索を再試行",
+	[Key.searchPageUnavailable]:
+		"追加の検索結果を読み込めませんでした。表示済みの結果は保持されています。",
+	[Key.searchRetryPage]: "読み込みを再試行",
 	[Key.searchSummary]: "摘要",
 	[Key.searchContent]: "内容",
 	[Key.searchViewMore]: "さらに結果を表示 ({count} 件)",

@@ -4,111 +4,120 @@ import { i18n } from "@i18n/translation";
 import { onMount } from "svelte";
 import Icon from "@/components/common/Icon.svelte";
 import type { SearchResult } from "@/global";
+import { ensurePagefind } from "@/utils/pagefind-loader";
+import { createRequestGate, loadResultPage, type ResultLoader } from "@/utils/search-results";
 import { url as formatUrl } from "@/utils/url-utils";
 
-// --- Props ---
 export let title = i18n(I18nKey.search);
 export let description = "";
-
-// --- State ---
 let keyword = "";
 let results: SearchResult[] = [];
 let isSearching = false;
-let initialized = false;
+let loadError = false;
+let pageError = false;
+let batch: AbortController | undefined;
+let remaining: ResultLoader<SearchResult>[] = [];
+let nextOffset = 0;
+const PAGE_SIZE = 20;
+const requests = createRequestGate();
+let debounceTimer: ReturnType<typeof setTimeout> | undefined;
 
-// 在客户端获取 URL 参数
-const getInitialKeyword = (): string => {
-	if (typeof window !== "undefined") {
-		const searchParams = new URLSearchParams(window.location.search);
-		return searchParams.get("q") || "";
-	}
-	return "";
-};
-
-// --- Mocks for Dev Mode ---
 const fakeResult: SearchResult[] = [
-	{
-		url: formatUrl("/"),
-		meta: { title: "Dev Mode Search Result 1" },
-		excerpt: "This is a <mark>mock</mark> result for development.",
-	},
-	{
-		url: formatUrl("/"),
-		meta: { title: "Dev Mode Search Result 2" },
-		excerpt: "Pagefind only works in <mark>production</mark> build.",
-	},
+	{ url: formatUrl("/"), meta: { title: "Dev Mode Search Result 1" }, excerpt: "This is a <mark>mock</mark> result for development." },
+	{ url: formatUrl("/"), meta: { title: "Dev Mode Search Result 2" }, excerpt: "Pagefind only works in <mark>production</mark> build." },
 ];
 
-// --- Core Search Logic ---
-const search = async () => {
-	if (!initialized || !keyword.trim()) {
-		results = [];
-		return;
-	}
-	isSearching = true;
+function cancelBatch() {
+	const request = requests.invalidate();
+	batch?.abort();
+	batch = undefined;
+	return request;
+}
 
+async function search() {
+	const request = cancelBatch();
+	const query = keyword.trim();
+	results = [];
+	remaining = [];
+	nextOffset = 0;
+	loadError = false;
+	pageError = false;
+	isSearching = Boolean(query);
+	if (!query) return;
+	const controller = new AbortController();
+	batch = controller;
 	try {
-		if (import.meta.env.PROD && window.pagefind) {
-			const response = await window.pagefind.search(keyword);
-			const rawResults = await Promise.all(
-				response.results.map((item) => item.data()),
-			);
-			results = rawResults;
-		} else if (import.meta.env.DEV) {
-			// 开发模式下的模拟结果
-			results = fakeResult.filter(
-				(item) =>
-					item.excerpt.toLowerCase().includes(keyword.toLowerCase()) ||
-					item.meta.title.toLowerCase().includes(keyword.toLowerCase()),
-			);
+		if (import.meta.env.PROD) {
+			await ensurePagefind();
+			if (!requests.isCurrent(request)) return;
+			const response = await window.pagefind.search(query);
+			if (!requests.isCurrent(request)) return;
+			const page = await loadResultPage(response.results, 0, PAGE_SIZE, 4, controller.signal);
+			if (!requests.isCurrent(request)) return;
+			remaining = response.results;
+			nextOffset = page.length;
+			results = page;
+		} else {
+			results = fakeResult.filter((item) => item.excerpt.toLowerCase().includes(query.toLowerCase()) || item.meta.title.toLowerCase().includes(query.toLowerCase()));
 		}
 	} catch (error) {
-		console.error("Search error:", error);
-		results = [];
+		if (requests.isCurrent(request)) {
+			loadError = true;
+			console.warn("Search failed:", error);
+		}
 	} finally {
-		isSearching = false;
+		if (requests.isCurrent(request)) {
+			isSearching = false;
+			batch = undefined;
+		}
 	}
-};
+}
 
-// --- Initialization onMount ---
+async function loadMore() {
+	if (isSearching || nextOffset >= remaining.length) return;
+	const request = cancelBatch();
+	const controller = new AbortController();
+	batch = controller;
+	pageError = false;
+	isSearching = true;
+	try {
+		const page = await loadResultPage(remaining, nextOffset, PAGE_SIZE, 4, controller.signal);
+		if (!requests.isCurrent(request)) return;
+		results = [...results, ...page];
+		nextOffset += page.length;
+	} catch (error) {
+		if (requests.isCurrent(request)) {
+			pageError = true;
+			console.warn("Search pagination failed:", error);
+		}
+	} finally {
+		if (requests.isCurrent(request)) {
+			isSearching = false;
+			batch = undefined;
+		}
+	}
+}
+
 onMount(() => {
-	const initialize = async () => {
-		initialized = true;
-
-		// 从 URL 获取初始关键词
-		const initialKeyword = getInitialKeyword();
-		if (initialKeyword) {
-			keyword = initialKeyword;
-		}
-
-		// 如果有关键词，自动执行搜索
-		if (keyword.trim()) {
-			await search();
-		}
+	keyword = new URLSearchParams(window.location.search).get("q") || "";
+	if (keyword.trim()) void search();
+	return () => {
+		clearTimeout(debounceTimer);
+		cancelBatch();
 	};
-
-	// 开发环境直接初始化
-	if (import.meta.env.DEV) {
-		initialize();
-	} else {
-		// 生产环境等待 Pagefind 加载
-		if (window.pagefind) {
-			initialize();
-		} else {
-			document.addEventListener("pagefindready", initialize, {
-				once: true,
-			});
-		}
-	}
 });
 
-let debounceTimer: NodeJS.Timeout;
-const handleInput = () => {
+function handleInput() {
+	cancelBatch();
 	clearTimeout(debounceTimer);
-	debounceTimer = setTimeout(() => {
-		search();
-	}, 300);
-};
+	results = [];
+	remaining = [];
+	nextOffset = 0;
+	isSearching = false;
+	loadError = false;
+	pageError = false;
+	if (keyword.trim()) debounceTimer = setTimeout(search, 300);
+}
 </script>
 
 <div class="card-base px-6 py-6 md:px-9 md:py-6 mb-4 rounded-(--radius-large)">
@@ -149,7 +158,12 @@ const handleInput = () => {
 <div class="grid grid-cols-1 gap-4">
     <!-- Results Area -->
     <div>
-        {#if isSearching}
+        {#if loadError}
+            <div class="card-base p-10 text-center text-50 rounded-(--radius-large)" role="alert">
+                <p>{i18n(I18nKey.searchUnavailable)}</p>
+                <button class="btn-plain rounded-lg px-4 py-2 mt-3" on:click={search}>{i18n(I18nKey.searchRetry)}</button>
+            </div>
+        {:else if isSearching && results.length === 0}
             <div class="flex justify-center py-10">
                 <Icon icon="svg-spinners:ring-resize" class="text-4xl text-(--primary)" />
             </div>
@@ -168,7 +182,17 @@ const handleInput = () => {
                     </div>
                 {/each}
             </div>
-        {:else if keyword}
+            {#if pageError}
+                <div class="card-base p-6 mt-4 text-center text-50 rounded-(--radius-large)" role="alert">
+                    <p>{i18n(I18nKey.searchPageUnavailable)}</p>
+                    <button class="btn-plain rounded-lg px-4 py-2 mt-3" disabled={isSearching} on:click={loadMore}>{i18n(I18nKey.searchRetryPage)}</button>
+                </div>
+            {:else if nextOffset < remaining.length}
+                <button class="btn-plain rounded-lg px-4 py-3 mt-4" disabled={isSearching} on:click={loadMore}>
+                    {isSearching ? i18n(I18nKey.searchLoading) : i18n(I18nKey.searchViewMore).replace("{count}", String(remaining.length - nextOffset))}
+                </button>
+            {/if}
+        {:else if keyword.trim()}
             <div class="card-base p-10 text-center text-50 rounded-(--radius-large)">
                 {i18n(I18nKey.searchNoResults)}
             </div>

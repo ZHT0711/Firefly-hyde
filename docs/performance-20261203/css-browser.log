@@ -1,0 +1,8 @@
+
+Running 3 tests using 1 worker
+
+  ok 1 tests\browser\lightbox-styles.spec.ts:46:1 › lightbox CSS stays lazy and survives Swup navigation and history (5.3s)
+  ok 2 tests\browser\lightbox-styles.spec.ts:86:1 › lightbox waits for its CSS before binding images (2.0s)
+  ok 3 tests\browser\lightbox-styles.spec.ts:109:1 › failed lightbox CSS can retry on the next content event (2.3s)
+
+  3 passed (24.0s)

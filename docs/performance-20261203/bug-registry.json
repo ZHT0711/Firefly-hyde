@@ -1,0 +1,3002 @@
+{
+  "revision": "e197b67756c056f46bc11a66233a493a361613af",
+  "query": "non-merge reachable commits whose message matches ^fix or 修复",
+  "counts": {
+    "candidates": 245,
+    "conventionalFix": 216,
+    "fullyCovered": 0,
+    "partiallyCovered": 1,
+    "pending": 244
+  },
+  "limitations": [
+    "A commit may fix multiple defects, revert a fix, or merely mention another fix.",
+    "Unlabeled defects and bugs fixed before available history are not enumerated.",
+    "No pending item is counted as a property regression merely because its subsystem has generic tests."
+  ],
+  "records": [
+    {
+      "commit": "19d62839e9378237e34cf661e9b2ea5f36443113",
+      "title": "fix: 移除 manage-package-manager-versions 配置，新增双击同步脚本 sync-blog.cmd",
+      "files": [
+        ".npmrc",
+        "sync-blog.cmd"
+      ],
+      "status": "pending",
+      "properties": [],
+      "note": "Historical failing scenario and regression property not yet reconstructed."
+    },
+    {
+      "commit": "9e0c55de41cbcc4d98af656f9def6d3f0a3af38e",
+      "title": "fix: 修复 CI 检查错误",
+      "files": [
+        "src/components/features/devices/DeviceCard.astro",
+        "src/components/layout/SideBar.astro",
+        "src/components/widget/Announcement.astro",
+        "src/components/widget/Schedule.astro",
+        "src/config/FooterConfig.html",
+        "src/config/externalMomentsConfig.ts",
+        "src/config/navBarConfig.ts",
+        "src/data/projects.ts",
+        "src/i18n/languages/en.ts",
+        "src/i18n/languages/ja.ts",
+        "src/i18n/languages/ru.ts",
+        "src/i18n/languages/zh_CN.ts",
+        "src/i18n/languages/zh_TW.ts",
+        "src/pages/devices.astro",
+        "src/pages/diary.astro",
+        "src/pages/projects.astro",
+        "src/pages/rss.xml.ts",
+        "src/pages/skills.astro",
+        "src/pages/timeline.astro"
+      ],
+      "status": "pending",
+      "properties": [],
+      "note": "Historical failing scenario and regression property not yet reconstructed."
+    },
+    {
+      "commit": "a809dc906d2b7e1c0465f1211aee8fe2b3f9064d",
+      "title": "fix: 适配 GitHub Pages 子路径部署，修复白屏",
+      "files": [
+        "astro.config.mjs",
+        "scripts/sync-obsidian.mjs",
+        "src/components/features/devices/DeviceCard.astro",
+        "src/components/layout/Navbar.astro",
+        "src/components/widget/Announcement.astro",
+        "src/components/widget/Profile.astro",
+        "src/config/FooterConfig.html",
+        "src/config/siteConfig.ts",
+        "src/pages/admin/index.astro",
+        "src/pages/admin/moments.astro",
+        "src/pages/admin/notebooks.astro",
+        "src/pages/devices.astro",
+        "src/pages/diary.astro",
+        "src/pages/moments.astro",
+        "src/pages/moments/pinned.astro",
+        "src/pages/projects.astro",
+        "src/pages/skills.astro",
+        "src/pages/timeline.astro",
+        "src/types/siteConfig.ts",
+        "src/utils/content-utils.ts"
+      ],
+      "status": "partial",
+      "properties": [
+        "URL-1",
+        "URL-2",
+        "URL-3",
+        "URL-4"
+      ],
+      "note": "Base-prefix contract only; this does NOT reproduce or cover the whole historical patch."
+    },
+    {
+      "commit": "2a1fa14ef362e18bfeb16ec0aaba840343ad95eb",
+      "title": "style: 修复 sync 脚本的 biome lint 问题",
+      "files": [
+        "scripts/sync-obsidian.mjs"
+      ],
+      "status": "pending",
+      "properties": [],
+      "note": "Historical failing scenario and regression property not yet reconstructed."
+    },
+    {
+      "commit": "bd1bad9a7891a447a5c8f95d8f90327583599924",
+      "title": "feat: 迁移旧博客配置与内容，接入 Obsidian 自动同步",
+      "files": [
+        ".github/workflows/biome.yml",
+        ".github/workflows/build.yml",
+        ".github/workflows/deploy.yml",
+        ".gitignore",
+        "package.json",
+        "scripts/obsidian-sync-task.cmd",
+        "scripts/sync-obsidian.mjs",
+        "src/config/FooterConfig.html",
+        "src/config/friendsConfig.ts",
+        "src/config/profileConfig.ts",
+        "src/config/siteConfig.ts",
+        "src/constants/lqips.json",
+        "src/content/moments/2026-03-25-源石结晶与目标蛋白结合的猜想.md",
+        "src/content/moments/2026-06-21-本地动态说说.md",
+        "src/content/spec/about.md"
+      ],
+      "status": "pending",
+      "properties": [],
+      "note": "Historical failing scenario and regression property not yet reconstructed."
+    },
+    {
+      "commit": "5579948cbe5a8996304b23a9216210fd0442f79c",
+      "title": "refactor: 整理项目代码并优化配置",
+      "files": [
+        "astro.config.mjs",
+        "public/assets/fonts/Chikushi-A-maru.woff2",
+        "src/components/features/ScrollProgressBar.astro",
+        "src/components/features/TitleChange.astro",
+        "src/components/widget/RelationshipTimer.astro",
+        "src/components/widget/Schedule.astro",
+        "src/config/backgroundWallpaper.ts",
+        "src/config/fontConfig.ts",
+        "src/config/friendsConfig.ts",
+        "src/config/navBarConfig.ts",
+        "src/constants/lqips.json",
+        "src/pages/categories.astro",
+        "src/pages/categories/[category].astro",
+        "src/pages/diary.astro",
+        "src/pages/rss.xml.ts"
+      ],
+      "status": "pending",
+      "properties": [],
+      "note": "Historical failing scenario and regression property not yet reconstructed."
+    },
+    {
+      "commit": "592419b0e02e20919332c0b9eecdb5078640ee69",
+      "title": "fix: Build error (#461)",
+      "files": [
+        "src/components/layout/NavMenuPanel.astro",
+        "src/layouts/MainGridLayout.astro",
+        "src/pages/anime.astro",
+        "src/pages/og/[...slug].ts"
+      ],
+      "status": "pending",
+      "properties": [],
+      "note": "Historical failing scenario and regression property not yet reconstructed."
+    },
+    {
+      "commit": "341e5d9784a95207d5c0dbcad5397035d6cf93ba",
+      "title": "fix: 移除 Calendar 组件中未使用的事件参数",
+      "files": [
+        "src/components/widget/Calendar.astro"
+      ],
+      "status": "pending",
+      "properties": [],
+      "note": "Historical failing scenario and regression property not yet reconstructed."
+    },
+    {
+      "commit": "9b6cd2372efa694960895f15981b0758e38caa32",
+      "title": "feat: 修复关闭侧边栏布局出问题，新增文章详情页可隐藏侧边栏 (#458)",
+      "files": [
+        "src/components/controls/FloatingTOC.astro",
+        "src/config/sidebarConfig.ts",
+        "src/layouts/Layout.astro",
+        "src/layouts/MainGridLayout.astro",
+        "src/types/sidebarConfig.ts"
+      ],
+      "status": "pending",
+      "properties": [],
+      "note": "Historical failing scenario and regression property not yet reconstructed."
+    },
+    {
+      "commit": "2a9e27d2c982833b39f48876a0f486d8608c6d67",
+      "title": "fix: 修复移动端壁纸暗层部分问题",
+      "files": [
+        "src/config/backgroundWallpaper.ts",
+        "src/styles/layout-styles.css",
+        "src/styles/waves.css"
+      ],
+      "status": "pending",
+      "properties": [],
+      "note": "Historical failing scenario and regression property not yet reconstructed."
+    },
+    {
+      "commit": "f63e86ee6bb75bcb7ca169934b86209653d6bac4",
+      "title": "fix: 修复移动端全屏透明模式下滑动壁纸拉伸问题",
+      "files": [
+        "src/styles/layout-styles.css"
+      ],
+      "status": "pending",
+      "properties": [],
+      "note": "Historical failing scenario and regression property not yet reconstructed."
+    },
+    {
+      "commit": "5c300e1b582e804d22082ec3bf5491d7bb0e11ff",
+      "title": "fix: 修复部分组件图标引用缺少 is:inline",
+      "files": [
+        "src/components/layout/PostCard.astro",
+        "src/pages/anime.astro"
+      ],
+      "status": "pending",
+      "properties": [],
+      "note": "Historical failing scenario and regression property not yet reconstructed."
+    },
+    {
+      "commit": "d0ff37cf17cd272b1cdaa5fe323b6a2a0f3ecbd0",
+      "title": "fix(site-info): detect EdgeOne Pages and ESA Pages build platforms and support custom platform labels (#449)",
+      "files": [
+        "src/components/widget/SiteInfo.astro",
+        "src/utils/build-platform.ts"
+      ],
+      "status": "pending",
+      "properties": [],
+      "note": "Historical failing scenario and regression property not yet reconstructed."
+    },
+    {
+      "commit": "fcee670b917eb6925b9ba46c8e37cb4705850e6a",
+      "title": "fix: 修复更多标签跳转路径问题 #450",
+      "files": [
+        "src/components/widget/Tags.astro"
+      ],
+      "status": "pending",
+      "properties": [],
+      "note": "Historical failing scenario and regression property not yet reconstructed."
+    },
+    {
+      "commit": "77000c7b8ae4b002d53115d3cef79cce3e31c82a",
+      "title": "fix: 统一移动端/平板横幅高度",
+      "files": [
+        "src/styles/layout-styles.css"
+      ],
+      "status": "pending",
+      "properties": [],
+      "note": "Historical failing scenario and regression property not yet reconstructed."
+    },
+    {
+      "commit": "35a53931b8fa7c8883494fb3ce33c04068c667e1",
+      "title": "fix: 统一 SSR 与 JS 的 main-content top 值，消除页面加载闪烁",
+      "files": [
+        "src/config/backgroundWallpaper.ts",
+        "src/layouts/Layout.astro",
+        "src/utils/setting-utils.ts"
+      ],
+      "status": "pending",
+      "properties": [],
+      "note": "Historical failing scenario and regression property not yet reconstructed."
+    },
+    {
+      "commit": "11c2e981f7aa60914e8a632ddf610fb41d1f0661",
+      "title": "fix: 修复 SVG 图片在灯箱中无法显示的问题 (#446)",
+      "files": [
+        "src/components/features/FancyboxManager.astro"
+      ],
+      "status": "pending",
+      "properties": [],
+      "note": "Historical failing scenario and regression property not yet reconstructed."
+    },
+    {
+      "commit": "11ed00d89c343cea400348eeae0cc038ed479c07",
+      "title": "fix: 修复移动端/平板端水波纹被暗层遮挡的问题",
+      "files": [
+        "src/styles/waves.css"
+      ],
+      "status": "pending",
+      "properties": [],
+      "note": "Historical failing scenario and regression property not yet reconstructed."
+    },
+    {
+      "commit": "5c901665faa0938e5386077caa19610c7d704b8d",
+      "title": "fix: 将分页响应式断点从768px调整为1024px以适配平板竖屏",
+      "files": [
+        "src/components/common/ClientPagination.svelte",
+        "src/components/common/Pagination.astro"
+      ],
+      "status": "pending",
+      "properties": [],
+      "note": "Historical failing scenario and regression property not yet reconstructed."
+    },
+    {
+      "commit": "8ea63288d36789de371822eeeb962af12b467e52",
+      "title": "fix: 修复移动端分页按钮溢出屏幕问题",
+      "files": [
+        "src/components/common/Pagination.astro"
+      ],
+      "status": "pending",
+      "properties": [],
+      "note": "Historical failing scenario and regression property not yet reconstructed."
+    },
+    {
+      "commit": "026cb61322c10187001db139bd40a14e9d000304",
+      "title": "fix: 修复 Bilibili 封面图 403 防盗链问题",
+      "files": [
+        "src/components/pages/anime/AnimeCard.svelte",
+        "src/components/pages/anime/AnimeDetailModal.svelte"
+      ],
+      "status": "pending",
+      "properties": [],
+      "note": "Historical failing scenario and regression property not yet reconstructed."
+    },
+    {
+      "commit": "9514ad3dc20cb79c61e10dd39e465cd63b0ffa64",
+      "title": "fix: 移动端动漫弹窗海报固定高度，避免遮挡详情内容",
+      "files": [
+        "src/components/pages/anime/AnimeDetailModal.svelte"
+      ],
+      "status": "pending",
+      "properties": [],
+      "note": "Historical failing scenario and regression property not yet reconstructed."
+    },
+    {
+      "commit": "7deb27f42b7338fa86f27808e7ee168c1b5348b4",
+      "title": "feat: 使用 Astro Font API 重构字体管理 (#442)",
+      "files": [
+        "astro.config.mjs",
+        "public/assets/fonts/GreatVibes-Regular-2.otf",
+        "scripts/subset-fonts.ts",
+        "src/components/README.md",
+        "src/components/features/FontManager.astro",
+        "src/components/features/FontSetup.astro",
+        "src/config/fontConfig.ts",
+        "src/config/index.ts",
+        "src/layouts/Layout.astro",
+        "src/styles/expressive-code.css",
+        "src/styles/markdown.css",
+        "src/types/config.ts",
+        "src/types/fontConfig.ts",
+        "src/utils/fontHelper.ts"
+      ],
+      "status": "pending",
+      "properties": [],
+      "note": "Historical failing scenario and regression property not yet reconstructed."
+    },
+    {
+      "commit": "ab08cd81fb6fd1804ef5ce875b30c2f6d7ac14d4",
+      "title": "fix: 修复Bilibili追番数据获取不完整，增加数据获取时间显示",
+      "files": [
+        "src/pages/anime.astro"
+      ],
+      "status": "pending",
+      "properties": [],
+      "note": "Historical failing scenario and regression property not yet reconstructed."
+    },
+    {
+      "commit": "35cd46915c98b5aa21c7ebfb74f2e9121ba5849a",
+      "title": "fix: 移动端导航栏去掉底部圆角",
+      "files": [
+        "src/styles/navbar.css"
+      ],
+      "status": "pending",
+      "properties": [],
+      "note": "Historical failing scenario and regression property not yet reconstructed."
+    },
+    {
+      "commit": "d9726617bbbe307bc44673e0f0e38f12fe253e51",
+      "title": "fix: 修复导航栏设置面板轮播开关失效和全屏模式水波纹被暗层遮挡",
+      "files": [
+        "src/layouts/MainGridLayout.astro",
+        "src/styles/layout-styles.css"
+      ],
+      "status": "pending",
+      "properties": [],
+      "note": "Historical failing scenario and regression property not yet reconstructed."
+    },
+    {
+      "commit": "5fdb113c236980b8aaa7b4ea0d8aa986fa6afee3",
+      "title": "fix: 修复追番详情弹窗定位问题，使用use:portal挂载到body",
+      "files": [
+        "src/components/pages/anime/AnimeDetailModal.svelte"
+      ],
+      "status": "pending",
+      "properties": [],
+      "note": "Historical failing scenario and regression property not yet reconstructed."
+    },
+    {
+      "commit": "2a645f1a78a3036eb181d97cad711daee7a1b922",
+      "title": "fix: 适配分页组件透明模式、卡片边框和亮暗模式",
+      "files": [
+        "src/components/common/ClientPagination.svelte",
+        "src/components/common/Pagination.astro",
+        "src/styles/main.css"
+      ],
+      "status": "pending",
+      "properties": [],
+      "note": "Historical failing scenario and regression property not yet reconstructed."
+    },
+    {
+      "commit": "53fad2d79e2bb46f01e192a4b66ddd198d3225b4",
+      "title": "fix: 修复 Profile 组件 showOnPostPage/showOnNonPostPage 不生效的问题 (#437)",
+      "files": [
+        "src/components/widget/Profile.astro"
+      ],
+      "status": "pending",
+      "properties": [],
+      "note": "Historical failing scenario and regression property not yet reconstructed."
+    },
+    {
+      "commit": "a29ffc6ba9cfa80f9335ac2f886b8f987cde2e3c",
+      "title": "chore: 整理代码格式与配置，移除冗余代码",
+      "files": [
+        "src/components/common/CopyMessage.svelte",
+        "src/components/controls/DisplaySettingsIntegrated.svelte",
+        "src/components/features/DevToolsWarning.astro",
+        "src/components/layout/CategoryBar.astro",
+        "src/components/layout/Footer.astro",
+        "src/components/layout/SideBar.astro",
+        "src/components/moments/MomentCard.astro",
+        "src/components/moments/MomentsCover.astro",
+        "src/components/widget/AiSummary.astro",
+        "src/components/widget/QuoteOfTheDay.astro",
+        "src/components/widget/UmamiStats.astro",
+        "src/components/widgets/GlobalAudio.astro",
+        "src/components/widgets/MusicPlayer.astro",
+        "src/config/externalMomentsConfig.ts",
+        "src/config/fontConfig.ts",
+        "src/config/friendsConfig.ts",
+        "src/config/musicConfig.ts",
+        "src/config/navBarConfig.ts",
+        "src/config/sidebarConfig.ts",
+        "src/config/siteConfig.ts",
+        "src/content.config.ts",
+        "src/data/moments.ts",
+        "src/data/music.json",
+        "src/data/music.ts",
+        "src/i18n/languages/zh_CN.ts",
+        "src/layouts/Layout.astro",
+        "src/layouts/MainGridLayout.astro",
+        "src/pages/archive.astro",
+        "src/pages/blog/[...slug].astro",
+        "src/pages/categories.astro",
+        "src/pages/categories/[category].astro",
+        "src/pages/diary.astro",
+        "src/pages/life/notebooks/remote-entry.astro",
+        "src/pages/moments.astro",
+        "src/pages/moments/pinned.astro",
+        "src/pages/music.astro",
+        "src/types/RelationshipConfig.ts",
+        "src/types/siteConfig.ts",
+        "src/utils/content-utils.ts",
+        "src/utils/gist-api.ts",
+        "src/utils/setting-utils.ts"
+      ],
+      "status": "pending",
+      "properties": [],
+      "note": "Historical failing scenario and regression property not yet reconstructed."
+    },
+    {
+      "commit": "c5ff5f301add061d466aac1507fc92cf823e43f0",
+      "title": "fix: 修复可能出现加密相册页面样式未加载情况 (#426)",
+      "files": [
+        "src/pages/gallery/[album].astro",
+        "src/styles/gallery.css",
+        "src/styles/main.css"
+      ],
+      "status": "pending",
+      "properties": [],
+      "note": "Historical failing scenario and regression property not yet reconstructed."
+    },
+    {
+      "commit": "3aa1d61d98b14d54961c896809f1981784b178dd",
+      "title": "fix: 修复导航栏背景视频播放图标状态不同步的问题",
+      "files": [
+        "src/components/features/BackgroundPlayer.astro",
+        "src/components/layout/Navbar.astro"
+      ],
+      "status": "pending",
+      "properties": [],
+      "note": "Historical failing scenario and regression property not yet reconstructed."
+    },
+    {
+      "commit": "dbc9ca76bd4bccaa61549bcaf086baba8ae1d44d",
+      "title": "feat: add devtools warning component and related config",
+      "files": [
+        "README.md",
+        "package.json",
+        "pnpm-lock.yaml",
+        "src/components/features/DevToolsWarning.astro",
+        "src/config/friendsConfig.ts",
+        "src/config/siteConfig.ts",
+        "src/content/blog/欢迎提示组件.md",
+        "src/layouts/MainGridLayout.astro",
+        "src/types/backgroundWallpaper.ts",
+        "src/types/siteConfig.ts"
+      ],
+      "status": "pending",
+      "properties": [],
+      "note": "Historical failing scenario and regression property not yet reconstructed."
+    },
+    {
+      "commit": "3ff35751b2e97a78e9c08029311eebb03df40706",
+      "title": "feat: 更新 Twikoo JS 文件地址至 1.7.12 版本修复部分问题",
+      "files": [
+        "src/components/comment/Twikoo.astro",
+        "src/config/commentConfig.ts"
+      ],
+      "status": "pending",
+      "properties": [],
+      "note": "Historical failing scenario and regression property not yet reconstructed."
+    },
+    {
+      "commit": "b5011679ea9dbfe59abd41ba9ba33799431989f4",
+      "title": "fix: 调整站点信息组件中的文本大小",
+      "files": [
+        "src/components/widget/SiteInfo.astro"
+      ],
+      "status": "pending",
+      "properties": [],
+      "note": "Historical failing scenario and regression property not yet reconstructed."
+    },
+    {
+      "commit": "4c52e36c5cff92bce9e64299bac011aa0f35572c",
+      "title": "feat(sidebar&widget): add weather sidebar widget and optimize styles",
+      "files": [
+        "src/components/widget/AiSummary.astro",
+        "src/components/widget/Weather.astro",
+        "src/config/sidebarConfig.ts"
+      ],
+      "status": "pending",
+      "properties": [],
+      "note": "Historical failing scenario and regression property not yet reconstructed."
+    },
+    {
+      "commit": "e33823754234725fbb6361dca67881cad83f8930",
+      "title": "feat: 添加天气侧边栏组件和Insta360 Luna Ultra设备信息",
+      "files": [
+        "public/images/device/Insta360 Luna Ultra.webp",
+        "src/components/layout/SideBar.astro",
+        "src/components/widget/Weather.astro",
+        "src/config/sidebarConfig.ts",
+        "src/content/blog/Todo/Todo.md",
+        "src/data/devices.ts",
+        "src/types/config.ts"
+      ],
+      "status": "pending",
+      "properties": [],
+      "note": "Historical failing scenario and regression property not yet reconstructed."
+    },
+    {
+      "commit": "f3a20df3470cf6dc28b123229abef968ba84c965",
+      "title": "fix: 调整站点域名展示逻辑，改为可折叠项目并全宽显示",
+      "files": [
+        "src/components/widget/SiteInfo.astro"
+      ],
+      "status": "pending",
+      "properties": [],
+      "note": "Historical failing scenario and regression property not yet reconstructed."
+    },
+    {
+      "commit": "29c9fad513bcac03e95378aeefbb4cfc95b4abcc",
+      "title": "fix: 默认关闭广告栏组件",
+      "files": [
+        "src/config/sidebarConfig.ts"
+      ],
+      "status": "pending",
+      "properties": [],
+      "note": "Historical failing scenario and regression property not yet reconstructed."
+    },
+    {
+      "commit": "3fd2b77999151cf94a328c30178d3a016fc0e0ca",
+      "title": "fix: 移除未使用的 getDefaultBackground 导入和相关代码",
+      "files": [
+        "src/layouts/Layout.astro"
+      ],
+      "status": "pending",
+      "properties": [],
+      "note": "Historical failing scenario and regression property not yet reconstructed."
+    },
+    {
+      "commit": "b435316a6632a233300ecd7ba0fe6c4b3030c0e3",
+      "title": "fix: 移除部分无效构建平台检测逻辑",
+      "files": [
+        "src/components/widget/SiteInfo.astro"
+      ],
+      "status": "pending",
+      "properties": [],
+      "note": "Historical failing scenario and regression property not yet reconstructed."
+    },
+    {
+      "commit": "080b8153c719667c09b85416c14cfd6085b5778a",
+      "title": "fix: 生产构建中保留 console.warn / console.error (#399)",
+      "files": [
+        "astro.config.mjs"
+      ],
+      "status": "pending",
+      "properties": [],
+      "note": "Historical failing scenario and regression property not yet reconstructed."
+    },
+    {
+      "commit": "6ca032e460acc90d17e57ee06822480c0e9bdd96",
+      "title": "refactor: 统一侧边栏组件配置传递方式",
+      "files": [
+        "src/components/layout/SideBar.astro",
+        "src/components/widget/Advertisement.astro",
+        "src/components/widget/Announcement.astro",
+        "src/components/widget/Calendar.astro",
+        "src/components/widget/Categories.astro",
+        "src/components/widget/Music.astro",
+        "src/components/widget/SidebarTOC.astro",
+        "src/components/widget/SiteInfo.astro",
+        "src/components/widget/SiteStats.astro",
+        "src/components/widget/Tags.astro",
+        "src/config/index.ts",
+        "src/config/sidebarConfig.ts",
+        "src/types/config.ts"
+      ],
+      "status": "pending",
+      "properties": [],
+      "note": "Historical failing scenario and regression property not yet reconstructed."
+    },
+    {
+      "commit": "72cad616dc891fd6b6fe71a23ee28eb7eeeadbac",
+      "title": "fix(BangumiGrid): 修复动态模式下的加载状态管理",
+      "files": [
+        "src/components/pages/bangumi/BangumiGrid.svelte"
+      ],
+      "status": "pending",
+      "properties": [],
+      "note": "Historical failing scenario and regression property not yet reconstructed."
+    },
+    {
+      "commit": "7906ec4682cad126f1f91cdd514fbcd35ab817eb",
+      "title": "fix(ArchivePanel): 修复默认折叠页面按钮显示异常的问题 (#391)",
+      "files": [
+        "src/components/controls/ArchivePanel.svelte"
+      ],
+      "status": "pending",
+      "properties": [],
+      "note": "Historical failing scenario and regression property not yet reconstructed."
+    },
+    {
+      "commit": "1ef01cc225d7386263c06020535dfa73eab75c7a",
+      "title": "chore: 更新友链配置与待办事项",
+      "files": [
+        "src/config/friendsConfig.ts",
+        "src/content/blog/Todo/Todo.md"
+      ],
+      "status": "pending",
+      "properties": [],
+      "note": "Historical failing scenario and regression property not yet reconstructed."
+    },
+    {
+      "commit": "1f6286476d064ef8609cf23f6bd59fa7b377143b",
+      "title": "chore: 更新配置、友链与版本展示逻辑",
+      "files": [
+        "astro.config.mjs",
+        "src/components/layout/Footer.astro",
+        "src/config/FooterConfig.html",
+        "src/config/friendsConfig.ts",
+        "src/content/blog/Todo/Todo.md"
+      ],
+      "status": "pending",
+      "properties": [],
+      "note": "Historical failing scenario and regression property not yet reconstructed."
+    },
+    {
+      "commit": "b2747a3e4a8d119eeade1e5e03627a4c0cdfc90c",
+      "title": "fix(lqip-utils): 修复 LQIP 渐变函数中的 compact 检查逻辑",
+      "files": [
+        "src/utils/lqip-utils.ts"
+      ],
+      "status": "pending",
+      "properties": [],
+      "note": "Historical failing scenario and regression property not yet reconstructed."
+    },
+    {
+      "commit": "e5912b7c630ec49f615f97a0b898fffd43372d99",
+      "title": "fix(LightDarkSwitch): 修复切换颜色模式后导航栏图标未刷新的问题 (#388)",
+      "files": [
+        "src/components/controls/LightDarkSwitch.svelte"
+      ],
+      "status": "pending",
+      "properties": [],
+      "note": "Historical failing scenario and regression property not yet reconstructed."
+    },
+    {
+      "commit": "7c8f353666563beb0dd02d1f314039679ee86b9b",
+      "title": "fix(MusicPlayer): 修复打开播放列表时未刷新歌词开启状态的问题 (#389)",
+      "files": [
+        "src/components/features/MusicPlayer.astro"
+      ],
+      "status": "pending",
+      "properties": [],
+      "note": "Historical failing scenario and regression property not yet reconstructed."
+    },
+    {
+      "commit": "3a7efba171305a2ed45d74e1f47593d2d5cd460f",
+      "title": "fix: 修复加密相册在解密后LQIP没有淡人原图",
+      "files": [
+        "src/components/features/EncryptedContent.astro"
+      ],
+      "status": "pending",
+      "properties": [],
+      "note": "Historical failing scenario and regression property not yet reconstructed."
+    },
+    {
+      "commit": "f8aa0bd2410c9b5efe01909d6e844519a7474639",
+      "title": "fix: 更新图标组件的属性以支持内联样式",
+      "files": [
+        "src/pages/categories/index.astro"
+      ],
+      "status": "pending",
+      "properties": [],
+      "note": "Historical failing scenario and regression property not yet reconstructed."
+    },
+    {
+      "commit": "e02e8f6179c814cc0f5adf7ea9b0de1708784b13",
+      "title": "fix: 调整日历组件按钮间距及热力图容器样式",
+      "files": [
+        "src/components/widget/Calendar.astro"
+      ],
+      "status": "pending",
+      "properties": [],
+      "note": "Historical failing scenario and regression property not yet reconstructed."
+    },
+    {
+      "commit": "606a43268b7137c655e2d94891acdf92fe2221b5",
+      "title": "fix: 修复全部标签页面标签未适配深色模式的问题 (#381)",
+      "files": [
+        "src/pages/tags/index.astro"
+      ],
+      "status": "pending",
+      "properties": [],
+      "note": "Historical failing scenario and regression property not yet reconstructed."
+    },
+    {
+      "commit": "fdb0a478d936aca38822fe350c2d07f9fed11807",
+      "title": "1. 新增多语言国际化key `moments` 并补充各语言翻译 2. 重构归档逻辑以及统计，整合文章、动态、番组和生活内容到统一归档列表 3. 为归档项添加类型标签和统计信息卡片 4. 更新友链站点地址 5. 修复文档中的i18n文件路径错误 6. 删除无用的博客图片资源",
+      "files": [
+        "src/components/controls/ArchivePanel.svelte",
+        "src/config/friendsConfig.ts",
+        "src/content/blog/Categories/给博客增加单个和全部分类页面.md",
+        "src/content/blog/image.png",
+        "src/content/blog/归档统计.md",
+        "src/i18n/i18nKey.ts",
+        "src/i18n/languages/en.ts",
+        "src/i18n/languages/ja.ts",
+        "src/i18n/languages/ru.ts",
+        "src/i18n/languages/zh_CN.ts",
+        "src/i18n/languages/zh_TW.ts",
+        "src/pages/archive.astro",
+        "src/utils/content-utils.ts"
+      ],
+      "status": "pending",
+      "properties": [],
+      "note": "Historical failing scenario and regression property not yet reconstructed."
+    },
+    {
+      "commit": "fead4c342590abb25c99c8d23e1816a5852e0fc8",
+      "title": "fix: 修复文章封面图被强制裁切 (#376)",
+      "files": [
+        "src/components/common/CoverImage.astro"
+      ],
+      "status": "pending",
+      "properties": [],
+      "note": "Historical failing scenario and regression property not yet reconstructed."
+    },
+    {
+      "commit": "4c7eccca66b4eecdecd6a22e4b1c54d67c00e5fd",
+      "title": "fix: 修复home icon颜色显示异常 (#374)",
+      "files": [
+        "src/components/layout/CategoryBar.astro"
+      ],
+      "status": "pending",
+      "properties": [],
+      "note": "Historical failing scenario and regression property not yet reconstructed."
+    },
+    {
+      "commit": "2a3ceb81760fa44258d3a24c41bad80239ed7b7d",
+      "title": "refactor(config): 更新配置项与新增友链",
+      "files": [
+        "src/config/friendsConfig.ts",
+        "src/config/profileConfig.ts"
+      ],
+      "status": "pending",
+      "properties": [],
+      "note": "Historical failing scenario and regression property not yet reconstructed."
+    },
+    {
+      "commit": "40eb9599e8e6ed36ff8e97ca234efae618491c5a",
+      "title": "fix: 修复Live2d看板娘自定义提示语失效",
+      "files": [
+        "src/components/features/Live2DWidget.astro"
+      ],
+      "status": "pending",
+      "properties": [],
+      "note": "Historical failing scenario and regression property not yet reconstructed."
+    },
+    {
+      "commit": "6cc360497c224ca93ce57224d2268710432f997c",
+      "title": "fix: 修正tsconfig.json中的路径前缀",
+      "files": [
+        "tsconfig.json"
+      ],
+      "status": "pending",
+      "properties": [],
+      "note": "Historical failing scenario and regression property not yet reconstructed."
+    },
+    {
+      "commit": "008c9e5b9a1e04659445c3cc63ad6a6bbdfd829f",
+      "title": "fix: 修正Umami会话回放配置中的拼写错误",
+      "files": [
+        "src/components/analytics/UmamiAnalytics.astro",
+        "src/config/siteConfig.ts",
+        "src/layouts/Layout.astro",
+        "src/types/config.ts"
+      ],
+      "status": "pending",
+      "properties": [],
+      "note": "Historical failing scenario and regression property not yet reconstructed."
+    },
+    {
+      "commit": "b653af4e6f82352c5e857e0b29c679e50ade69f9",
+      "title": "fix: 修复Live2D看板娘模型位置偏移无效、模型无法使用外部直连 #357",
+      "files": [
+        "src/components/features/Live2DWidget.astro",
+        "src/config/pioConfig.ts",
+        "src/types/config.ts"
+      ],
+      "status": "pending",
+      "properties": [],
+      "note": "Historical failing scenario and regression property not yet reconstructed."
+    },
+    {
+      "commit": "f70023ded9a970bf6ed2a09e121f3d8b1da46ee3",
+      "title": "fix: 修复部分配置下, 移动端横幅和文章列表间距过大",
+      "files": [
+        "src/layouts/Layout.astro",
+        "src/styles/layout-styles.css",
+        "src/utils/setting-utils.ts"
+      ],
+      "status": "pending",
+      "properties": [],
+      "note": "Historical failing scenario and regression property not yet reconstructed."
+    },
+    {
+      "commit": "be4a1f0d0185b0b55aa048b6a3799bd9510b1e84",
+      "title": "fix: 修复无法正常渲染图标 material-symbols:chevron-right-rounded 的问题",
+      "files": [
+        "src/components/layout/NavMenuPanel.astro"
+      ],
+      "status": "pending",
+      "properties": [],
+      "note": "Historical failing scenario and regression property not yet reconstructed."
+    },
+    {
+      "commit": "879b2bf635b6cd7278b689f48df51780ea4cf821",
+      "title": "功能（好友）：添加好友搜索占位符并优化配置",
+      "files": [
+        "src/config/friendsConfig.ts",
+        "src/content/spec/friends.mdx",
+        "src/i18n/i18nKey.ts",
+        "src/i18n/languages/en.ts",
+        "src/i18n/languages/ja.ts",
+        "src/i18n/languages/ru.ts",
+        "src/i18n/languages/zh_CN.ts",
+        "src/i18n/languages/zh_TW.ts",
+        "src/pages/friends.astro"
+      ],
+      "status": "pending",
+      "properties": [],
+      "note": "Historical failing scenario and regression property not yet reconstructed."
+    },
+    {
+      "commit": "5de622881fea6b55877a21faf6e9ff8fc96f696d",
+      "title": "fix: 修复非 sticky 导航栏在全屏壁纸顶部出现的空白问题",
+      "files": [
+        "src/styles/layout-styles.css"
+      ],
+      "status": "pending",
+      "properties": [],
+      "note": "Historical failing scenario and regression property not yet reconstructed."
+    },
+    {
+      "commit": "7de01febac4a3c14472c550ba5ac51542dd9831b",
+      "title": "fix: 修复 l2d-widget 气泡样式问题",
+      "files": [
+        "src/components/features/Live2DWidget.astro",
+        "src/config/pioConfig.ts"
+      ],
+      "status": "pending",
+      "properties": [],
+      "note": "Historical failing scenario and regression property not yet reconstructed."
+    },
+    {
+      "commit": "7acd365df228a8f37eea471ae52bbaf075edd29c",
+      "title": "chore: 整理代码格式并修复小问题",
+      "files": [
+        "astro.config.mjs",
+        "src/components/atoms/Icon/types.ts",
+        "src/components/atoms/index.ts",
+        "src/components/features/TitleChange.astro",
+        "src/components/features/diary/MomentCard.astro",
+        "src/components/features/diary/index.ts",
+        "src/components/features/diary/types.ts",
+        "src/components/features/page-header/index.ts",
+        "src/components/features/page-header/types.ts",
+        "src/components/features/projects/index.ts",
+        "src/components/features/projects/types.ts",
+        "src/components/widget/Schedule.astro",
+        "src/config/FooterConfig.html",
+        "src/config/announcementConfig.ts",
+        "src/config/backgroundWallpaper.ts",
+        "src/config/friendsConfig.ts",
+        "src/config/navBarConfig.ts",
+        "src/config/profileConfig.ts",
+        "src/config/siteConfig.ts",
+        "src/data/devices.ts",
+        "src/data/diary.ts",
+        "src/data/projects.ts",
+        "src/data/skills.ts",
+        "src/i18n/i18nKey.ts",
+        "src/i18n/languages/ru.ts",
+        "src/layouts/Layout.astro",
+        "src/pages/diary.astro",
+        "src/pages/timeline.astro",
+        "src/utils/icon-loader.ts",
+        "src/utils/timeFormat.ts"
+      ],
+      "status": "pending",
+      "properties": [],
+      "note": "Historical failing scenario and regression property not yet reconstructed."
+    },
+    {
+      "commit": "ccc8239a9514b5d05ae8c71b6fc456472cac4df9",
+      "title": "fix: 删除不再需要的文件",
+      "files": [
+        "public/robots.txt"
+      ],
+      "status": "pending",
+      "properties": [],
+      "note": "Historical failing scenario and regression property not yet reconstructed."
+    },
+    {
+      "commit": "2dd77a8a0d00a8d9173e19f75de67d815b558089",
+      "title": "fix(FooterConfig): 修复版本号多打了一个v的问题",
+      "files": [
+        "src/config/FooterConfig.html"
+      ],
+      "status": "pending",
+      "properties": [],
+      "note": "Historical failing scenario and regression property not yet reconstructed."
+    },
+    {
+      "commit": "685b894f7b5cf1e721bb567c3b504592acd4eb4e",
+      "title": "fix: 优化切换全屏壁纸时的内容布局定位",
+      "files": [
+        "src/styles/main.css",
+        "src/utils/setting-utils.ts"
+      ],
+      "status": "pending",
+      "properties": [],
+      "note": "Historical failing scenario and regression property not yet reconstructed."
+    },
+    {
+      "commit": "1ba8d3986a894e5703c4c9a0c06595681b724100",
+      "title": "fix: 调整覆盖模式下的主内容位置和样式",
+      "files": [
+        "src/constants/icons.ts",
+        "src/layouts/Layout.astro"
+      ],
+      "status": "pending",
+      "properties": [],
+      "note": "Historical failing scenario and regression property not yet reconstructed."
+    },
+    {
+      "commit": "4cdb15de9ef077d308982d27a741ddb239f52627",
+      "title": "fix: 增加横幅标题隐藏时的 CSS 选择器特异性，以覆盖全屏和叠加模式",
+      "files": [
+        "src/styles/layout-styles.css"
+      ],
+      "status": "pending",
+      "properties": [],
+      "note": "Historical failing scenario and regression property not yet reconstructed."
+    },
+    {
+      "commit": "87b721ca16854cc8f7c840d52cd52314303d20cb",
+      "title": "fix: 优化内容定位过程中的 CSS 过渡动画处理，防止不必要的动画触发",
+      "files": [
+        "src/utils/setting-utils.ts"
+      ],
+      "status": "pending",
+      "properties": [],
+      "note": "Historical failing scenario and regression property not yet reconstructed."
+    },
+    {
+      "commit": "3bd88faecbe275ab562b7bc00d384a2d5b88ba68",
+      "title": "fix: 优化全屏模式切换时的动画处理，防止快速切换导致的竞态问题",
+      "files": [
+        "src/utils/setting-utils.ts"
+      ],
+      "status": "pending",
+      "properties": [],
+      "note": "Historical failing scenario and regression property not yet reconstructed."
+    },
+    {
+      "commit": "928491c29a686eeb79179402be956a95321c20b7",
+      "title": "fix: 优化壁纸模式切换时的动画支持",
+      "files": [
+        "src/utils/setting-utils.ts"
+      ],
+      "status": "pending",
+      "properties": [],
+      "note": "Historical failing scenario and regression property not yet reconstructed."
+    },
+    {
+      "commit": "5e3c7e8d309ba271dbfcb7ed8bbfb066d6bf58e9",
+      "title": "fix: 修复部分布局异常",
+      "files": [
+        "src/layouts/Layout.astro"
+      ],
+      "status": "pending",
+      "properties": [],
+      "note": "Historical failing scenario and regression property not yet reconstructed."
+    },
+    {
+      "commit": "cb865e6fdd2be9ace3a31c80acba7bd4602ffbf2",
+      "title": "fix(滚动条): 优化自定义滚动条样式并修复生产环境显示问题",
+      "files": [
+        "src/content/posts/Todo/Todo.md",
+        "src/styles/custom-scrollbar.css"
+      ],
+      "status": "pending",
+      "properties": [],
+      "note": "Historical failing scenario and regression property not yet reconstructed."
+    },
+    {
+      "commit": "f4637cf2f4e3d852c74df68a80a4a3f5bf70befd",
+      "title": "feat: 添加日记功能增强和组件优化",
+      "files": [
+        "DIARY_PORTING_GUIDE.md",
+        "src/components/features/ScrollProgressBar.astro",
+        "src/components/features/TitleChange.astro",
+        "src/components/features/diary/MomentCard.astro",
+        "src/components/widget/Schedule.astro",
+        "src/config/coverImageConfig.ts",
+        "src/config/sidebarConfig.ts",
+        "src/content/posts/Todo/Todo.md",
+        "src/data/diary.ts"
+      ],
+      "status": "pending",
+      "properties": [],
+      "note": "Historical failing scenario and regression property not yet reconstructed."
+    },
+    {
+      "commit": "5a70e1e17bfa08dc5f86eb16313a0df14eaf8853",
+      "title": "fix: 优化水波纹高度",
+      "files": [
+        "src/styles/layout-styles.css"
+      ],
+      "status": "pending",
+      "properties": [],
+      "note": "Historical failing scenario and regression property not yet reconstructed."
+    },
+    {
+      "commit": "20101ef7675fafdcf8792de8de2969fd51c02589",
+      "title": "fix: 调整全屏壁纸主内容的上边距至1rem",
+      "files": [
+        "src/layouts/Layout.astro",
+        "src/utils/setting-utils.ts"
+      ],
+      "status": "pending",
+      "properties": [],
+      "note": "Historical failing scenario and regression property not yet reconstructed."
+    },
+    {
+      "commit": "8c3a04ccc8d25748621c8be5c50666ec32063471",
+      "title": "fix: 清除全屏模式残留的内联样式",
+      "files": [
+        "src/utils/setting-utils.ts"
+      ],
+      "status": "pending",
+      "properties": [],
+      "note": "Historical failing scenario and regression property not yet reconstructed."
+    },
+    {
+      "commit": "b5ea50ee4a5dace9e8e8253e066e28190ba4a620",
+      "title": "fix: 修复设置面板在不同壁纸模式下出现的偏移",
+      "files": [
+        "src/styles/navbar.css"
+      ],
+      "status": "pending",
+      "properties": [],
+      "note": "Historical failing scenario and regression property not yet reconstructed."
+    },
+    {
+      "commit": "a617c11b7e768ddb5cacb2c0e12318dcb13346da",
+      "title": "fix: 修复横幅壁纸模式下的时候页面切换的移除抖动",
+      "files": [
+        "src/layouts/Layout.astro",
+        "src/utils/setting-utils.ts"
+      ],
+      "status": "pending",
+      "properties": [],
+      "note": "Historical failing scenario and regression property not yet reconstructed."
+    },
+    {
+      "commit": "87f499fe8de5b08ddc81ed845841e25bc0e9d31b",
+      "title": "fix: 修复横幅壁纸模式下，主内容区被异常顶上去",
+      "files": [
+        "src/layouts/Layout.astro",
+        "src/utils/setting-utils.ts"
+      ],
+      "status": "pending",
+      "properties": [],
+      "note": "Historical failing scenario and regression property not yet reconstructed."
+    },
+    {
+      "commit": "430626410c40fe93ab9678ddaedb968bfe076a11",
+      "title": "fix: 修复全屏壁纸模式初始加载时主内容闪烁问题",
+      "files": [
+        "src/layouts/Layout.astro",
+        "src/styles/layout-styles.css",
+        "src/utils/setting-utils.ts"
+      ],
+      "status": "pending",
+      "properties": [],
+      "note": "Historical failing scenario and regression property not yet reconstructed."
+    },
+    {
+      "commit": "4443a1f597efb759c7ff8a578e8db67e725bb8dc",
+      "title": "fix: 调整全屏壁纸模式下的滚动指示器位置，提升可见性；",
+      "files": [
+        "src/styles/layout-styles.css"
+      ],
+      "status": "pending",
+      "properties": [],
+      "note": "Historical failing scenario and regression property not yet reconstructed."
+    },
+    {
+      "commit": "2a7d52501501378c32e409332508ab960acb7552",
+      "title": "fix: 调整全屏壁纸模式下的滚动指示器位置，提升可见性",
+      "files": [
+        "src/styles/layout-styles.css"
+      ],
+      "status": "pending",
+      "properties": [],
+      "note": "Historical failing scenario and regression property not yet reconstructed."
+    },
+    {
+      "commit": "f679c3b825d2bd76376165ca29363403ae2bbfcd",
+      "title": "feat: 添加自定义鼠标样式和节假日倒计时组件",
+      "files": [
+        "public/assets/avatar.avif",
+        "public/assets/images/animals.webp",
+        "public/assets/music/DJ阿智 - 最初的记忆（DJ阿智 Remix)终极版.mp3",
+        "public/assets/music/cover/109951169585655912.webp",
+        "public/assets/music/cover/downloaded-image.jpg",
+        "public/assets/music/lrc/最初的记忆.lrc",
+        "public/assets/music/使一颗心免于哀伤-哼唱.mp3",
+        "public/fonts/TsukuARdGothicStd-Bold.woff2",
+        "public/mouse/default.cur",
+        "public/mouse/pointer.cur",
+        "src/components/controls/FloatingTOC.astro",
+        "src/components/features/Live2DWidget.astro",
+        "src/components/features/MusicPlayer.astro",
+        "src/components/features/ScrollProgressBar.astro",
+        "src/components/features/SpineModel.astro",
+        "src/components/features/TitleChange.astro",
+        "src/components/layout/SideBar.astro",
+        "src/components/misc/RecommendedPost.astro",
+        "src/components/widget/Calendar.astro",
+        "src/components/widget/Live2DWidget.astro",
+        "src/components/widget/Schedule.astro",
+        "src/components/widget/SpineModel.astro",
+        "src/config/FooterConfig.html",
+        "src/config/backgroundWallpaper.ts",
+        "src/config/commentConfig.ts",
+        "src/config/fontConfig.ts",
+        "src/config/friendsConfig.ts",
+        "src/config/musicConfig.ts",
+        "src/config/navBarConfig.ts",
+        "src/config/pioConfig.ts",
+        "src/config/sakuraConfig.ts",
+        "src/config/sidebarConfig.ts",
+        "src/config/siteConfig.ts",
+        "src/content/posts/guide/DaguGlacier.webp",
+        "src/content/posts/guide/index.md",
+        "src/content/spec/about.md",
+        "src/content/spec/friends.mdx",
+        "src/layouts/Layout.astro",
+        "src/styles/banner-title.css",
+        "src/styles/custom-scrollbar.css",
+        "src/styles/main.css",
+        "src/styles/mouse.css",
+        "src/types/config.ts"
+      ],
+      "status": "pending",
+      "properties": [],
+      "note": "Historical failing scenario and regression property not yet reconstructed."
+    },
+    {
+      "commit": "678f25df84fa41722c3204b6532e32924e0706d7",
+      "title": "fix: 修复文章内锚点被固定导航栏遮挡 #315",
+      "files": [
+        "src/styles/markdown.css"
+      ],
+      "status": "pending",
+      "properties": [],
+      "note": "Historical failing scenario and regression property not yet reconstructed."
+    },
+    {
+      "commit": "41f38f0c2b9108e3e1aad660a817e51e6dd2b5f3",
+      "title": "fix: 增加开发环境下的事件监听器最大数量",
+      "files": [
+        "astro.config.mjs"
+      ],
+      "status": "pending",
+      "properties": [],
+      "note": "Historical failing scenario and regression property not yet reconstructed."
+    },
+    {
+      "commit": "eb0c05eb31a3a03182dc801c57e1cd750a18eac7",
+      "title": "fix(markdown): add overflow-wrap to prevent mobile link overflow (#300)",
+      "files": [
+        "src/styles/markdown.css"
+      ],
+      "status": "pending",
+      "properties": [],
+      "note": "Historical failing scenario and regression property not yet reconstructed."
+    },
+    {
+      "commit": "42b21ab4c5adcf080303bd66a1015ef0bb178802",
+      "title": "fix: 优化跳过锚点链接处理的条件判断",
+      "files": [
+        "astro.config.mjs"
+      ],
+      "status": "pending",
+      "properties": [],
+      "note": "Historical failing scenario and regression property not yet reconstructed."
+    },
+    {
+      "commit": "a7a7ac00262442527ee271b7f110cd37856d1532",
+      "title": "fix: 将移动端导航栏图标组件的类属性更新为内联样式",
+      "files": [
+        "src/components/layout/NavMenuPanel.astro"
+      ],
+      "status": "pending",
+      "properties": [],
+      "note": "Historical failing scenario and regression property not yet reconstructed."
+    },
+    {
+      "commit": "101bebe013e8e9ca9fc8158ea65466a85153a8c0",
+      "title": "fix: 修复Spine看板娘部分问题 #292",
+      "files": [
+        "src/components/features/SpineModel.astro",
+        "src/config/pioConfig.ts"
+      ],
+      "status": "pending",
+      "properties": [],
+      "note": "Historical failing scenario and regression property not yet reconstructed."
+    },
+    {
+      "commit": "49f52c5eddfe98aae93d10db320f49252406a63d",
+      "title": "fix: 将图标组件的类属性更新为内联样式以修复切换页面导致导航栏图标消失 #290",
+      "files": [
+        "src/components/layout/DropdownMenu.astro",
+        "src/components/layout/Navbar.astro"
+      ],
+      "status": "pending",
+      "properties": [],
+      "note": "Historical failing scenario and regression property not yet reconstructed."
+    },
+    {
+      "commit": "defb1551cfaef9174998c059ae66d30bbe40d8d1",
+      "title": "fix: 修复特定配置情况下壁纸模式在前台切换后侧边栏透明状态异常",
+      "files": [
+        "src/components/controls/DisplaySettingsIntegrated.svelte",
+        "src/config/backgroundWallpaper.ts",
+        "src/layouts/MainGridLayout.astro",
+        "src/utils/setting-utils.ts"
+      ],
+      "status": "pending",
+      "properties": [],
+      "note": "Historical failing scenario and regression property not yet reconstructed."
+    },
+    {
+      "commit": "b5142fa84a8bddcd4783a2088aa356650dab35ff",
+      "title": "fix: 修复文章详情页分类轻高亮不自动滚动",
+      "files": [
+        "src/components/layout/CategoryBar.astro"
+      ],
+      "status": "pending",
+      "properties": [],
+      "note": "Historical failing scenario and regression property not yet reconstructed."
+    },
+    {
+      "commit": "a7a99afb7346c78d8a5d34f899ee2279c215a623",
+      "title": "fix: 修复全屏透明模式壁纸出现不正常的轮播",
+      "files": [
+        "src/layouts/MainGridLayout.astro"
+      ],
+      "status": "pending",
+      "properties": [],
+      "note": "Historical failing scenario and regression property not yet reconstructed."
+    },
+    {
+      "commit": "ea032977b6993710cb4e2c299f1602501992c307",
+      "title": "fix: 修复代码块渲染 ANSI 转义序列时无法渲染背景色 #282",
+      "files": [
+        "src/content/posts/code-examples.md",
+        "src/styles/expressive-code.css"
+      ],
+      "status": "pending",
+      "properties": [],
+      "note": "Historical failing scenario and regression property not yet reconstructed."
+    },
+    {
+      "commit": "a4ceaf6877de9b97879e412ff69ba710ca900ef6",
+      "title": "fix: 切换页面导致自定义的卡片透明度失效 #288",
+      "files": [
+        "src/layouts/Layout.astro"
+      ],
+      "status": "pending",
+      "properties": [],
+      "note": "Historical failing scenario and regression property not yet reconstructed."
+    },
+    {
+      "commit": "c28b84013382f42c2e5727eb2238ed28ce820ead",
+      "title": "fix: 修复相册页链接未处理 base 路 #281",
+      "files": [
+        "src/components/pages/gallery/AlbumCard.astro",
+        "src/pages/gallery/[album].astro",
+        "src/utils/gallery-utils.ts"
+      ],
+      "status": "pending",
+      "properties": [],
+      "note": "Historical failing scenario and regression property not yet reconstructed."
+    },
+    {
+      "commit": "de80fd98e51bddc5f0d95042df8beda06e31a286",
+      "title": "fix: 使用可选链操作符优化配置检查",
+      "files": [
+        "src/components/comment/Disqus.astro",
+        "src/components/comment/Giscus.astro",
+        "src/plugins/rehype-component-github-card.mjs",
+        "src/plugins/rehype-email-protection.mjs"
+      ],
+      "status": "pending",
+      "properties": [],
+      "note": "Historical failing scenario and regression property not yet reconstructed."
+    },
+    {
+      "commit": "135e274ae602efa31cb6d911b304a84f903eac05",
+      "title": "fix: 优化CategoryBar在Swup导航中的显示逻辑",
+      "files": [
+        "src/components/layout/CategoryBar.astro"
+      ],
+      "status": "pending",
+      "properties": [],
+      "note": "Historical failing scenario and regression property not yet reconstructed."
+    },
+    {
+      "commit": "260f26be38e881976b694d312c521608998e39b6",
+      "title": "fix: 修复快捷分类导航在特定场景下Swup切换后不显示的问题",
+      "files": [
+        "src/components/layout/CategoryBar.astro",
+        "src/layouts/MainGridLayout.astro"
+      ],
+      "status": "pending",
+      "properties": [],
+      "note": "Historical failing scenario and regression property not yet reconstructed."
+    },
+    {
+      "commit": "682e160e94e4a7a241eb2f6a70fce8b0e91cf8d5",
+      "title": "fix: 改善画廊和番剧部分响应式",
+      "files": [
+        "src/components/pages/bangumi/BangumiSection.astro",
+        "src/pages/gallery/[album].astro"
+      ],
+      "status": "pending",
+      "properties": [],
+      "note": "Historical failing scenario and regression property not yet reconstructed."
+    },
+    {
+      "commit": "40b22572cb295362c131856235dd89f8dbd5fb4d",
+      "title": "fix: 修复日历当天日期在最后一行时底部边框被裁切的问题 (#278)",
+      "files": [
+        "src/components/widget/Calendar.astro"
+      ],
+      "status": "pending",
+      "properties": [],
+      "note": "Historical failing scenario and regression property not yet reconstructed."
+    },
+    {
+      "commit": "9b4110b8b599057ee88ab1ede38bfcb39a26f336",
+      "title": "feat: 优化分类导航渲染逻辑，仅在首页、首页分页和归档页进行服务端渲染 (#277)",
+      "files": [
+        "src/layouts/MainGridLayout.astro"
+      ],
+      "status": "pending",
+      "properties": [],
+      "note": "Historical failing scenario and regression property not yet reconstructed."
+    },
+    {
+      "commit": "83dca90996df001bd5d77cce4c9bd24cbdd66e32",
+      "title": "fix: 修复文章详情页不显示标签",
+      "files": [
+        "src/components/layout/PostMeta.astro"
+      ],
+      "status": "pending",
+      "properties": [],
+      "note": "Historical failing scenario and regression property not yet reconstructed."
+    },
+    {
+      "commit": "f5d4afcbeddb0d70a202ab6a690fa84ec4a6d04d",
+      "title": "fix: 距今修改時間 將考慮距離當下時間，而非距離編譯時間 (#275)",
+      "files": [
+        "src/pages/posts/[...slug].astro"
+      ],
+      "status": "pending",
+      "properties": [],
+      "note": "Historical failing scenario and regression property not yet reconstructed."
+    },
+    {
+      "commit": "b374b5bd6f8b3534d5c55e5e473c4989f622cd33",
+      "title": "fix: 修复横幅轮播一个小问题",
+      "files": [
+        "src/layouts/MainGridLayout.astro"
+      ],
+      "status": "pending",
+      "properties": [],
+      "note": "Historical failing scenario and regression property not yet reconstructed."
+    },
+    {
+      "commit": "98e90da298c0572d6d0aa9307069a712a9cc86ec",
+      "title": "fix: 优化页面切换期间的滚动处理，避免闪烁问题",
+      "files": [
+        "src/components/layout/Navbar.astro",
+        "src/layouts/Layout.astro"
+      ],
+      "status": "pending",
+      "properties": [],
+      "note": "Historical failing scenario and regression property not yet reconstructed."
+    },
+    {
+      "commit": "398c7a34ad46ad4cf2c1532039f4946cad99aa36",
+      "title": "fix: 修复在特定场景下导致导航栏变透明",
+      "files": [
+        "src/layouts/Layout.astro",
+        "src/styles/navbar.css"
+      ],
+      "status": "pending",
+      "properties": [],
+      "note": "Historical failing scenario and regression property not yet reconstructed."
+    },
+    {
+      "commit": "b1b3d382c28fb8d0e74b3d0cd5c293d598ea58c3",
+      "title": "fix: 默认关闭 Rust 编译器配置以防止部分平台构建失败",
+      "files": [
+        "astro.config.mjs"
+      ],
+      "status": "pending",
+      "properties": [],
+      "note": "Historical failing scenario and regression property not yet reconstructed."
+    },
+    {
+      "commit": "602fcaf85710d4e851d8a8ec9ca7371a861dff43",
+      "title": "fix: 移除搜索结果摘要的标签",
+      "files": [
+        "src/components/controls/Search.svelte"
+      ],
+      "status": "pending",
+      "properties": [],
+      "note": "Historical failing scenario and regression property not yet reconstructed."
+    },
+    {
+      "commit": "d6fb9944617eb6e1eba435be62b41d0ff9f0eb84",
+      "title": "fix: 修复 La51Analytics 组件中的匿名函数定义",
+      "files": [
+        "src/components/analytics/La51Analytics.astro",
+        "src/types/config.ts"
+      ],
+      "status": "pending",
+      "properties": [],
+      "note": "Historical failing scenario and regression property not yet reconstructed."
+    },
+    {
+      "commit": "71c1120d784486c4ee3db38a6b3cb9e60905cb5e",
+      "title": "fix: 修复 semifull 模式在跨页回顶时导航栏闪烁",
+      "files": [
+        "src/styles/navbar.css"
+      ],
+      "status": "pending",
+      "properties": [],
+      "note": "Historical failing scenario and regression property not yet reconstructed."
+    },
+    {
+      "commit": "fa392491025c7240a6caafd6f1e1580304ec8806",
+      "title": "fix: 保持twikoo管理面板为原生默认样式",
+      "files": [
+        "public/assets/css/twikoo-custom.css"
+      ],
+      "status": "pending",
+      "properties": [],
+      "note": "Historical failing scenario and regression property not yet reconstructed."
+    },
+    {
+      "commit": "a96500c9883aa3b792c64cbfad894dc4872c1b5f",
+      "title": "fix: 优化评论按钮在无评论区时的显示逻辑",
+      "files": [
+        "src/components/common/FloatingButton.astro",
+        "src/components/controls/BackToComment.astro",
+        "src/config/backgroundWallpaper.ts"
+      ],
+      "status": "pending",
+      "properties": [],
+      "note": "Historical failing scenario and regression property not yet reconstructed."
+    },
+    {
+      "commit": "64c91bad90aa42d77efac04e80fe3c0133fb915a",
+      "title": "feat: 新增菜单对齐配置并优化布局交互",
+      "files": [
+        "src/components/common/FloatingButton.astro",
+        "src/components/layout/DropdownMenu.astro",
+        "src/components/layout/Navbar.astro",
+        "src/config/siteConfig.ts",
+        "src/layouts/MainGridLayout.astro",
+        "src/styles/navbar.css",
+        "src/types/config.ts"
+      ],
+      "status": "pending",
+      "properties": [],
+      "note": "Historical failing scenario and regression property not yet reconstructed."
+    },
+    {
+      "commit": "9e56ee9b84b7b7321ea3a196c97da1fb9ba15300",
+      "title": "fix: 日历小部件无文章时隐藏列表区域，避免底部留白",
+      "files": [
+        "src/components/widget/Calendar.astro"
+      ],
+      "status": "pending",
+      "properties": [],
+      "note": "Historical failing scenario and regression property not yet reconstructed."
+    },
+    {
+      "commit": "c0b6ed7803c870636898585877368b98fd37e5b5",
+      "title": "fix: 修复bangumi会一次性加载全部封面",
+      "files": [
+        "src/components/common/ClientPagination.astro",
+        "src/components/pages/bangumi/BangumiSection.astro",
+        "src/components/pages/bangumi/Card.astro",
+        "src/components/pages/bangumi/TabNav.astro"
+      ],
+      "status": "pending",
+      "properties": [],
+      "note": "Historical failing scenario and regression property not yet reconstructed."
+    },
+    {
+      "commit": "26735cd8f6154115bf677ce95f8f826106f60b34",
+      "title": "fix: 避免页面存在多个h1",
+      "files": [
+        "src/components/pages/AdvancedSearch.svelte",
+        "src/pages/404.astro",
+        "src/pages/bangumi.astro",
+        "src/pages/friends.astro",
+        "src/pages/gallery/[album].astro",
+        "src/pages/gallery/index.astro",
+        "src/pages/guestbook.astro",
+        "src/pages/rss.astro",
+        "src/pages/sponsor.astro"
+      ],
+      "status": "pending",
+      "properties": [],
+      "note": "Historical failing scenario and regression property not yet reconstructed."
+    },
+    {
+      "commit": "61e7e8d8d04b39e80e3c24d09c3fad5bc126dd40",
+      "title": "fix: 修复移动端无法关闭广告",
+      "files": [
+        "src/components/widget/Announcement.astro"
+      ],
+      "status": "pending",
+      "properties": [],
+      "note": "Historical failing scenario and regression property not yet reconstructed."
+    },
+    {
+      "commit": "8484aeea288915a27c23a8ce94c3b215df9d4ae0",
+      "title": "fix: 修复 mermaid-render-script.js 的 biome lint 问题",
+      "files": [
+        "src/pages/rss.xml.ts",
+        "src/plugins/mermaid-render-script.js"
+      ],
+      "status": "pending",
+      "properties": [],
+      "note": "Historical failing scenario and regression property not yet reconstructed."
+    },
+    {
+      "commit": "f2a922ca074c11596a8f60d3149848c90755d09c",
+      "title": "fix: 修复部分场景切换页面无法平滑滚动回顶部",
+      "files": [
+        "src/layouts/Layout.astro"
+      ],
+      "status": "pending",
+      "properties": [],
+      "note": "Historical failing scenario and regression property not yet reconstructed."
+    },
+    {
+      "commit": "3e43ac39c420da3ac6c5ccba47e7f34235d6aa3f",
+      "title": "fix: 加密文章解密后重新绑定灯箱",
+      "files": [
+        "src/components/features/FancyboxManager.astro"
+      ],
+      "status": "pending",
+      "properties": [],
+      "note": "Historical failing scenario and regression property not yet reconstructed."
+    },
+    {
+      "commit": "564f8dea832008ee53d61e418b6e282d44bc7f1d",
+      "title": "fix: 修复防盗链处理功能部分问题 - 提取 shouldAddNoReferrer 到 image-utils.ts 消除三处重复实现 - 修复 rehype-figure 匹配域名时错误清空 alt 文本导致 figcaption 丢失 - 移除 Layout 客户端脚本中清空 src 重载图片的逻辑以避免闪烁 - 跳过非 http URL 避免对本地图片做无意义的 URL 解析",
+      "files": [
+        "src/components/common/CoverImage.astro",
+        "src/components/common/ImageWrapper.astro",
+        "src/layouts/Layout.astro",
+        "src/plugins/rehype-figure.mjs",
+        "src/utils/image-utils.ts"
+      ],
+      "status": "pending",
+      "properties": [],
+      "note": "Historical failing scenario and regression property not yet reconstructed."
+    },
+    {
+      "commit": "52b3af4c31b15e3194748b5071dd56fc77f42a77",
+      "title": "fix: 修复页面存在多个h1标题",
+      "files": [
+        "biome.json",
+        "src/layouts/MainGridLayout.astro",
+        "src/pages/posts/[...slug].astro"
+      ],
+      "status": "pending",
+      "properties": [],
+      "note": "Historical failing scenario and regression property not yet reconstructed."
+    },
+    {
+      "commit": "bbe4ab88a3f764f24d9e41350e5f244992336038",
+      "title": "fix: 修复随机封面图API多个地址不按顺序轮询回退的问题",
+      "files": [
+        "src/components/common/CoverImage.astro",
+        "src/components/layout/PostCard.astro",
+        "src/pages/posts/[...slug].astro",
+        "src/utils/image-utils.ts"
+      ],
+      "status": "pending",
+      "properties": [],
+      "note": "Historical failing scenario and regression property not yet reconstructed."
+    },
+    {
+      "commit": "1ba28761c057f697b49fbc87eef66307d606d9d8",
+      "title": "fix: 修复纯色模式出现的页面重新渲染",
+      "files": [
+        "src/layouts/MainGridLayout.astro"
+      ],
+      "status": "pending",
+      "properties": [],
+      "note": "Historical failing scenario and regression property not yet reconstructed."
+    },
+    {
+      "commit": "4944567f99eb864afb50e15eeee3efa5f02c14ad",
+      "title": "fix: 修正.gitignore",
+      "files": [
+        ".gitignore"
+      ],
+      "status": "pending",
+      "properties": [],
+      "note": "Historical failing scenario and regression property not yet reconstructed."
+    },
+    {
+      "commit": "e7e23b29e6e2eb6016e923cb02daf961f502a174",
+      "title": "fix: 隐藏全屏透明模式下的额外横幅元素",
+      "files": [
+        "src/styles/layout-styles.css"
+      ],
+      "status": "pending",
+      "properties": [],
+      "note": "Historical failing scenario and regression property not yet reconstructed."
+    },
+    {
+      "commit": "1009b30e8c8783d004cb3eeabca115b515d22d11",
+      "title": "fix: 修复分类快捷导航栏在swup页面切换后不显示的问题",
+      "files": [
+        "package.json",
+        "src/layouts/MainGridLayout.astro",
+        "src/pages/[...page].astro",
+        "src/pages/archive.astro"
+      ],
+      "status": "pending",
+      "properties": [],
+      "note": "Historical failing scenario and regression property not yet reconstructed."
+    },
+    {
+      "commit": "bc633e6cf96834e8bc2cc4110e0cf89967fa9e36",
+      "title": "fix: 修复日历组件选中高亮失效",
+      "files": [
+        "src/components/widget/Calendar.astro"
+      ],
+      "status": "pending",
+      "properties": [],
+      "note": "Historical failing scenario and regression property not yet reconstructed."
+    },
+    {
+      "commit": "17a45b314ed30af0f86b991b3987c2f752d9a507",
+      "title": "fix: 修复文章详情页的横幅标题失效，更新版本号至6.6.7",
+      "files": [
+        "astro.config.mjs",
+        "package.json"
+      ],
+      "status": "pending",
+      "properties": [],
+      "note": "Historical failing scenario and regression property not yet reconstructed."
+    },
+    {
+      "commit": "d455a07456b434e56807ae4decd5e427dd215c91",
+      "title": "fix: 修复日历组件的文章数据和pagefind切换页面时重新请求问题",
+      "files": [
+        "src/components/layout/Navbar.astro",
+        "src/components/widget/Calendar.astro"
+      ],
+      "status": "pending",
+      "properties": [],
+      "note": "Historical failing scenario and regression property not yet reconstructed."
+    },
+    {
+      "commit": "c7d590872dbbd4364abfcc7bf0089fd8801b1531",
+      "title": "fix: 修复壁纸在切换页面时重新请求问题",
+      "files": [
+        "astro.config.mjs",
+        "src/layouts/MainGridLayout.astro"
+      ],
+      "status": "pending",
+      "properties": [],
+      "note": "Historical failing scenario and regression property not yet reconstructed."
+    },
+    {
+      "commit": "ad17d7250c864f9d2834fded451b31c4d68eadff",
+      "title": "fix: 优化目录处理逻辑和侧边栏组件初始化逻辑 (#209)",
+      "files": [
+        "src/components/layout/SideBar.astro",
+        "src/utils/tocUtils.ts"
+      ],
+      "status": "pending",
+      "properties": [],
+      "note": "Historical failing scenario and regression property not yet reconstructed."
+    },
+    {
+      "commit": "9b5db2f8293b74992000e38b3552aaf86479241b",
+      "title": "fix: 修改壁纸配置注释说明",
+      "files": [
+        "src/config/backgroundWallpaper.ts"
+      ],
+      "status": "pending",
+      "properties": [],
+      "note": "Historical failing scenario and regression property not yet reconstructed."
+    },
+    {
+      "commit": "b2e329dbef7927f8138463bd13f5975af63e13c1",
+      "title": "fix: 修复部分样式出错，优化twikko在透明模式下的样式",
+      "files": [
+        "src/components/comment/Twikoo.astro",
+        "src/layouts/MainGridLayout.astro",
+        "src/styles/main.css",
+        "src/styles/twikoo.css"
+      ],
+      "status": "pending",
+      "properties": [],
+      "note": "Historical failing scenario and regression property not yet reconstructed."
+    },
+    {
+      "commit": "9d0c20780d5124169c26e131769b4ea4839a9496",
+      "title": "fix: 回退波浪动画的修改",
+      "files": [
+        "src/styles/layout-styles.css",
+        "src/styles/waves.css"
+      ],
+      "status": "pending",
+      "properties": [],
+      "note": "Historical failing scenario and regression property not yet reconstructed."
+    },
+    {
+      "commit": "31ac9cd389e067740bbb38df65e9fc008668f303",
+      "title": "fix: 修复 PostCard 组件中图标显示问题",
+      "files": [
+        "src/components/layout/PostCard.astro",
+        "src/content/posts/firefly.md"
+      ],
+      "status": "pending",
+      "properties": [],
+      "note": "Historical failing scenario and regression property not yet reconstructed."
+    },
+    {
+      "commit": "c242b3e78c789a3ec4370ecc0e1b2bec554d82df",
+      "title": "fix: 修复分享海报无法显示头像",
+      "files": [
+        "src/pages/posts/[...slug].astro"
+      ],
+      "status": "pending",
+      "properties": [],
+      "note": "Historical failing scenario and regression property not yet reconstructed."
+    },
+    {
+      "commit": "2202eb02a1ebe4829d1f91787def572b8a3efec3",
+      "title": "fix: 修复 MusicPlayer 本地相对路径歌词（lrc）无法加载的问题 (#199)",
+      "files": [
+        "src/components/features/MusicPlayer.astro"
+      ],
+      "status": "pending",
+      "properties": [],
+      "note": "Historical failing scenario and regression property not yet reconstructed."
+    },
+    {
+      "commit": "189811abce7d8a90a2a78510b9d05f58e02dd34b",
+      "title": "fix: Footer script duplicate execution issue #194",
+      "files": [
+        "src/layouts/MainGridLayout.astro"
+      ],
+      "status": "pending",
+      "properties": [],
+      "note": "Historical failing scenario and regression property not yet reconstructed."
+    },
+    {
+      "commit": "e4f3a4ee584f81de4307bcebd73f4bc834194c37",
+      "title": "fix: 移除透明模式下代码块的多余背景样式",
+      "files": [
+        "src/styles/expressive-code.css"
+      ],
+      "status": "pending",
+      "properties": [],
+      "note": "Historical failing scenario and regression property not yet reconstructed."
+    },
+    {
+      "commit": "5bed3e054421394cdaa3130387a2b6e46d67e352",
+      "title": "feat: 优化部分无障碍问题及样式",
+      "files": [
+        "src/components/common/DropdownPanel.astro",
+        "src/components/common/DropdownPanel.svelte",
+        "src/components/common/Pagination.astro",
+        "src/components/common/WidgetLayout.astro",
+        "src/components/widget/Music.astro",
+        "src/i18n/i18nKey.ts",
+        "src/i18n/languages/en.ts",
+        "src/i18n/languages/ja.ts",
+        "src/i18n/languages/ru.ts",
+        "src/i18n/languages/zh_CN.ts",
+        "src/i18n/languages/zh_TW.ts",
+        "src/styles/markdown.css",
+        "src/utils/tocUtils.ts"
+      ],
+      "status": "pending",
+      "properties": [],
+      "note": "Historical failing scenario and regression property not yet reconstructed."
+    },
+    {
+      "commit": "ddf0daae54fb576731a7682d971f5505455dce8a",
+      "title": "修复导航栏Logo无法使用网络图片的问题 (#186)",
+      "files": [
+        "src/components/layout/Navbar.astro",
+        "src/config/siteConfig.ts",
+        "src/types/config.ts"
+      ],
+      "status": "pending",
+      "properties": [],
+      "note": "Historical failing scenario and regression property not yet reconstructed."
+    },
+    {
+      "commit": "dc6620f8e9655fa37fa00e25c6612867cf8e3c3b",
+      "title": "feat: 更新组件文档，修复移动端部分UI问题",
+      "files": [
+        "src/components/README.md",
+        "src/components/layout/PostCard.astro"
+      ],
+      "status": "pending",
+      "properties": [],
+      "note": "Historical failing scenario and regression property not yet reconstructed."
+    },
+    {
+      "commit": "1c9bd81515af2fe0bbba0ad5cc9cd8343333beda",
+      "title": "feat: 更新音乐播放器配置，修复歌词字段格式",
+      "files": [
+        "src/components/widget/Music.astro",
+        "src/config/musicConfig.ts"
+      ],
+      "status": "pending",
+      "properties": [],
+      "note": "Historical failing scenario and regression property not yet reconstructed."
+    },
+    {
+      "commit": "3c2f8114f7b222e968e833ecf58ea266cd9ccff9",
+      "title": "fix: 添加关键UI元素存在性验证，确保在页面切换时不出现空元素",
+      "files": [
+        "src/components/widget/Music.astro",
+        "src/config/musicConfig.ts"
+      ],
+      "status": "pending",
+      "properties": [],
+      "note": "Historical failing scenario and regression property not yet reconstructed."
+    },
+    {
+      "commit": "23811a475d742281480c69ca1d1d778918a41635",
+      "title": "fix: 移除已经不需要的旧配置",
+      "files": [
+        "src/config/musicConfig.ts",
+        "src/types/config.ts"
+      ],
+      "status": "pending",
+      "properties": [],
+      "note": "Historical failing scenario and regression property not yet reconstructed."
+    },
+    {
+      "commit": "65fda92d2dcb63581dca42bfea3a60b414915c1c",
+      "title": "fix: 更新播放按钮样式以改善用户体验",
+      "files": [
+        "src/components/widget/Music.astro"
+      ],
+      "status": "pending",
+      "properties": [],
+      "note": "Historical failing scenario and regression property not yet reconstructed."
+    },
+    {
+      "commit": "5d991014843014ea0414b298ef68c6487cfa1aa3",
+      "title": "fix: 修复分享海报大小问题",
+      "files": [
+        "src/components/misc/SharePoster.svelte"
+      ],
+      "status": "pending",
+      "properties": [],
+      "note": "Historical failing scenario and regression property not yet reconstructed."
+    },
+    {
+      "commit": "4d57e3f1a0a2ffdea42f8ce23ae861c211d60766",
+      "title": "fix: 解决全屏透明模式的时候导航栏不透明问题",
+      "files": [
+        "src/components/common/DropdownPanel.astro",
+        "src/components/common/DropdownPanel.svelte",
+        "src/styles/main.css",
+        "src/styles/variables.styl"
+      ],
+      "status": "pending",
+      "properties": [],
+      "note": "Historical failing scenario and regression property not yet reconstructed."
+    },
+    {
+      "commit": "03240ee6a83a7f5d388d08b6c3616fc2c73a8913",
+      "title": "feat: Tailwind CSS v4 migration support (#184)",
+      "files": [
+        "astro.config.mjs",
+        "package.json",
+        "pnpm-lock.yaml",
+        "postcss.config.mjs",
+        "src/components/comment/index.astro",
+        "src/components/common/ButtonLink.astro",
+        "src/components/common/ButtonTag.astro",
+        "src/components/common/ClientPagination.astro",
+        "src/components/common/DropdownItem.astro",
+        "src/components/common/DropdownItem.svelte",
+        "src/components/common/ImageWrapper.astro",
+        "src/components/common/Markdown.astro",
+        "src/components/common/Pagination.astro",
+        "src/components/common/WidgetLayout.astro",
+        "src/components/controls/ArchivePanel.svelte",
+        "src/components/controls/DisplaySettings.svelte",
+        "src/components/controls/DisplaySettingsIntegrated.svelte",
+        "src/components/controls/FloatingTOC.astro",
+        "src/components/controls/Search.svelte",
+        "src/components/layout/DropdownMenu.astro",
+        "src/components/layout/Footer.astro",
+        "src/components/layout/NavMenuPanel.astro",
+        "src/components/layout/Navbar.astro",
+        "src/components/layout/PostCard.astro",
+        "src/components/layout/PostMeta.astro",
+        "src/components/misc/License.astro",
+        "src/components/misc/SharePoster.svelte",
+        "src/components/pages/AdvancedSearch.svelte",
+        "src/components/pages/bangumi/Card.astro",
+        "src/components/pages/bangumi/FilterControls.astro",
+        "src/components/pages/bangumi/TabNav.astro",
+        "src/components/widget/Advertisement.astro",
+        "src/components/widget/Calendar.astro",
+        "src/components/widget/Profile.astro",
+        "src/components/widget/SiteStats.astro",
+        "src/layouts/Layout.astro",
+        "src/layouts/MainGridLayout.astro",
+        "src/pages/404.astro",
+        "src/pages/about.astro",
+        "src/pages/bangumi.astro",
+        "src/pages/friends.astro",
+        "src/pages/guestbook.astro",
+        "src/pages/posts/[...slug].astro",
+        "src/pages/rss.astro",
+        "src/pages/sponsor.astro",
+        "src/styles/expressive-code.css",
+        "src/styles/layout-styles.css",
+        "src/styles/main.css",
+        "src/styles/markdown.css",
+        "src/styles/navbar.css",
+        "src/styles/photoswipe.css",
+        "src/styles/twikoo.css",
+        "src/styles/variables-unified.styl",
+        "src/styles/variables.styl",
+        "src/utils/responsive-utils.ts",
+        "src/utils/tocUtils.ts",
+        "tailwind.config.cjs",
+        "tsconfig.json"
+      ],
+      "status": "pending",
+      "properties": [],
+      "note": "Historical failing scenario and regression property not yet reconstructed."
+    },
+    {
+      "commit": "4d13b68228bc009a546e17ad9c3193228157def4",
+      "title": "fix: 浮动目录适配新的侧边栏配置",
+      "files": [
+        "src/components/controls/FloatingTOC.astro"
+      ],
+      "status": "pending",
+      "properties": [],
+      "note": "Historical failing scenario and regression property not yet reconstructed."
+    },
+    {
+      "commit": "02c5064ffef3f05eabd7edd20598e69b7069f826",
+      "title": "fix: 加回左侧单侧栏支持配置在文章详情页时显示右侧边栏",
+      "files": [
+        "src/components/layout/SideBar.astro",
+        "src/config/sidebarConfig.ts",
+        "src/layouts/Layout.astro",
+        "src/layouts/MainGridLayout.astro"
+      ],
+      "status": "pending",
+      "properties": [],
+      "note": "Historical failing scenario and regression property not yet reconstructed."
+    },
+    {
+      "commit": "369cfdb712580f78a31f72df12f09ef07c50081c",
+      "title": "fix: 修复布局切换列数问题",
+      "files": [
+        "src/components/layout/PostPage.astro"
+      ],
+      "status": "pending",
+      "properties": [],
+      "note": "Historical failing scenario and regression property not yet reconstructed."
+    },
+    {
+      "commit": "47fbb3ec9d3367f0b8bb2d7d99629ffc3302d6ac",
+      "title": "fix: 添加移动端底部组件顶部间距",
+      "files": [
+        "astro.config.mjs",
+        "src/components/layout/SideBar.astro",
+        "src/components/widget/Categories.astro",
+        "src/components/widget/Tags.astro",
+        "src/config/sidebarConfig.ts",
+        "src/layouts/Layout.astro",
+        "src/types/config.ts",
+        "src/utils/responsive-utils.ts",
+        "src/utils/sidebar-utils.ts",
+        "src/utils/widget-manager.ts"
+      ],
+      "status": "pending",
+      "properties": [],
+      "note": "Historical failing scenario and regression property not yet reconstructed."
+    },
+    {
+      "commit": "e41589ce87ea858a0a501b39851af703337b316f",
+      "title": "fix: 添加移动端底部组件顶部间距",
+      "files": [
+        "src/layouts/MainGridLayout.astro"
+      ],
+      "status": "pending",
+      "properties": [],
+      "note": "Historical failing scenario and regression property not yet reconstructed."
+    },
+    {
+      "commit": "ad562af5ca52c48ece1212f517e8c77304307d14",
+      "title": "fix: 移除侧边栏页面切换时的闪烁",
+      "files": [
+        "src/components/layout/SideBar.astro",
+        "src/layouts/MainGridLayout.astro"
+      ],
+      "status": "pending",
+      "properties": [],
+      "note": "Historical failing scenario and regression property not yet reconstructed."
+    },
+    {
+      "commit": "4b42fb3edab123a69fcf6793a714a9bdf487779f",
+      "title": "fix: 修复右侧边栏粘性TOC组件顶部间距",
+      "files": [
+        "src/components/layout/SideBar.astro"
+      ],
+      "status": "pending",
+      "properties": [],
+      "note": "Historical failing scenario and regression property not yet reconstructed."
+    },
+    {
+      "commit": "3a2c0b1c385a7eb1ce6f09667ad30e7a8b48511e",
+      "title": "fix: 更新RSS生成逻辑",
+      "files": [
+        "package.json",
+        "pnpm-lock.yaml",
+        "src/pages/rss.xml.ts"
+      ],
+      "status": "pending",
+      "properties": [],
+      "note": "Historical failing scenario and regression property not yet reconstructed."
+    },
+    {
+      "commit": "a9cfaf4414feb7586e859feb2c98b5c21145315a",
+      "title": "fix: 修复路径问题",
+      "files": [
+        "src/components/controls/BackToHome.astro",
+        "src/components/controls/Search.svelte",
+        "src/layouts/Layout.astro",
+        "src/pages/404.astro",
+        "src/utils/navigation-utils.ts",
+        "src/utils/url-utils.ts"
+      ],
+      "status": "pending",
+      "properties": [],
+      "note": "Historical failing scenario and regression property not yet reconstructed."
+    },
+    {
+      "commit": "49bee759d4726baa51ce35f64eaa5fd8d71e0478",
+      "title": "fix(navbar): fixed navigation bar transparency mode and blur effect configuration",
+      "files": [
+        "package.json",
+        "src/components/layout/Navbar.astro",
+        "src/config/backgroundWallpaper.ts",
+        "src/styles/navbar.css",
+        "src/styles/transition.css",
+        "src/utils/setting-utils.ts"
+      ],
+      "status": "pending",
+      "properties": [],
+      "note": "Historical failing scenario and regression property not yet reconstructed."
+    },
+    {
+      "commit": "17f380bda37f5c939401a596ac794cf52ae65872",
+      "title": "fix: 可能的跳转路径错误",
+      "files": [
+        "src/components/controls/BackToHome.astro",
+        "src/components/controls/Search.svelte",
+        "src/layouts/Layout.astro",
+        "src/pages/404.astro",
+        "src/utils/navigation-utils.ts",
+        "src/utils/url-utils.ts"
+      ],
+      "status": "pending",
+      "properties": [],
+      "note": "Historical failing scenario and regression property not yet reconstructed."
+    },
+    {
+      "commit": "93aa71711dad5876fd65deec7a61aa14307489f5",
+      "title": "fix(navbar): 调整响应式断点并修复全宽导航栏样式",
+      "files": [
+        "src/components/layout/Navbar.astro",
+        "src/styles/navbar.css"
+      ],
+      "status": "pending",
+      "properties": [],
+      "note": "Historical failing scenario and regression property not yet reconstructed."
+    },
+    {
+      "commit": "e0d98d48be03a285d728e5e7b6714b71420b9036",
+      "title": "fix: default disable frosted glass blur effect of banner navigation bar",
+      "files": [
+        "src/config/backgroundWallpaper.ts"
+      ],
+      "status": "pending",
+      "properties": [],
+      "note": "Historical failing scenario and regression property not yet reconstructed."
+    },
+    {
+      "commit": "8c2ed84f4a2fa04b04222578d5fa70df173f54a7",
+      "title": "fix: increase the duration of the swup fade-in transition to 300ms",
+      "files": [
+        "src/styles/transition.css"
+      ],
+      "status": "pending",
+      "properties": [],
+      "note": "Historical failing scenario and regression property not yet reconstructed."
+    },
+    {
+      "commit": "98697bc4aaa67f44ec604b88242cec2864cfb6f5",
+      "title": "fix: 添加备用 h1 标题解决 SwupA11yPlugin 检查警告",
+      "files": [
+        "src/layouts/MainGridLayout.astro"
+      ],
+      "status": "pending",
+      "properties": [],
+      "note": "Historical failing scenario and regression property not yet reconstructed."
+    },
+    {
+      "commit": "50c3cc59e03d0a1bca1cb6f04f2df15225487d92",
+      "title": "fix: 修改文章评论开关功能字段名",
+      "files": [
+        "src/content.config.ts",
+        "src/pages/posts/[...slug].astro"
+      ],
+      "status": "pending",
+      "properties": [],
+      "note": "Historical failing scenario and regression property not yet reconstructed."
+    },
+    {
+      "commit": "3e19d6debd3f1ffee7d2701133081e3806a13f73",
+      "title": "fix: 移除代码块自定义选中背景色样式",
+      "files": [
+        "src/styles/markdown.css",
+        "src/styles/variables-unified.styl"
+      ],
+      "status": "pending",
+      "properties": [],
+      "note": "Historical failing scenario and regression property not yet reconstructed."
+    },
+    {
+      "commit": "0c5d9a9489bac13ba1e6e06d6652578b5d16a1b8",
+      "title": "fix: 更新版本号至6.3.2",
+      "files": [
+        "package.json"
+      ],
+      "status": "pending",
+      "properties": [],
+      "note": "Historical failing scenario and regression property not yet reconstructed."
+    },
+    {
+      "commit": "30dd80e718118e61338fbcfeb18e831385732dde",
+      "title": "fix: 更新版本号至6.3.1",
+      "files": [
+        "package.json"
+      ],
+      "status": "pending",
+      "properties": [],
+      "note": "Historical failing scenario and regression property not yet reconstructed."
+    },
+    {
+      "commit": "875fcd23c768d702e7fbd9b64642e055f4f35b23",
+      "title": "fix: 修复代码块主题部分问题",
+      "files": [
+        "src/config/backgroundWallpaper.ts",
+        "src/layouts/Layout.astro"
+      ],
+      "status": "pending",
+      "properties": [],
+      "note": "Historical failing scenario and regression property not yet reconstructed."
+    },
+    {
+      "commit": "31b3870742d93c96ace1b40d4bcc67c5597c9ad0",
+      "title": "fix: 移除未使用的变量声明以优化代码",
+      "files": [
+        "src/components/content/PostCard.astro",
+        "src/components/content/PostMeta.astro",
+        "src/components/layout/PostPage.astro",
+        "src/layouts/Layout.astro",
+        "src/layouts/MainGridLayout.astro"
+      ],
+      "status": "pending",
+      "properties": [],
+      "note": "Historical failing scenario and regression property not yet reconstructed."
+    },
+    {
+      "commit": "05f1244d6c848f5f1f4bbf4c4c4dce59993a7943",
+      "title": "fix: 简化悬浮TOC显示条件，移除布局模式依赖",
+      "files": [
+        "src/components/interactive/FloatingTOC.astro"
+      ],
+      "status": "pending",
+      "properties": [],
+      "note": "Historical failing scenario and regression property not yet reconstructed."
+    },
+    {
+      "commit": "9a6be3a16947a7d19ca57944ff8feccbc94e37cb",
+      "title": "fix: 优化点击外部关闭面板的逻辑，增加空值校验",
+      "files": [
+        "src/layouts/Layout.astro"
+      ],
+      "status": "pending",
+      "properties": [],
+      "note": "Historical failing scenario and regression property not yet reconstructed."
+    },
+    {
+      "commit": "1755fe87f741d4e60aead889ee39abac940e50e9",
+      "title": "fix: 更新版本号，本次更新会导致配置文件大量冲突，请注意手动解决冲突在合并！！！",
+      "files": [
+        "package.json",
+        "src/config/siteConfig.ts",
+        "src/pages/friends.astro"
+      ],
+      "status": "pending",
+      "properties": [],
+      "note": "Historical failing scenario and regression property not yet reconstructed."
+    },
+    {
+      "commit": "3712dd5ab0e001ff95519f32386fb4a89a99d565",
+      "title": "feat: 优化友链页面，重构标签筛选功能并修复样式问题",
+      "files": [
+        "src/pages/friends.astro"
+      ],
+      "status": "pending",
+      "properties": [],
+      "note": "Historical failing scenario and regression property not yet reconstructed."
+    },
+    {
+      "commit": "5d73f6af2d61476ca90be2e985593dcb0a718163",
+      "title": "fix(PostCard): 修复网格模式下置顶按钮的背景样式",
+      "files": [
+        "docs/images/1.webp",
+        "src/components/content/PostCard.astro",
+        "src/content/posts/images/1.webp",
+        "src/content/posts/images/both.webp"
+      ],
+      "status": "pending",
+      "properties": [],
+      "note": "Historical failing scenario and regression property not yet reconstructed."
+    },
+    {
+      "commit": "336dc625ce79d9b9c99734c2c6186e5fa589670e",
+      "title": "fix: Node.js 22+ compatibility",
+      "files": [
+        "README.md",
+        "src/utils/setting-utils.ts"
+      ],
+      "status": "pending",
+      "properties": [],
+      "note": "Historical failing scenario and regression property not yet reconstructed."
+    },
+    {
+      "commit": "4669dfb2aaa79ed3f939efa124129f94cb2244e2",
+      "title": "fix: Revise the tags and categories of MDX sample articles",
+      "files": [
+        "astro.config.mjs",
+        "src/content/posts/mdx-example.mdx"
+      ],
+      "status": "pending",
+      "properties": [],
+      "note": "Historical failing scenario and regression property not yet reconstructed."
+    },
+    {
+      "commit": "a3dd78bb6545ae77780866fd7002f5fb6179138c",
+      "title": "fix: 优化路径处理逻辑, fixes #145",
+      "files": [
+        "src/components/README.md",
+        "src/components/interactive/OverlayWallpaper.astro",
+        "src/components/widget/Advertisement.astro",
+        "src/config/README.md",
+        "src/layouts/Layout.astro",
+        "src/utils/layout-utils.ts",
+        "src/utils/setting-utils.ts"
+      ],
+      "status": "pending",
+      "properties": [],
+      "note": "Historical failing scenario and regression property not yet reconstructed."
+    },
+    {
+      "commit": "17b9528e3fea6993fdc1119c4d62cc727d354bed",
+      "title": "fix: Fancybox failing after build",
+      "files": [
+        "src/components/effects/FancyboxManager.astro"
+      ],
+      "status": "pending",
+      "properties": [],
+      "note": "Historical failing scenario and regression property not yet reconstructed."
+    },
+    {
+      "commit": "37046c3145d2fbb81cf67d20fa842b750d4a6578",
+      "title": "fix: 优化海报封面图片加载失败时的处理逻辑",
+      "files": [
+        "src/components/misc/SharePoster.svelte"
+      ],
+      "status": "pending",
+      "properties": [],
+      "note": "Historical failing scenario and regression property not yet reconstructed."
+    },
+    {
+      "commit": "08f45103c6aa56a740b521b8a24a9f0aff197a1d",
+      "title": "fix: 调整代码块选择背景色以改善可读性",
+      "files": [
+        "src/styles/variables-unified.styl"
+      ],
+      "status": "pending",
+      "properties": [],
+      "note": "Historical failing scenario and regression property not yet reconstructed."
+    },
+    {
+      "commit": "21b0d737313cb1a2a4a8ad88df61b152f832efc1",
+      "title": "fix: 调整海报生成宽度以改善视觉效果",
+      "files": [
+        "src/components/misc/SharePoster.svelte"
+      ],
+      "status": "pending",
+      "properties": [],
+      "note": "Historical failing scenario and regression property not yet reconstructed."
+    },
+    {
+      "commit": "9e64426c6e969ca54b632b7b0f8aa438b458277e",
+      "title": "fix: 修复分享海报部分问题",
+      "files": [
+        "src/components/misc/SharePoster.svelte",
+        "src/i18n/i18nKey.ts",
+        "src/i18n/languages/en.ts",
+        "src/i18n/languages/ja.ts",
+        "src/i18n/languages/ru.ts",
+        "src/i18n/languages/zh_CN.ts",
+        "src/i18n/languages/zh_TW.ts",
+        "src/pages/posts/[...slug].astro"
+      ],
+      "status": "pending",
+      "properties": [],
+      "note": "Historical failing scenario and regression property not yet reconstructed."
+    },
+    {
+      "commit": "b41d5055a8b5af01dba4bab79b2b5d5deed2cc46",
+      "title": "fix: 修复日历组件动画消失",
+      "files": [
+        "src/components/widget/Calendar.astro"
+      ],
+      "status": "pending",
+      "properties": [],
+      "note": "Historical failing scenario and regression property not yet reconstructed."
+    },
+    {
+      "commit": "2459335ca85db9483352cdeae5aa030976175644",
+      "title": "fix: 修复加载指示器显示逻辑",
+      "files": [
+        "src/components/misc/RandomCoverImage.astro"
+      ],
+      "status": "pending",
+      "properties": [],
+      "note": "Historical failing scenario and regression property not yet reconstructed."
+    },
+    {
+      "commit": "037bf2663b663e4418087bc7d217a090a8fc140d",
+      "title": "fix: 修复PostCard组件在网格模式下的样式问题",
+      "files": [
+        "src/components/content/PostCard.astro"
+      ],
+      "status": "pending",
+      "properties": [],
+      "note": "Historical failing scenario and regression property not yet reconstructed."
+    },
+    {
+      "commit": "3e0c5a17d301c877b955cef5c0c2b88e9e4b5cfe",
+      "title": "fix: 解决随机副标题不生效",
+      "files": [
+        "src/layouts/MainGridLayout.astro"
+      ],
+      "status": "pending",
+      "properties": [],
+      "note": "Historical failing scenario and regression property not yet reconstructed."
+    },
+    {
+      "commit": "e9cab58e2138cb54617b5192b0de84c8b8d0b3e7",
+      "title": "fix: 调整PostCard组件的内边距以优化布局",
+      "files": [
+        "src/components/content/PostCard.astro"
+      ],
+      "status": "pending",
+      "properties": [],
+      "note": "Historical failing scenario and regression property not yet reconstructed."
+    },
+    {
+      "commit": "ec8d8afd6d43015ce4517176f9d3e7a13becd4aa",
+      "title": "fix: 修复全屏透明显示逻辑",
+      "files": [
+        "src/utils/setting-utils.ts"
+      ],
+      "status": "pending",
+      "properties": [],
+      "note": "Historical failing scenario and regression property not yet reconstructed."
+    },
+    {
+      "commit": "c7dbfb7fd11ae7deeda3bf8bb703d9cf645d8891",
+      "title": "fix: 优化归档",
+      "files": [
+        "src/components/interactive/ArchivePanel.svelte",
+        "src/pages/archive.astro"
+      ],
+      "status": "pending",
+      "properties": [],
+      "note": "Historical failing scenario and regression property not yet reconstructed."
+    },
+    {
+      "commit": "28d02b4892634b0d72dc55d3273879061dfb5127",
+      "title": "fix: 修复邮件链接编码方式，确保兼容性；更新搜索配置以支持未定义值；调整归档页面以处理未定义分类",
+      "files": [
+        "src/components/content/Profile.astro",
+        "src/components/interactive/Search.svelte",
+        "src/components/layout/Navbar.astro",
+        "src/pages/archive.astro"
+      ],
+      "status": "pending",
+      "properties": [],
+      "note": "Historical failing scenario and regression property not yet reconstructed."
+    },
+    {
+      "commit": "4f49000f57a230fc6a46c5c7c9b5bd1f6f863e5d",
+      "title": "fix: 更新 .gitignore 文件以包含 .obsidian 目录",
+      "files": [
+        ".gitignore"
+      ],
+      "status": "pending",
+      "properties": [],
+      "note": "Historical failing scenario and regression property not yet reconstructed."
+    },
+    {
+      "commit": "1c9845be771a67d09b1e5d10ef0f05244a0a8367",
+      "title": "fix: 优化 ArchivePanel 组件的事件监听逻辑以提高性能",
+      "files": [
+        "src/components/interactive/ArchivePanel.svelte"
+      ],
+      "status": "pending",
+      "properties": [],
+      "note": "Historical failing scenario and regression property not yet reconstructed."
+    },
+    {
+      "commit": "4df1610ad6d34aac74d3cabf7ffe62ef77f49858",
+      "title": "fix: 增强对 localStorage 可用性的检查以避免潜在错误",
+      "files": [
+        "src/utils/setting-utils.ts"
+      ],
+      "status": "pending",
+      "properties": [],
+      "note": "Historical failing scenario and regression property not yet reconstructed."
+    },
+    {
+      "commit": "bcc2f9903df599da38f23fef0b5a618d8ab1edb5",
+      "title": "fix: add .nojekyll to fix missing styles on deploy",
+      "files": [
+        ".github/workflows/deploy.yml"
+      ],
+      "status": "pending",
+      "properties": [],
+      "note": "Historical failing scenario and regression property not yet reconstructed."
+    },
+    {
+      "commit": "03fe6153b9542eeafc89dc84e8d23509ca43e81a",
+      "title": "fix(layout): change scroll behavior from instant to smooth to prevent sidebar flicker",
+      "files": [
+        "src/layouts/Layout.astro"
+      ],
+      "status": "pending",
+      "properties": [],
+      "note": "Historical failing scenario and regression property not yet reconstructed."
+    },
+    {
+      "commit": "268526129b5db177e45e295a5644d66afacf2c6e",
+      "title": "fix(live2d): 修复live2d无法正常显示的问题",
+      "files": [
+        "src/components/widget/Live2DWidget.astro"
+      ],
+      "status": "pending",
+      "properties": [],
+      "note": "Historical failing scenario and regression property not yet reconstructed."
+    },
+    {
+      "commit": "f7370630cd8768e340c02bd873d6e7660defbd00",
+      "title": "fix: increase TOC button hover and active state brightness in dark theme",
+      "files": [
+        "src/styles/variables-unified.styl"
+      ],
+      "status": "pending",
+      "properties": [],
+      "note": "Historical failing scenario and regression property not yet reconstructed."
+    },
+    {
+      "commit": "4ca0847473330b84af5d6da336dad00a6def8fe3",
+      "title": "fix: eliminate right sidebar flicker on page refresh and improve layout switching animations",
+      "files": [
+        "src/components/layout/PostPage.astro",
+        "src/layouts/Layout.astro",
+        "src/layouts/MainGridLayout.astro"
+      ],
+      "status": "pending",
+      "properties": [],
+      "note": "Historical failing scenario and regression property not yet reconstructed."
+    },
+    {
+      "commit": "dd07a1803688eb93b8289d48a3202fb2450d1b8b",
+      "title": "fix: prevent main content animation during mobile banner show transition",
+      "files": [
+        "src/layouts/Layout.astro"
+      ],
+      "status": "pending",
+      "properties": [],
+      "note": "Historical failing scenario and regression property not yet reconstructed."
+    },
+    {
+      "commit": "f0377f2a13f0db08ab94d118f18b3e426d5f45b4",
+      "title": "fix: prevent GTM and Clarity scripts from reloading on page transitions",
+      "files": [
+        "src/layouts/Layout.astro"
+      ],
+      "status": "pending",
+      "properties": [],
+      "note": "Historical failing scenario and regression property not yet reconstructed."
+    },
+    {
+      "commit": "4e4327dd21f1e6d31c4a25606aa928d7bb1298d0",
+      "title": "fix: prevent layout animation conflicts on mobile navigation",
+      "files": [
+        "src/components/layout/PostPage.astro",
+        "src/layouts/Layout.astro"
+      ],
+      "status": "pending",
+      "properties": [],
+      "note": "Historical failing scenario and regression property not yet reconstructed."
+    },
+    {
+      "commit": "7049e95b377791ad2b0adf3ff104938912bb65f1",
+      "title": "fix: SiteStats",
+      "files": [
+        "src/components/widget/SiteStats.astro"
+      ],
+      "status": "pending",
+      "properties": [],
+      "note": "Historical failing scenario and regression property not yet reconstructed."
+    },
+    {
+      "commit": "ba05c6ec103894d91e91941d764ea08458ad05a0",
+      "title": "fix(PostCard): 更新 RandomCoverImage 组件的 basePath 使用 getFileDirFromPath 函数",
+      "files": [
+        "src/components/content/PostCard.astro"
+      ],
+      "status": "pending",
+      "properties": [],
+      "note": "Historical failing scenario and regression property not yet reconstructed."
+    },
+    {
+      "commit": "0a890e6c2a9f8bb8285eac8c637f7c30b0bc0a46",
+      "title": "fix(RandomCoverImage)",
+      "files": [
+        "src/components/misc/RandomCoverImage.astro"
+      ],
+      "status": "pending",
+      "properties": [],
+      "note": "Historical failing scenario and regression property not yet reconstructed."
+    },
+    {
+      "commit": "f78d2c790e5029e4ee718fa89f64c9f3bf62c2a0",
+      "title": "fix: 修复音乐播放器歌词显示问题",
+      "files": [
+        "public/assets/css/APlayer.custom.css",
+        "src/components/widget/MusicPlayer.astro",
+        "src/config/musicConfig.ts"
+      ],
+      "status": "pending",
+      "properties": [],
+      "note": "Historical failing scenario and regression property not yet reconstructed."
+    },
+    {
+      "commit": "5d564196131d33dcd5c4b4414dc8d8d16806c154",
+      "title": "fix(responsive): update media query breakpoints for tablet and desktop styles, ensuring consistent layout across devices",
+      "files": [
+        "src/config/sidebarConfig.ts",
+        "src/styles/navbar-unified.css",
+        "src/styles/variables-unified.styl",
+        "src/styles/widget-responsive.css"
+      ],
+      "status": "pending",
+      "properties": [],
+      "note": "Historical failing scenario and regression property not yet reconstructed."
+    },
+    {
+      "commit": "c69d728b36939876d5e8e8fac604a31c69b3fbf4",
+      "title": "fix(markdown): apply text-align for table cells with align attribute",
+      "files": [
+        "src/styles/markdown.css"
+      ],
+      "status": "pending",
+      "properties": [],
+      "note": "Historical failing scenario and regression property not yet reconstructed."
+    },
+    {
+      "commit": "81b92b167eb48b82c20e377b0b47c3d88cc671ed",
+      "title": "fix(DropdownMenu): add navbar-icon class to icons and update CSS to hide main navigation icons",
+      "files": [
+        "src/components/layout/DropdownMenu.astro",
+        "src/styles/navbar-unified.css"
+      ],
+      "status": "pending",
+      "properties": [],
+      "note": "Historical failing scenario and regression property not yet reconstructed."
+    },
+    {
+      "commit": "c40285c8d7f5dbec62ba0c72f4cdcc6084f20148",
+      "title": "fix(giscus): load web component script and use HTML comment syntax",
+      "files": [
+        "src/components/comment/Giscus.astro"
+      ],
+      "status": "pending",
+      "properties": [],
+      "note": "Historical failing scenario and regression property not yet reconstructed."
+    },
+    {
+      "commit": "a91e01efdb7eebb6226ffd07fda8145dbe4444ef",
+      "title": "fix: 把渲染随机封面图相关代码封装成单独组件，避免影响其他图的渲染",
+      "files": [
+        "src/components/content/PostCard.astro",
+        "src/components/content/PostCardCompact.astro",
+        "src/components/misc/ImageWrapper.astro",
+        "src/components/misc/RandomCoverImage.astro",
+        "src/config/siteConfig.ts",
+        "src/layouts/MainGridLayout.astro",
+        "src/pages/posts/[...slug].astro",
+        "src/types/config.ts"
+      ],
+      "status": "pending",
+      "properties": [],
+      "note": "Historical failing scenario and regression property not yet reconstructed."
+    },
+    {
+      "commit": "bf9341b95defbb41382aa42554c805e1eb837664",
+      "title": "fix: 默认禁用广告组件",
+      "files": [
+        "src/config/sidebarConfig.ts"
+      ],
+      "status": "pending",
+      "properties": [],
+      "note": "Historical failing scenario and regression property not yet reconstructed."
+    },
+    {
+      "commit": "21f3b9cfdb969c33825c220c284e63942cad4549",
+      "title": "fix: 修复移动端广告组件无外边距",
+      "files": [
+        "src/components/widget/Advertisement.astro",
+        "src/config/sidebarConfig.ts"
+      ],
+      "status": "pending",
+      "properties": [],
+      "note": "Historical failing scenario and regression property not yet reconstructed."
+    },
+    {
+      "commit": "11da452b6afee0eeaf219d8326ddcb5450023c51",
+      "title": "fix: 修复头像显示问题",
+      "files": [
+        "src/components/misc/ImageWrapper.astro"
+      ],
+      "status": "pending",
+      "properties": [],
+      "note": "Historical failing scenario and regression property not yet reconstructed."
+    },
+    {
+      "commit": "924dbbc028393c8acd0c818cfc449b7ffb0dd2ea",
+      "title": "fix: optimize font fetching logic with caching mechanism",
+      "files": [
+        "src/pages/og/[...slug].png.ts"
+      ],
+      "status": "pending",
+      "properties": [],
+      "note": "Historical failing scenario and regression property not yet reconstructed."
+    },
+    {
+      "commit": "fc9ae4e6f3d1b20954401cd309acfefc353401f6",
+      "title": "fix: update cover image API endpoints for improved functionality",
+      "files": [
+        "src/config/coverImageConfig.ts"
+      ],
+      "status": "pending",
+      "properties": [],
+      "note": "Historical failing scenario and regression property not yet reconstructed."
+    },
+    {
+      "commit": "433516b6b9e57b83973cb5c3bdf7b1c12f3d3a4f",
+      "title": "fix: update guestbook translation",
+      "files": [
+        "src/i18n/languages/zh_CN.ts",
+        "src/i18n/languages/zh_TW.ts"
+      ],
+      "status": "pending",
+      "properties": [],
+      "note": "Historical failing scenario and regression property not yet reconstructed."
+    },
+    {
+      "commit": "4fd356b00b687ac420ac103ddca681afb5274151",
+      "title": "fix: remove unnecessary dark mode background from sponsor QR code section",
+      "files": [
+        "src/pages/sponsor.astro"
+      ],
+      "status": "pending",
+      "properties": [],
+      "note": "Historical failing scenario and regression property not yet reconstructed."
+    },
+    {
+      "commit": "52bf000b866c476d6fe7b517e7db96ae1c7a6ea5",
+      "title": "fix: 修复切换壁纸模式时导致homeText开关失效",
+      "files": [
+        "src/layouts/MainGridLayout.astro",
+        "src/utils/setting-utils.ts"
+      ],
+      "status": "pending",
+      "properties": [],
+      "note": "Historical failing scenario and regression property not yet reconstructed."
+    },
+    {
+      "commit": "fcc7ebc9fea40c5a3c3ce7241c4a84b2576f358b",
+      "title": "fix(style): update FloatingTOC responsive styles and hide active indicator on mobile",
+      "files": [
+        "src/components/interactive/FloatingTOC.astro"
+      ],
+      "status": "pending",
+      "properties": [],
+      "note": "Historical failing scenario and regression property not yet reconstructed."
+    },
+    {
+      "commit": "dbe58421325c85adce6de5c034b330a6c93955c6",
+      "title": "fix:  float panel interactions",
+      "files": [
+        "package.json",
+        "src/styles/main.css"
+      ],
+      "status": "pending",
+      "properties": [],
+      "note": "Historical failing scenario and regression property not yet reconstructed."
+    },
+    {
+      "commit": "7fb125988dd85957911c3b758778daecfaf03bbd",
+      "title": "fix(style): 修复常态comment section在twikoo管理面板之上",
+      "files": [
+        "src/styles/twikoo.css"
+      ],
+      "status": "pending",
+      "properties": [],
+      "note": "Historical failing scenario and regression property not yet reconstructed."
+    },
+    {
+      "commit": "836a85694efde951144f78d89231e534d54513b2",
+      "title": "feat&fix(admonition): 添加mdx支持并修复mdx无法使用admonition的问题",
+      "files": [
+        "astro.config.mjs",
+        "package.json",
+        "src/plugins/rehype-component-admonition.mjs"
+      ],
+      "status": "pending",
+      "properties": [],
+      "note": "Historical failing scenario and regression property not yet reconstructed."
+    },
+    {
+      "commit": "29b7ab11f6024582e8e9004b4a88756b9f8bfd42",
+      "title": "fix(style): 修复Twikoo评论卡片悬停时的层叠问题",
+      "files": [
+        "src/styles/twikoo.css"
+      ],
+      "status": "pending",
+      "properties": [],
+      "note": "Historical failing scenario and regression property not yet reconstructed."
+    },
+    {
+      "commit": "63e88b00e6070adea22a8c59c3ea06c9dc671070",
+      "title": "Fix: 修复部分资源路径问题, fixes #40",
+      "files": [
+        "src/components/layout/DynamicSideBar.astro",
+        "src/components/layout/Navbar.astro",
+        "src/components/widget/Live2DWidget.astro",
+        "src/components/widget/SpineModel.astro"
+      ],
+      "status": "pending",
+      "properties": [],
+      "note": "Historical failing scenario and regression property not yet reconstructed."
+    },
+    {
+      "commit": "497be37a6cb1bd9b70ace0f8965675fc631068d3",
+      "title": "fix: Correct subtitle translation for anime page to improve clarity and consistency",
+      "files": [
+        "src/i18n/languages/en.ts"
+      ],
+      "status": "pending",
+      "properties": [],
+      "note": "Historical failing scenario and regression property not yet reconstructed."
+    },
+    {
+      "commit": "c2dad665084601cdf67cb496cb5ae3a35817c824",
+      "title": "fix: Correct typos and improve clarity in RSS page translations for better user understanding",
+      "files": [
+        "src/i18n/languages/en.ts"
+      ],
+      "status": "pending",
+      "properties": [],
+      "note": "Historical failing scenario and regression property not yet reconstructed."
+    },
+    {
+      "commit": "58a93f829fe2618869fd290f4656d8c1e7ab2d1c",
+      "title": "fix: Update site language to English and enhance RSS button functionality with improved text attributes for copy feedback",
+      "files": [
+        "src/config/siteConfig.ts",
+        "src/pages/rss.astro"
+      ],
+      "status": "pending",
+      "properties": [],
+      "note": "Historical failing scenario and regression property not yet reconstructed."
+    },
+    {
+      "commit": "a456e139b93bcc552b14c7ad89c185b5a4d08e63",
+      "title": "fix: vercel build (#26)",
+      "files": [
+        ".gitignore",
+        "pnpm-lock.yaml"
+      ],
+      "status": "pending",
+      "properties": [],
+      "note": "Historical failing scenario and regression property not yet reconstructed."
+    },
+    {
+      "commit": "82d8bb408982c7e29cfb3f5d7ddfe9814b883065",
+      "title": "fix: update comment component to use a custom Twikoo build and improve comment section styling",
+      "files": [
+        "public/assets/js/firefly-twikoo-1.6.44.all.min.js",
+        "public/assets/js/twikoo.all.min.js",
+        "public/scroll-protection.js",
+        "src/components/comment/Twikoo.astro",
+        "src/components/comment/index.astro",
+        "src/config/commentConfig.ts",
+        "src/i18n/i18nKey.ts",
+        "src/i18n/languages/en.ts",
+        "src/i18n/languages/ja.ts",
+        "src/i18n/languages/zh_CN.ts",
+        "src/i18n/languages/zh_TW.ts",
+        "src/pages/friends.astro",
+        "src/pages/posts/[...slug].astro",
+        "src/styles/twikoo.css"
+      ],
+      "status": "pending",
+      "properties": [],
+      "note": "Historical failing scenario and regression property not yet reconstructed."
+    },
+    {
+      "commit": "e30d5bc42a7eb5405bbdb2809c661ee904ea3a6e",
+      "title": "fix: Update sakuraConfig to disable cherry blossom effect by default",
+      "files": [
+        "src/config/sakuraConfig.ts"
+      ],
+      "status": "pending",
+      "properties": [],
+      "note": "Historical failing scenario and regression property not yet reconstructed."
+    },
+    {
+      "commit": "4ba28bca482f64c77c37ee38adf6cac4cef30e25",
+      "title": "fix: Update FloatingTOC visibility logic and add pnpm-lock.yaml to .gitignore",
+      "files": [
+        ".gitignore",
+        "src/components/widget/FloatingTOC.astro"
+      ],
+      "status": "pending",
+      "properties": [],
+      "note": "Historical failing scenario and regression property not yet reconstructed."
+    },
+    {
+      "commit": "fdc621951aaa80b0bf8c748cdbda52c74112e06b",
+      "title": "fix: Update firefly.png image file",
+      "files": [
+        "public/assets/images/firefly.png"
+      ],
+      "status": "pending",
+      "properties": [],
+      "note": "Historical failing scenario and regression property not yet reconstructed."
+    },
+    {
+      "commit": "79bc590f40fd909257a91d9f05fb5bf7162a877b",
+      "title": "fix: TOC无法跳转",
+      "files": [
+        "src/components/widget/FloatingTOC.astro"
+      ],
+      "status": "pending",
+      "properties": [],
+      "note": "Historical failing scenario and regression property not yet reconstructed."
+    },
+    {
+      "commit": "ff97e2b3d8994511648e2ec153771c5ff5062877",
+      "title": "fix: avatar path",
+      "files": [
+        "src/pages/og/[...slug].png.ts"
+      ],
+      "status": "pending",
+      "properties": [],
+      "note": "Historical failing scenario and regression property not yet reconstructed."
+    },
+    {
+      "commit": "9c0b9061ab20ee0ac27f5c63a7a93ad2333d06bf",
+      "title": "fix: demo url",
+      "files": [
+        "astro.config.mjs"
+      ],
+      "status": "pending",
+      "properties": [],
+      "note": "Historical failing scenario and regression property not yet reconstructed."
+    },
+    {
+      "commit": "cf3429333d335b5e0469a357ba6093631e6a13ad",
+      "title": "fix: 删除多余文件",
+      "files": [
+        "src/components/widget/ModelManager.astro"
+      ],
+      "status": "pending",
+      "properties": [],
+      "note": "Historical failing scenario and regression property not yet reconstructed."
+    }
+  ]
+}

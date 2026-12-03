@@ -1,0 +1,78 @@
+{
+  "workload": "synthetic 10,000 search fragments; 1,000 integer operations per fragment",
+  "scope": "first visible page only; remaining results are available through pagination",
+  "size": 10000,
+  "pageSize": 20,
+  "samples": [
+    {
+      "run": 0,
+      "mode": "all",
+      "calls": 10000,
+      "returned": 10000,
+      "milliseconds": 23.641599999999983
+    },
+    {
+      "run": 0,
+      "mode": "page",
+      "calls": 20,
+      "returned": 20,
+      "milliseconds": 0.11299999999999955
+    },
+    {
+      "run": 1,
+      "mode": "page",
+      "calls": 20,
+      "returned": 20,
+      "milliseconds": 0.095799999999997
+    },
+    {
+      "run": 1,
+      "mode": "all",
+      "calls": 10000,
+      "returned": 10000,
+      "milliseconds": 18.294899999999984
+    },
+    {
+      "run": 2,
+      "mode": "all",
+      "calls": 10000,
+      "returned": 10000,
+      "milliseconds": 17.835500000000025
+    },
+    {
+      "run": 2,
+      "mode": "page",
+      "calls": 20,
+      "returned": 20,
+      "milliseconds": 0.33899999999999864
+    },
+    {
+      "run": 3,
+      "mode": "page",
+      "calls": 20,
+      "returned": 20,
+      "milliseconds": 0.19910000000004402
+    },
+    {
+      "run": 3,
+      "mode": "all",
+      "calls": 10000,
+      "returned": 10000,
+      "milliseconds": 19.10170000000005
+    },
+    {
+      "run": 4,
+      "mode": "all",
+      "calls": 10000,
+      "returned": 10000,
+      "milliseconds": 19.744199999999978
+    },
+    {
+      "run": 4,
+      "mode": "page",
+      "calls": 20,
+      "returned": 20,
+      "milliseconds": 0.10860000000002401
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "summary": [
+    {
+      "variant": "baseline",
+      "width": 1365,
+      "lcp": 704,
+      "dcl": 2269,
+      "jsBytes": 198545,
+      "cssBytes": 293706,
+      "cls": 0.011166768416768417
+    },
+    {
+      "variant": "baseline",
+      "width": 390,
+      "lcp": 560,
+      "dcl": 2311.7999999988824,
+      "jsBytes": 198545,
+      "cssBytes": 293706,
+      "cls": 0
+    },
+    {
+      "variant": "candidate",
+      "width": 1365,
+      "lcp": 716,
+      "dcl": 2300.199999999255,
+      "jsBytes": 199000,
+      "cssBytes": 259318,
+      "cls": 0.010783882783882785
+    },
+    {
+      "variant": "candidate",
+      "width": 390,
+      "lcp": 520,
+      "dcl": 2191.9000000003725,
+      "jsBytes": 199000,
+      "cssBytes": 259318,
+      "cls": 0
+    }
+  ],
+  "errors": []
+}

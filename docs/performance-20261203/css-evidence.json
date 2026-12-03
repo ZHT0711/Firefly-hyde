@@ -1,0 +1,145 @@
+{
+  "recordedAt": "2026-12-03T09:50:35.652Z",
+  "revision": "e197b67756c056f46bc11a66233a493a361613af",
+  "workingTree": "uncommitted; baseline is the pre-CSS-change working build, not HEAD",
+  "baselineDirectory": "C:/Users/skowosy/AppData/Local/Temp/firefly-css-baseline-4236d667ff5546f7abba107df4f2fed3",
+  "measurements": [
+    {
+      "variant": "baseline",
+      "width": 1365,
+      "lcp": 704,
+      "dcl": 2269,
+      "jsBytes": 198545,
+      "cssBytes": 293706,
+      "cls": 0.011166768416768417
+    },
+    {
+      "variant": "baseline",
+      "width": 390,
+      "lcp": 560,
+      "dcl": 2311.7999999988824,
+      "jsBytes": 198545,
+      "cssBytes": 293706,
+      "cls": 0
+    },
+    {
+      "variant": "candidate",
+      "width": 1365,
+      "lcp": 716,
+      "dcl": 2300.199999999255,
+      "jsBytes": 199000,
+      "cssBytes": 259318,
+      "cls": 0.010783882783882785
+    },
+    {
+      "variant": "candidate",
+      "width": 390,
+      "lcp": 520,
+      "dcl": 2191.9000000003725,
+      "jsBytes": 199000,
+      "cssBytes": 259318,
+      "cls": 0
+    }
+  ],
+  "checks": {
+    "unit": 34,
+    "browser": 19,
+    "routes": 45,
+    "astro": {
+      "errors": 0,
+      "warnings": 0,
+      "hints": 16
+    },
+    "strictTypes": "passed",
+    "scopedBiome": "passed",
+    "lsp": "0 confirmed clean; no diagnostics; Astro unsupported, TS/MJS inconclusive"
+  },
+  "files": [
+    {
+      "path": "astro.config.mjs",
+      "bytes": 10482,
+      "sha256": "7362e9d929f777bce141d7f189f72920372ae2be1b8490a70517d79c39b43c4b"
+    },
+    {
+      "path": "src/components/features/FancyboxManager.astro",
+      "bytes": 7174,
+      "sha256": "7119fe9f67d6cff00bcccd4941feeb96bbe800942f9bf74632b903d0bba799e9"
+    },
+    {
+      "path": "src/styles/fancybox.css",
+      "bytes": 85,
+      "sha256": "c456d0c71e71dcf612c44b2c50eabcb30b1dfb879df35a7d2d0d58023e514c38"
+    },
+    {
+      "path": "src/styles/fancybox-custom.css",
+      "bytes": 2248,
+      "sha256": "cdeca47cbe20acaf5e638ed6a8af5fd7709b15ef1469a00ea9be88c52fbba812"
+    },
+    {
+      "path": "scripts/measure-browser.ts",
+      "bytes": 5098,
+      "sha256": "d2cde9fc9a2a66b15de102d8ec8fd155615b85da6ae7e6a7fc16ee79e680ceb5"
+    },
+    {
+      "path": "tests/browser/lightbox-styles.spec.ts",
+      "bytes": 4405,
+      "sha256": "7ba250277bce1e175b31dc1ed64a71f9ae80760f1f2632385707613ca26c0e46"
+    },
+    {
+      "path": "docs/performance-20261203/css-loading.md",
+      "bytes": 4863,
+      "sha256": "07a409828f745247348b95feea6c5c277c5d8a4f15f3fccfa26ed66fe5ff4821"
+    },
+    {
+      "path": "docs/performance-20261203/css-build.json",
+      "bytes": 37099,
+      "sha256": "c89d09ac4b7e6801a420fccf10afbd7925467590b4007f3d64749e6c235ed719"
+    },
+    {
+      "path": "docs/performance-20261203/css-paired-browser.json",
+      "bytes": 8064,
+      "sha256": "0c674a836c37ce778dc4e8ddc2cd44b697077fe700fa29dc5bd84cf0b073efc9"
+    },
+    {
+      "path": "docs/performance-20261203/css-build.log",
+      "bytes": 8807,
+      "sha256": "3e6063ed953ab075d7d18fe658b15ead4fc67011410df9b6ee666908115dcfb1"
+    },
+    {
+      "path": "docs/performance-20261203/css-unit.log",
+      "bytes": 2993,
+      "sha256": "ff035697376b12621385454477d2cb1a522315f6bf4e8427f62d543ccc360b81"
+    },
+    {
+      "path": "docs/performance-20261203/css-check.log",
+      "bytes": 5358,
+      "sha256": "d31f693eccd0a257995b94cca2417efffe7024b939c624b80ff94e8495495060"
+    },
+    {
+      "path": "docs/performance-20261203/css-browser-full.log",
+      "bytes": 2368,
+      "sha256": "07f0012c759ad07f7293fbf4897713f4c834c9b1a7126b794036e168c34ad8c0"
+    },
+    {
+      "path": "docs/performance-20261203/css-red.log",
+      "bytes": 1012,
+      "sha256": "14f0aba164682bda32ac882da78e815f3eef1da55f625013a21c16e53b07e0b8"
+    },
+    {
+      "path": "dist/_astro/MainGridLayout.B9gcFbJL.css",
+      "bytes": 255178,
+      "sha256": "bd4e58d04ae54200018414843a0dbc1be2707e90cc0fb3760ab7a3fe4b9628d6"
+    },
+    {
+      "path": "dist/_astro/fancybox.BtihvK6a.css",
+      "bytes": 34389,
+      "sha256": "681561be514afbc245ec0a6d8266ecd419a8cd0fa4ac0fbd94ce5f3c7f2cd670"
+    },
+    {
+      "path": "C:/Users/skowosy/AppData/Local/Temp/firefly-css-baseline-4236d667ff5546f7abba107df4f2fed3/_astro/MainGridLayout.d1QPr5Rc.css",
+      "bytes": 289566,
+      "sha256": "c72b3ec604ff46f0d565968b05ba9cf90742ccdb29aed1f4b22092112d924bb4"
+    }
+  ],
+  "measurementServerSource": "import http from 'node:http';\nimport fs from 'node:fs/promises';\nimport path from 'node:path';\nconst types = {'.html':'text/html; charset=utf-8','.js':'text/javascript','.css':'text/css','.json':'application/json','.svg':'image/svg+xml','.png':'image/png','.webp':'image/webp','.avif':'image/avif','.woff2':'font/woff2','.wasm':'application/wasm'};\nfor (const [root, port] of [[process.argv[2],4325],[process.argv[3],4326]]) {\n const server = http.createServer(async (req,res)=>{\n  try {\n   const pathname = decodeURIComponent(new URL(req.url,'http://localhost').pathname);\n   if (!pathname.startsWith('/Firefly-hyde/')) {res.writeHead(404).end();return;}\n   let file = path.resolve(root,pathname.slice('/Firefly-hyde/'.length)||'index.html');\n   if (!file.startsWith(path.resolve(root)+path.sep)) {res.writeHead(403).end();return;}\n   if ((await fs.stat(file)).isDirectory()) file=path.join(file,'index.html');\n   const data=await fs.readFile(file);\n   res.writeHead(200,{'Content-Type':types[path.extname(file)]||'application/octet-stream','Cache-Control':'no-store'}).end(data);\n  } catch {res.writeHead(404).end();}\n });\n server.listen(port,'127.0.0.1',()=>console.log(`${port}: ${root}`));\n}\n"
+}
