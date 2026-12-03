@@ -2,7 +2,7 @@ import type { ProfileConfig } from "../types/profileConfig";
 
 export const profileConfig: ProfileConfig = {
 	// 头像（public 目录，ImageWrapper 会自动加 /Firefly-hyde 前缀；换自定义域名时不用改）
-	avatar: "/assets/images/avatar.png",
+	avatar: "/assets/images/skowosy-haruhi.webp",
 
 	// 名字
 	name: "SKOWOSY",

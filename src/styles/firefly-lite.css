@@ -7,7 +7,9 @@
   --line-divider: #e7e9e9;
   --line-color: #e7e9e9;
   --content-meta: #777f83;
-  --font-editorial-serif: "Noto Serif", "Noto Serif SC", "Source Han Serif SC", "Songti SC", "STSong", "SimSun", "Times New Roman", serif;
+  --font-editorial-serif: "Noto Serif SC", "Source Han Serif SC", "Songti SC", "STSong", "SimSun", "Noto Serif", "Times New Roman", serif;
+  --font-editorial-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  --font-reading: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
   --radius-large: 0;
   color-scheme: light;
 }
@@ -28,11 +30,11 @@ body {
   min-height: 100%;
   background: var(--page-bg) !important;
   color: var(--deep-text);
-  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-family: var(--font-reading);
 }
 
 body {
-  line-height: 1.7;
+  line-height: 1.75;
 }
 
 #top-row {
@@ -243,15 +245,21 @@ body {
 }
 
 #post-container .markdown-content {
-  max-width: 46rem;
+  max-width: 44rem;
   margin-inline: auto;
   color: var(--deep-text);
-  font-size: 1.04rem;
-  line-height: 1.9;
+  font-family: var(--font-reading);
+  font-size: 1.03rem;
+  letter-spacing: 0.008em;
+  line-height: 1.85;
 }
 
 #post-container .markdown-content :where(p, li, blockquote) {
-  line-height: 1.9;
+  line-height: 1.85;
+}
+
+#post-container .markdown-content p {
+  margin-block: 0.9em;
 }
 
 #post-container .markdown-content :where(h1, h2, h3, h4) {
@@ -260,6 +268,10 @@ body {
   font-weight: 620;
   letter-spacing: 0.008em;
   line-height: 1.5;
+}
+
+#post-container .markdown-content :where(h2, h3, h4) {
+  margin-block: 1.65em 0.65em;
 }
 
 #post-container .markdown-content blockquote {
@@ -271,6 +283,10 @@ body {
   text-decoration: underline;
   text-decoration-color: color-mix(in srgb, var(--primary) 35%, transparent);
   text-underline-offset: 0.18em;
+}
+
+#post-container .markdown-content :where(code, pre, .expressive-code .frame) {
+  font-family: var(--font-editorial-mono);
 }
 
 #post-container .markdown-content :where(pre, .expressive-code) {
@@ -381,7 +397,7 @@ body {
 
   #post-container .markdown-content {
     font-size: 1rem;
-    line-height: 1.85;
+    line-height: 1.8;
   }
 
   .editorial-archive li > a {
