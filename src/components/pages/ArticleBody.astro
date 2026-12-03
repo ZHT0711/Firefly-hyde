@@ -1,18 +1,23 @@
 ---
 import type { CollectionEntry } from "astro:content";
+import { Icon } from "astro-icon/components";
 import Markdown from "@/components/common/Markdown.astro";
 import License from "@/components/misc/License.astro";
 import SharePoster from "@/components/misc/SharePoster.svelte";
-import { Icon } from "astro-icon/components";
-import I18nKey from "@/i18n/i18nKey";
-import { i18n } from "@/i18n/translation";
 import { licenseConfig } from "@/config/licenseConfig";
 import { profileConfig } from "@/config/profileConfig";
 import { siteConfig } from "@/config/siteConfig";
 import { sponsorConfig } from "@/config/sponsorConfig";
+import I18nKey from "@/i18n/i18nKey";
+import { i18n } from "@/i18n/translation";
 import { formatDateToYYYYMMDD } from "@/utils/date-utils";
 import { url } from "@/utils/url-utils";
-interface Props { entry: CollectionEntry<"posts">; posterCoverUrl?: string | null; posterAvatarUrl?: string | null; }
+
+interface Props {
+	entry: CollectionEntry<"posts">;
+	posterCoverUrl?: string | null;
+	posterAvatarUrl?: string | null;
+}
 const { entry, posterCoverUrl, posterAvatarUrl } = Astro.props;
 ---
 

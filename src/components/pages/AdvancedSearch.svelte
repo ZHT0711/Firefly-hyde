@@ -5,7 +5,11 @@ import { onMount } from "svelte";
 import Icon from "@/components/common/Icon.svelte";
 import type { SearchResult } from "@/global";
 import { ensurePagefind } from "@/utils/pagefind-loader";
-import { createRequestGate, loadResultPage, type ResultLoader } from "@/utils/search-results";
+import {
+	createRequestGate,
+	loadResultPage,
+	type ResultLoader,
+} from "@/utils/search-results";
 import { url as formatUrl } from "@/utils/url-utils";
 
 export let title = i18n(I18nKey.search);
@@ -23,8 +27,16 @@ const requests = createRequestGate();
 let debounceTimer: ReturnType<typeof setTimeout> | undefined;
 
 const fakeResult: SearchResult[] = [
-	{ url: formatUrl("/"), meta: { title: "Dev Mode Search Result 1" }, excerpt: "This is a <mark>mock</mark> result for development." },
-	{ url: formatUrl("/"), meta: { title: "Dev Mode Search Result 2" }, excerpt: "Pagefind only works in <mark>production</mark> build." },
+	{
+		url: formatUrl("/"),
+		meta: { title: "Dev Mode Search Result 1" },
+		excerpt: "This is a <mark>mock</mark> result for development.",
+	},
+	{
+		url: formatUrl("/"),
+		meta: { title: "Dev Mode Search Result 2" },
+		excerpt: "Pagefind only works in <mark>production</mark> build.",
+	},
 ];
 
 function cancelBatch() {
@@ -52,13 +64,23 @@ async function search() {
 			if (!requests.isCurrent(request)) return;
 			const response = await window.pagefind.search(query);
 			if (!requests.isCurrent(request)) return;
-			const page = await loadResultPage(response.results, 0, PAGE_SIZE, 4, controller.signal);
+			const page = await loadResultPage(
+				response.results,
+				0,
+				PAGE_SIZE,
+				4,
+				controller.signal,
+			);
 			if (!requests.isCurrent(request)) return;
 			remaining = response.results;
 			nextOffset = page.length;
 			results = page;
 		} else {
-			results = fakeResult.filter((item) => item.excerpt.toLowerCase().includes(query.toLowerCase()) || item.meta.title.toLowerCase().includes(query.toLowerCase()));
+			results = fakeResult.filter(
+				(item) =>
+					item.excerpt.toLowerCase().includes(query.toLowerCase()) ||
+					item.meta.title.toLowerCase().includes(query.toLowerCase()),
+			);
 		}
 	} catch (error) {
 		if (requests.isCurrent(request)) {
@@ -81,7 +103,13 @@ async function loadMore() {
 	pageError = false;
 	isSearching = true;
 	try {
-		const page = await loadResultPage(remaining, nextOffset, PAGE_SIZE, 4, controller.signal);
+		const page = await loadResultPage(
+			remaining,
+			nextOffset,
+			PAGE_SIZE,
+			4,
+			controller.signal,
+		);
 		if (!requests.isCurrent(request)) return;
 		results = [...results, ...page];
 		nextOffset += page.length;

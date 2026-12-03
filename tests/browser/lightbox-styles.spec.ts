@@ -66,18 +66,40 @@ test("lightbox CSS stays lazy and survives Swup navigation and history", async (
 	const href = await stylesheet.getAttribute("href");
 	await page.evaluate(() => {
 		window.__sentinel = "lightbox";
+		// URL changes before content replacement, especially during popstate.
+		window.swup.hooks.before(
+			"content:replace",
+			() => new Promise((resolve) => setTimeout(resolve, 250)),
+		);
+		document.documentElement.dataset.testSwupVisit = "pending";
+		window.swup.hooks.once("visit:end", () => {
+			document.documentElement.dataset.testSwupVisit = "complete";
+		});
 	});
 	await page.getByRole("link", { name: "关于", exact: true }).first().click();
 	await page.waitForURL("**/about/");
-	await expect(page.locator("html")).not.toHaveClass(/is-changing/);
+	await expect(page.locator("html")).toHaveAttribute(
+		"data-test-swup-visit",
+		"complete",
+	);
 	await expect(stylesheet).toHaveCount(1);
 	expect(await stylesheet.getAttribute("href")).toBe(href);
 	expect(await page.evaluate(() => window.__sentinel)).toBe("lightbox");
 	await insertImage(page);
 	await expectStyledLightbox(page);
+	await page.evaluate(() => {
+		document.documentElement.dataset.testSwupVisit = "pending";
+		window.swup.hooks.once("visit:end", () => {
+			document.documentElement.dataset.testSwupVisit = "complete";
+		});
+	});
 	await page.goBack();
 	await page.waitForURL("**/Firefly-hyde/");
-	await expect(page.locator("html")).not.toHaveClass(/is-changing/);
+	await expect(page.locator("html")).toHaveAttribute(
+		"data-test-swup-visit",
+		"complete",
+	);
+	expect(await page.evaluate(() => window.__sentinel)).toBe("lightbox");
 	await insertImage(page);
 	await expectStyledLightbox(page);
 	await expect(stylesheet).toHaveCount(1);
