@@ -4,7 +4,7 @@ on:
   workflow_call:
     inputs:
       publish_pages:
-        description: Build and upload the complete, browser-tested Pages site
+        description: Upload the verified production artifact for Pages
         type: boolean
         default: false
   pull_request:
@@ -70,19 +70,15 @@ jobs:
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
-      # For Pages use the original production script (icons, LQIPs, fonts and Pagefind).
-      # PRs and the Node 23 compatibility lane keep their original, lighter build.
+      # PRs and releases test the same production output, including Pagefind.
+      # Only the Pages caller requests an upload; Node 23 is a compatibility check.
       - name: Build the production site
-        if: matrix.node == 22 && inputs.publish_pages
+        if: matrix.node == 22
         run: pnpm run build
 
       - name: Run Astro Build
-        if: matrix.node != 22 || !inputs.publish_pages
+        if: matrix.node != 22
         run: pnpm astro build
-
-      - name: Build the search index for PR browser checks
-        if: matrix.node == 22 && !inputs.publish_pages
-        run: pnpm exec pagefind --site dist
 
       - name: Prepare browser regression dependencies
         if: matrix.node == 22
@@ -93,7 +89,7 @@ jobs:
         run: pnpm test:browser
 
       - name: Verify the Pages artifact layout
-        if: matrix.node == 22 && inputs.publish_pages
+        if: matrix.node == 22
         run: |
           test -s dist/index.html
           test -s dist/pagefind/pagefind.js
