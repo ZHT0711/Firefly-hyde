@@ -1,10 +1,14 @@
 name: Build and Check
 
 on:
-  push:
-    branches: [ main ] # Adjust branches as needed
+  workflow_call:
+    inputs:
+      publish_pages:
+        description: Build and upload the complete, browser-tested Pages site
+        type: boolean
+        default: false
   pull_request:
-    branches: [ main ] # Adjust branches as needed
+    branches: [ main ]
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
@@ -66,15 +70,37 @@ jobs:
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
+      # For Pages use the original production script (icons, LQIPs, fonts and Pagefind).
+      # PRs and the Node 23 compatibility lane keep their original, lighter build.
+      - name: Build the production site
+        if: matrix.node == 22 && inputs.publish_pages
+        run: pnpm run build
+
       - name: Run Astro Build
+        if: matrix.node != 22 || !inputs.publish_pages
         run: pnpm astro build
+
+      - name: Build the search index for PR browser checks
+        if: matrix.node == 22 && !inputs.publish_pages
+        run: pnpm exec pagefind --site dist
 
       - name: Prepare browser regression dependencies
         if: matrix.node == 22
-        run: |
-          pnpm exec pagefind --site dist
-          pnpm exec playwright install --with-deps chromium
+        run: pnpm exec playwright install --with-deps chromium
 
       - name: Run browser regressions
         if: matrix.node == 22
         run: pnpm test:browser
+
+      - name: Verify the Pages artifact layout
+        if: matrix.node == 22 && inputs.publish_pages
+        run: |
+          test -s dist/index.html
+          test -s dist/pagefind/pagefind.js
+          touch dist/.nojekyll
+
+      - name: Upload the verified site
+        if: matrix.node == 22 && inputs.publish_pages
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
