@@ -18,3 +18,7 @@ Before submitting code, please run the appropriate commands to check for errors 
 pnpm check
 pnpm format
 ```
+
+## CI and GitHub Pages
+
+Pull requests run Biome, both Node compatibility lanes, and the Node 22 browser tests without publishing. On a push to `main`, or when **Deploy to GitHub Pages** is run manually, Node 22 uses the full `pnpm run build` (icons, LQIPs, font subsets and Pagefind). The browser tests exercise this exact `dist/` directory. Only after quality and both lanes pass does Pages deploy the uploaded directory; the deploy job never rebuilds it.

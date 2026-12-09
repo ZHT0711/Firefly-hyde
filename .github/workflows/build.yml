@@ -1,10 +1,14 @@
 name: Build and Check
 
 on:
-  push:
-    branches: [ main ] # Adjust branches as needed
+  workflow_call:
+    inputs:
+      publish_pages:
+        description: Upload the verified production artifact for Pages
+        type: boolean
+        default: false
   pull_request:
-    branches: [ main ] # Adjust branches as needed
+    branches: [ main ]
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
@@ -66,15 +70,33 @@ jobs:
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
+      # PRs and releases test the same production output, including Pagefind.
+      # Only the Pages caller requests an upload; Node 23 is a compatibility check.
+      - name: Build the production site
+        if: matrix.node == 22
+        run: pnpm run build
+
       - name: Run Astro Build
+        if: matrix.node != 22
         run: pnpm astro build
 
       - name: Prepare browser regression dependencies
         if: matrix.node == 22
-        run: |
-          pnpm exec pagefind --site dist
-          pnpm exec playwright install --with-deps chromium
+        run: pnpm exec playwright install --with-deps chromium
 
       - name: Run browser regressions
         if: matrix.node == 22
         run: pnpm test:browser
+
+      - name: Verify the Pages artifact layout
+        if: matrix.node == 22
+        run: |
+          test -s dist/index.html
+          test -s dist/pagefind/pagefind.js
+          touch dist/.nojekyll
+
+      - name: Upload the verified site
+        if: matrix.node == 22 && inputs.publish_pages
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
