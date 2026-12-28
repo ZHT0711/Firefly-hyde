@@ -2,6 +2,10 @@
 // 说说写作页面 - 通过 GitHub Gist 存储，完全免费，不修改仓库代码
 import { externalMomentsConfig } from "@/config/externalMomentsConfig";
 import { url } from "@/utils/url-utils";
+
+if (!externalMomentsConfig.enable) {
+	return Astro.redirect(url("/404/"));
+}
 ---
 
 <html lang="zh-CN">
@@ -304,12 +308,12 @@ import { url } from "@/utils/url-utils";
         <div class="field">
           <div class="field-label"><span class="icon">🔑</span> GitHub Token</div>
           <div class="input-row">
-            <input type="text" id="token-manual" placeholder="ghp_xxx 或 github_pat_xxx" autocomplete="off" />
+            <input type="password" id="token-manual" placeholder="ghp_xxx 或 github_pat_xxx" autocomplete="off" />
             <button class="btn btn-sm" onclick="applyManualToken()">连接</button>
             <button class="btn btn-sm" id="disconnect-btn" onclick="disconnectToken()" style="display:none;">断开</button>
           </div>
           <div style="margin-top:0.5rem;font-size:0.75rem;color:var(--text-3);">
-            Token 仅保存在浏览器本地，需要 <a href="https://github.com/settings/tokens/new?scopes=gist&description=moments-writer" target="_blank" style="color:var(--primary);">gist 权限</a>
+            Token 仅保存在当前浏览器会话（sessionStorage）中，关闭标签页后自动清除，需要 <a href="https://github.com/settings/tokens/new?scopes=gist&description=moments-writer" target="_blank" style="color:var(--primary);">gist 权限</a>
           </div>
         </div>
       </div>
@@ -387,14 +391,14 @@ import { url } from "@/utils/url-utils";
   <div class="toast" id="toast"></div>
 
   <script is:inline
-    data-token={externalMomentsConfig.githubToken || ""}
     data-gist={externalMomentsConfig.gistId || ""}
-    data-file={externalMomentsConfig.fileName || "moments.json"}>
+    data-file={externalMomentsConfig.fileName || "moments.json"}
+    data-admin-url={url("/admin/")}>
     var _script = document.currentScript;
-    var ENV_TOKEN = _script.getAttribute("data-token") || "";
-    var TOKEN = localStorage.getItem("gh_moments_token") || ENV_TOKEN || "";
+    var TOKEN = sessionStorage.getItem("gh_moments_token") || "";
     var GIST_ID = _script.getAttribute("data-gist") || "";
     var FILE_NAME = _script.getAttribute("data-file") || "moments.json";
+    var ADMIN_URL = _script.getAttribute("data-admin-url") || "/admin/";
     var API = "https://api.github.com";
 
     // ===== 工具 =====
@@ -418,7 +422,8 @@ import { url } from "@/utils/url-utils";
     // ===== 退出 =====
     function doLogout() {
       sessionStorage.removeItem("admin_auth");
-      window.location.href = "/admin/";
+      sessionStorage.removeItem("gh_moments_token");
+      window.location.href = ADMIN_URL;
     }
 
     // ===== Token 验证 =====
@@ -431,13 +436,13 @@ import { url } from "@/utils/url-utils";
       var t = $("token-manual").value.trim();
       if (!t) { toast("请输入 Token", "err"); return; }
       TOKEN = t;
-      localStorage.setItem("gh_moments_token", t);
+      sessionStorage.setItem("gh_moments_token", t);
       validateAndLoad();
     }
 
     function disconnectToken() {
       TOKEN = "";
-      localStorage.removeItem("gh_moments_token");
+      sessionStorage.removeItem("gh_moments_token");
       $("token-manual").value = "";
       $("disconnect-btn").style.display = "none";
       setStatus(false, "已断开，请重新输入 Token");
@@ -771,7 +776,7 @@ import { url } from "@/utils/url-utils";
     (function() {
       // 未登录则跳转回后台入口
       if (sessionStorage.getItem("admin_auth") !== "1") {
-        window.location.href = "/admin/";
+        window.location.href = ADMIN_URL;
         return;
       }
       // 预填 Token 输入框

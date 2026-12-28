@@ -1,7 +1,12 @@
 ---
 // 后台管理入口 - 动画角色登录页
 import { externalMomentsConfig } from "@/config/externalMomentsConfig";
+import { externalNotebooksConfig } from "@/config/externalNotebooksConfig";
 import { url } from "@/utils/url-utils";
+
+if (!externalMomentsConfig.enable && !externalNotebooksConfig.enable) {
+	return Astro.redirect(url("/404/"));
+}
 ---
 
 <html lang="zh-CN">

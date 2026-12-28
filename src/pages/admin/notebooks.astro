@@ -3,6 +3,10 @@
 import { externalNotebooksConfig } from "@/config/externalNotebooksConfig";
 import { url } from "@/utils/url-utils";
 
+if (!externalNotebooksConfig.enable) {
+	return Astro.redirect(url("/404/"));
+}
+
 // 从配置读取笔记本列表
 const notebookList = Object.keys(externalNotebooksConfig.notebookGists).sort();
 ---
@@ -298,12 +302,12 @@ const notebookList = Object.keys(externalNotebooksConfig.notebookGists).sort();
         <div class="field">
           <div class="field-label"><span class="icon">🔑</span> GitHub Token</div>
           <div style="display:flex;gap:0.5rem;">
-            <input type="text" id="token-input" placeholder="ghp_xxx 或 github_pat_xxx" autocomplete="off" class="input-single" style="flex:1;" />
+            <input type="password" id="token-input" placeholder="ghp_xxx 或 github_pat_xxx" autocomplete="off" class="input-single" style="flex:1;" />
             <button class="btn btn-sm" onclick="applyToken()">连接</button>
             <button class="btn btn-sm" id="disconnect-btn" onclick="disconnectToken()" style="display:none;">断开</button>
           </div>
           <div style="margin-top:0.5rem;font-size:0.75rem;color:var(--text-3);">
-            与说说后台共用同一个 Token，需要 <a href="https://github.com/settings/tokens/new?scopes=gist&description=notebooks-writer" target="_blank" style="color:var(--primary);">gist 权限</a>
+            Token 仅保存在当前浏览器会话（sessionStorage）中，与说说后台共用，需要 <a href="https://github.com/settings/tokens/new?scopes=gist&description=notebooks-writer" target="_blank" style="color:var(--primary);">gist 权限</a>
           </div>
         </div>
       </div>
@@ -391,14 +395,14 @@ const notebookList = Object.keys(externalNotebooksConfig.notebookGists).sort();
   <div class="toast" id="toast"></div>
 
   <script is:inline
-    data-token={externalNotebooksConfig.githubToken || ""}
     data-gists={JSON.stringify(externalNotebooksConfig.notebookGists || {})}
-    data-templates={JSON.stringify(externalNotebooksConfig.templates || [])}>
+    data-templates={JSON.stringify(externalNotebooksConfig.templates || [])}
+    data-admin-url={url("/admin/")}>
     var _script = document.currentScript;
-    var ENV_TOKEN = _script.getAttribute("data-token") || "";
-    var TOKEN = localStorage.getItem("gh_moments_token") || ENV_TOKEN || "";
+    var TOKEN = sessionStorage.getItem("gh_moments_token") || "";
     var NOTEBOOK_GISTS = JSON.parse(_script.getAttribute("data-gists") || "{}");
     var TEMPLATES = JSON.parse(_script.getAttribute("data-templates") || "[]");
+    var ADMIN_URL = _script.getAttribute("data-admin-url") || "/admin/";
     var FILE_NAME = "notebooks-entries.json";
     var API = "https://api.github.com";
 
@@ -417,7 +421,7 @@ const notebookList = Object.keys(externalNotebooksConfig.notebookGists).sort();
       localStorage.setItem("theme", document.documentElement.classList.contains("dark") ? "dark" : "light");
     }
     if (localStorage.getItem("theme") === "dark") document.documentElement.classList.add("dark");
-    function doLogout() { sessionStorage.removeItem("admin_auth"); window.location.href = "/Firefly-hyde/admin/"; }
+    function doLogout() { sessionStorage.removeItem("admin_auth"); sessionStorage.removeItem("gh_moments_token"); window.location.href = ADMIN_URL; }
     function setStatus(ok, text) {
       $("status-dot").className = "status-dot " + (ok ? "ok" : "err");
       $("status-text").textContent = text;
@@ -441,12 +445,12 @@ const notebookList = Object.keys(externalNotebooksConfig.notebookGists).sort();
       var t = $("token-input").value.trim();
       if (!t) { toast("请输入 Token", "err"); return; }
       TOKEN = t;
-      localStorage.setItem("gh_moments_token", t);
+      sessionStorage.setItem("gh_moments_token", t);
       validateAndLoad();
     }
     function disconnectToken() {
       TOKEN = "";
-      localStorage.removeItem("gh_moments_token");
+      sessionStorage.removeItem("gh_moments_token");
       $("token-input").value = "";
       $("disconnect-btn").style.display = "none";
       setStatus(false, "已断开");
@@ -740,7 +744,7 @@ const notebookList = Object.keys(externalNotebooksConfig.notebookGists).sort();
 
     // ===== 初始化 =====
     (function() {
-      if (sessionStorage.getItem("admin_auth") !== "1") { window.location.href = "/Firefly-hyde/admin/"; return; }
+      if (sessionStorage.getItem("admin_auth") !== "1") { window.location.href = ADMIN_URL; return; }
       $("entry-date").value = new Date().toISOString().split("T")[0];
       $("content-input").addEventListener("input", updatePreview);
       if (TOKEN) { $("token-input").value = TOKEN; }

@@ -5,6 +5,13 @@ import { navigateToPage } from "@utils/navigation-utils";
 import { onMount } from "svelte";
 import Icon from "@/components/common/Icon.svelte";
 import type { SearchResult } from "@/global";
+import {
+	closePanel,
+	initFloatingPanelAccessibility,
+	setPanelOpen,
+	syncPanelState,
+	togglePanel as toggleFloatingPanel,
+} from "@/utils/panel-utils";
 import { url as formatUrl, getSearchUrl } from "@/utils/url-utils";
 
 // --- State ---
@@ -32,9 +39,7 @@ const fakeResult: SearchResult[] = [
 
 // --- UI Logic ---
 const togglePanel = () => {
-	document
-		.getElementById("search-panel")
-		?.classList.toggle("float-panel-closed");
+	toggleFloatingPanel("search-panel", "search-switch");
 };
 
 const setPanelVisibility = (show: boolean, isDesktop: boolean): void => {
@@ -45,13 +50,11 @@ const setPanelVisibility = (show: boolean, isDesktop: boolean): void => {
 		(!isDesktop && !keywordMobile)
 	)
 		return;
-	show
-		? panel.classList.remove("float-panel-closed")
-		: panel.classList.add("float-panel-closed");
+	setPanelOpen("search-panel", show, { triggerId: "search-switch" });
 };
 
 const closeSearchPanel = (): void => {
-	document.getElementById("search-panel")?.classList.add("float-panel-closed");
+	closePanel("search-panel", { triggerId: "search-switch" });
 	keywordDesktop = "";
 	keywordMobile = "";
 	result = [];
@@ -102,6 +105,8 @@ const search = async (keyword: string, isDesktop: boolean): Promise<void> => {
 
 // --- Initialization onMount ---
 onMount(() => {
+	initFloatingPanelAccessibility();
+	syncPanelState("search-panel", "search-switch");
 	const initializePagefind = () => {
 		initialized = true;
 		if (keywordDesktop) search(keywordDesktop, true);
@@ -151,13 +156,13 @@ $: if (initialized && (keywordMobile || keywordMobile === "")) {
 </div>
 
 <!-- toggle btn for phone/tablet view -->
-<button on:click={togglePanel} aria-label="Search Panel" id="search-switch"
+<button on:click={togglePanel} aria-label="Search Panel" aria-expanded="false" aria-controls="search-panel" id="search-switch"
         class="btn-plain scale-animation lg:hidden! rounded-lg w-11 h-11 active:scale-90">
     <Icon icon="material-symbols:search" class="text-[1.25rem]"></Icon>
 </button>
 
 <!-- search panel -->
-<div id="search-panel" class="float-panel float-panel-closed search-panel absolute md:w-120
+<div id="search-panel" inert class="float-panel float-panel-closed search-panel absolute md:w-120
 top-20 left-4 md:left-[unset] right-4 shadow-2xl rounded-2xl p-2">
 
     <!-- search bar inside panel for phone/tablet -->

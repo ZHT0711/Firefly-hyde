@@ -8,6 +8,12 @@ import Icon from "@/components/common/Icon.svelte";
 import { DARK_MODE, LIGHT_MODE, SYSTEM_MODE } from "@/constants/constants";
 import type { LIGHT_DARK_MODE } from "@/types/config.ts";
 import {
+	closePanel,
+	initFloatingPanelAccessibility,
+	syncPanelState,
+	togglePanel,
+} from "@/utils/panel-utils";
+import {
 	applyThemeToDocument,
 	getStoredTheme,
 	setTheme,
@@ -31,6 +37,11 @@ function switchScheme(newMode: LIGHT_DARK_MODE) {
 	mode = newMode;
 	setTheme(newMode);
 	updateDisplayedMode();
+	closePanel("theme-mode-panel", { triggerId: "scheme-switch" });
+}
+
+function handleTogglePanel() {
+	togglePanel("theme-mode-panel", "scheme-switch");
 }
 
 // 更新显示的主题（用于显示当前实际主题）
@@ -48,6 +59,8 @@ function updateDisplayedMode() {
 
 // 使用onMount确保在组件挂载后正确初始化
 onMount(() => {
+	initFloatingPanelAccessibility();
+	syncPanelState("theme-mode-panel", "scheme-switch");
 	// 立即获取并设置正确的主题
 	const storedTheme = getStoredTheme();
 	mode = storedTheme;
@@ -116,7 +129,7 @@ onMount(() => {
 </script>
 
 <div class="relative z-50">
-    <button aria-label="Light/Dark Mode" aria-haspopup="menu" class="relative btn-plain scale-animation rounded-lg h-11 w-11 active:scale-90" id="scheme-switch">
+    <button aria-label="Light/Dark Mode" aria-haspopup="menu" aria-expanded="false" aria-controls="theme-mode-panel" onclick={handleTogglePanel} class="relative btn-plain scale-animation rounded-lg h-11 w-11 active:scale-90" id="scheme-switch">
         <div class="absolute inset-0 flex items-center justify-center" class:opacity-0={displayedMode !== LIGHT_MODE}>
             <Icon icon="material-symbols:wb-sunny-outline-rounded" class="text-[1.25rem]"></Icon>
         </div>
@@ -124,7 +137,7 @@ onMount(() => {
             <Icon icon="material-symbols:dark-mode-outline-rounded" class="text-[1.25rem]"></Icon>
         </div>
     </button>
-    <div id="theme-mode-panel" class="absolute transition float-panel-closed top-11 -right-2 pt-5 z-50" role="menu" aria-labelledby="scheme-switch">
+    <div id="theme-mode-panel" inert class="absolute transition float-panel-closed top-11 -right-2 pt-5 z-50" role="menu" aria-labelledby="scheme-switch">
         <DropdownPanel>
             <DropdownItem
                 role="menuitem"

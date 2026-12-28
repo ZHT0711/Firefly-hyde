@@ -34,9 +34,7 @@ import { url } from "@/utils/url-utils";
 
 import "@/styles/main.css";
 import "@/styles/variables.styl";
-import "@/styles/markdown-extend.styl";
 import "@/styles/firefly-lite.css";
-import "@rehype-callouts-theme";
 
 interface Props {
 	title?: string;
@@ -738,6 +736,7 @@ const siteLang = lang.replace("_", "-");
 </style>
 
 <script>
+  import { initFloatingPanelAccessibility } from "@/utils/panel-utils";
   import { pathsEqual, url } from "@/utils/url-utils";
   import {
     BANNER_HEIGHT,
@@ -794,42 +793,7 @@ function disableAnimation() {
   const bannerEnabled = !!document.getElementById("wallpaper-wrapper");
   const stickyNavbar = siteConfig.navbar.stickyNavbar ?? false;
 
-  function setClickOutsideToClose(panel: string, ignores: string[]) {
-      document.addEventListener("click", (event) => {
-          let panelDom = document.getElementById(panel);
-          if (!panelDom) return;
-          let tDom = event.target;
-          if (!(tDom instanceof Node)) return; // Ensure the event target is an HTML Node
-          for (let ig of ignores) {
-              let ie = document.getElementById(ig);
-              if (ie == tDom || ie?.contains(tDom)) {
-                  return;
-              }
-          }
-          panelDom.classList.add("float-panel-closed");
-      });
-  }
-  setClickOutsideToClose("display-setting", [
-    "display-setting",
-    "display-settings-switch",
-  ]);
-  setClickOutsideToClose("nav-menu-panel", [
-    "nav-menu-panel",
-    "nav-menu-switch",
-  ]);
-  setClickOutsideToClose("search-panel", [
-    "search-panel",
-    "search-bar",
-    "search-switch",
-  ]);
-  setClickOutsideToClose("wallpaper-mode-panel", [
-    "wallpaper-mode-panel",
-    "wallpaper-mode-switch",
-  ]);
-  setClickOutsideToClose("theme-mode-panel", [
-    "theme-mode-panel",
-    "scheme-switch",
-  ]);
+  initFloatingPanelAccessibility();
 
   function initCustomScrollbar() {
     // 只处理katex元素的滚动条，使用浏览器原生滚动条
