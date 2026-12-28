@@ -2,7 +2,12 @@
 import I18nKey from "@i18n/i18nKey";
 import { i18n } from "@i18n/translation";
 import { getDefaultHue, getHue, setHue } from "@utils/setting-utils";
+import { onMount } from "svelte";
 import Icon from "@/components/common/Icon.svelte";
+import {
+	initFloatingPanelAccessibility,
+	syncPanelState,
+} from "@/utils/panel-utils";
 
 /**
  * 主题色设置面板
@@ -19,9 +24,14 @@ function resetHue() {
 $: if (hue || hue === 0) {
 	setHue(hue);
 }
+
+onMount(() => {
+	initFloatingPanelAccessibility();
+	syncPanelState("display-setting", "display-settings-switch");
+});
 </script>
 
-<div id="display-setting" class="float-panel float-panel-closed absolute transition-all w-80 right-4 px-4 py-4">
+<div id="display-setting" inert class="float-panel float-panel-closed absolute transition-all w-80 right-4 px-4 py-4">
     <div class="flex flex-row gap-2 mb-3 items-center justify-between">
         <div class="flex gap-2 font-bold text-lg text-neutral-900 dark:text-neutral-100 transition relative ml-3
             before:w-1 before:h-4 before:rounded-md before:bg-(--primary)

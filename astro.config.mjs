@@ -33,6 +33,7 @@ import {
 	siteConfig,
 } from "./src/config";
 import { collectUsedFontCssVars } from "./src/utils/fontHelper";
+import { shouldIncludeInSitemap } from "./src/utils/sitemap-filter";
 import I18nKey from "./src/i18n/i18nKey";
 import { i18n } from "./src/i18n/translation";
 import { fontProviders } from "astro/config";
@@ -59,13 +60,15 @@ const adapter = process.env.CF_WORKERS
 		})
 	: undefined;
 
+// GitHub Pages 项目站点部署在 /Firefly-hyde/ 子路径下，必须与仓库名一致
+// 如果以后绑定自定义域名（根路径部署），改回 "/" 即可
+const SITE_BASE = "/Firefly-hyde";
+
 // https://astro.build/config
 export default defineConfig({
 	site: siteConfig.site_url,
 
-	// GitHub Pages 项目站点部署在 /Firefly-hyde/ 子路径下，必须与仓库名一致
-	// 如果以后绑定自定义域名（根路径部署），改回 "/" 即可
-	base: "/Firefly-hyde",
+	base: SITE_BASE,
 	trailingSlash: "always",
 
 	// 字体配置 - 只加载实际使用的字体，跳过未引用的以加快构建
@@ -220,32 +223,8 @@ export default defineConfig({
 		}),
 		svelte(),
 		sitemap({
-			filter: (page) => {
-				// 根据页面开关配置过滤sitemap
-				const url = new URL(page);
-				const pathname = url.pathname;
-
-				if (pathname === "/friends/" && !siteConfig.pages.friends) {
-					return false;
-				}
-				if (pathname === "/sponsor/" && !siteConfig.pages.sponsor) {
-					return false;
-				}
-				if (pathname === "/guestbook/" && !siteConfig.pages.guestbook) {
-					return false;
-				}
-				if (pathname === "/bangumi/" && !siteConfig.pages.bangumi) {
-					return false;
-				}
-				if (pathname === "/gallery/" && !siteConfig.pages.gallery) {
-					return false;
-				}
-				if (pathname === "/anime/" && !siteConfig.pages.anime) {
-					return false;
-				}
-
-				return true;
-			},
+			filter: (page) =>
+				shouldIncludeInSitemap(page, SITE_BASE, siteConfig.pages),
 		}),
 		mdx(),
 	],

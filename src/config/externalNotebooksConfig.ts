@@ -71,6 +71,7 @@ export const externalNotebooksConfig = {
 	adminPasswordHash:
 		"b5d9ded2ab2812e8653f06fc4d3246a4b13642e8371bc74a7f1003eb4fb4e637",
 
-	// GitHub Token（优先从环境变量 GITHUB_TOKEN 读取）
-	githubToken: process.env.GITHUB_TOKEN || "",
+	// 安全提示：切勿在静态构建配置中写入或读取 process.env.GITHUB_TOKEN。
+	// GitHub PAT 仅应在浏览器运行时手动输入（保存在 sessionStorage 或内存中），
+	// 或将 Gist 读写逻辑迁移至带服务端鉴权的 Serverless/Edge Function。
 };

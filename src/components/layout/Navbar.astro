@@ -98,7 +98,7 @@ let links: NavBarLink[] = navBarConfig.links
             </div>
             <div class="flex col-start-3 justify-self-end items-center gap-1">
                 <LightDarkSwitch client:load />
-                <button aria-label="Menu" name="Nav Menu" class="btn-plain rounded-lg w-11 h-11 active:scale-90 lg:hidden!" id="nav-menu-switch">
+                <button aria-label="Menu" aria-expanded="false" aria-controls="nav-menu-panel" name="Nav Menu" class="btn-plain rounded-lg w-11 h-11 active:scale-90 lg:hidden!" id="nav-menu-switch">
                     <Icon is:inline name="material-symbols:menu-rounded" class="text-[1.25rem]" />
                 </button>
             </div>
@@ -108,34 +108,32 @@ let links: NavBarLink[] = navBarConfig.links
 </div>
 
 <script>
+import {
+    initFloatingPanelAccessibility,
+    togglePanel,
+} from "@/utils/panel-utils";
+
 function loadButtonScript() {
+    initFloatingPanelAccessibility();
+
     let settingBtn = document.getElementById("display-settings-switch");
     if (settingBtn) {
         settingBtn.onclick = function () {
-            let settingPanel = document.getElementById("display-setting");
-            if (settingPanel) {
-                settingPanel.classList.toggle("float-panel-closed");
-            }
+            togglePanel("display-setting", "display-settings-switch");
         };
     }
 
     let menuBtn = document.getElementById("nav-menu-switch");
     if (menuBtn) {
         menuBtn.onclick = function () {
-            let menuPanel = document.getElementById("nav-menu-panel");
-            if (menuPanel) {
-                menuPanel.classList.toggle("float-panel-closed");
-            }
+            togglePanel("nav-menu-panel", "nav-menu-switch");
         };
     }
 
     let musicBtn = document.getElementById("music-player-switch");
     if (musicBtn) {
         musicBtn.onclick = function () {
-            let musicPanel = document.getElementById("music-nav-panel");
-            if (musicPanel) {
-                musicPanel.classList.toggle("float-panel-closed");
-            }
+            togglePanel("music-nav-panel", "music-player-switch");
         };
     }
 
@@ -184,30 +182,6 @@ function loadButtonScript() {
         }
     }
 
-    let themeSwitchBtn = document.getElementById("scheme-switch");
-    if (themeSwitchBtn) {
-        themeSwitchBtn.onclick = function () {
-            let themePanel = document.getElementById("theme-mode-panel");
-            if (themePanel) {
-                themePanel.classList.toggle("float-panel-closed");
-            }
-        };
-    }
-
-    document.addEventListener("click", function(event) {
-        const panels = ["display-setting", "nav-menu-panel", "music-nav-panel", "theme-mode-panel"];
-        const buttons = ["display-settings-switch", "nav-menu-switch", "music-player-switch", "scheme-switch"];
-
-        panels.forEach((id, index) => {
-            const panel = document.getElementById(id);
-            const button = document.getElementById(buttons[index]);
-            if (panel && button && !panel.classList.contains("float-panel-closed")) {
-                if (event.target instanceof Node && !panel.contains(event.target) && !button.contains(event.target)) {
-                    panel.classList.add("float-panel-closed");
-                }
-            }
-        });
-    });
 }
 
 loadButtonScript();
