@@ -63,6 +63,7 @@ const hideSidebarOnPostPage =
         <div
         class="toc-content"
         id="floating-toc-content"
+        data-toc-empty={i18n(I18nKey.tocEmpty)}
         style="width: 100%; max-width: 100%;"
         >
         <!-- TOC内容将由JavaScript动态生成 -->
@@ -287,19 +288,21 @@ const hideSidebarOnPostPage =
         window.FloatingTOC.manager.cleanup();
       }
 
+      const tocContent = document.getElementById("floating-toc-content");
+
       // 创建新实例
       window.FloatingTOC.manager = new TOCManager({
         contentId: "floating-toc-content",
         indicatorId: "floating-active-indicator",
         maxLevel: 3,
         scrollOffset: 80,
+        emptyText: tocContent?.dataset.tocEmpty ?? "",
       });
 
       // 初始化
       window.FloatingTOC.manager.init();
 
       // 设置点击事件 - 标记为 TOC 内部导航
-      const tocContent = document.getElementById("floating-toc-content");
       if (tocContent) {
         tocContent.addEventListener("click", (e) => {
           const target = e.target as Element | null;

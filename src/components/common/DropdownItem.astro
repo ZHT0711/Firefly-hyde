@@ -1,4 +1,6 @@
 ---
+import type { HTMLAttributes } from "astro/types";
+
 /**
  * 公共下拉面板选项组件
  * 用于下拉面板中的选项项
@@ -10,6 +12,9 @@ interface Props {
 	isLast?: boolean;
 	class?: string;
 	onclick?: string;
+	role?: HTMLAttributes<"button">["role"];
+	type?: "button" | "submit" | "reset";
+	[key: string]: unknown;
 }
 
 const {
@@ -19,6 +24,9 @@ const {
 	isLast = false,
 	class: className,
 	onclick,
+	role,
+	type,
+	...restProps
 } = Astro.props;
 
 const baseClasses =
@@ -31,11 +39,14 @@ const allClasses =
 const Tag = href ? "a" : "button";
 ---
 
-<Tag 
+<Tag
 	href={href}
 	target={target}
+	type={Tag === "button" ? (type ?? "button") : undefined}
+	role={role}
 	class={allClasses}
 	onclick={onclick}
+	{...restProps}
 >
 	<slot />
 </Tag>

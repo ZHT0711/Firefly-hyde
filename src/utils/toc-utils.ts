@@ -3,14 +3,12 @@
  * 用于 SidebarTOC 和 FloatingTOC 的共享逻辑
  */
 
-import I18nKey from "@/i18n/i18nKey";
-import { i18n } from "@/i18n/translation";
-
 export interface TOCConfig {
 	contentId: string;
 	indicatorId: string;
 	maxLevel?: number;
 	scrollOffset?: number;
+	emptyText?: string;
 }
 
 export class TOCManager {
@@ -22,12 +20,14 @@ export class TOCManager {
 	private contentId: string;
 	private indicatorId: string;
 	private scrollOffset: number;
+	private emptyText: string;
 
 	constructor(config: TOCConfig) {
 		this.contentId = config.contentId;
 		this.indicatorId = config.indicatorId;
 		this.maxLevel = config.maxLevel || 3;
 		this.scrollOffset = config.scrollOffset || 80;
+		this.emptyText = config.emptyText ?? "";
 	}
 
 	/**
@@ -116,7 +116,12 @@ export class TOCManager {
 	 * 空状态文案
 	 */
 	private getEmptyStateHTML(): string {
-		return `<div class="text-center py-8 text-gray-500 dark:text-gray-400"><p>${i18n(I18nKey.tocEmpty)}</p></div>`;
+		const fallbackText =
+			typeof document !== "undefined"
+				? document.getElementById(this.contentId)?.dataset.tocEmpty || ""
+				: "";
+		const emptyText = this.escapeHtmlAttr(this.emptyText || fallbackText);
+		return `<div class="text-center py-8 text-gray-500 dark:text-gray-400"><p>${emptyText}</p></div>`;
 	}
 
 	/**
