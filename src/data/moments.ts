@@ -49,21 +49,81 @@ function formatTimeAgo(date: Date): string {
 	);
 }
 
-function escapeHtml(text: string): string {
-	const div = document.createElement("div");
-	div.textContent = text;
-	return div.innerHTML;
+const INLINE_MARKDOWN_RE =
+	/(https?:\/\/[^\s<>"']+)|\*\*(.+?)\*\*|\*([^*\n]+)\*/g;
+
+export function parseSafeHttpUrl(rawUrl: string): string | null {
+	try {
+		const parsed = new URL(rawUrl);
+		if (parsed.protocol === "http:" || parsed.protocol === "https:") {
+			return parsed.href;
+		}
+		return null;
+	} catch {
+		return null;
+	}
 }
 
-function renderMarkdown(text: string): string {
-	return escapeHtml(text)
-		.replace(/\n/g, "<br>")
-		.replace(/\*\*(.*?)\*\*/g, "<strong>$1</strong>")
-		.replace(/\*(.*?)\*/g, "<em>$1</em>")
-		.replace(
-			/(https?:\/\/[^\s<]+)/g,
-			'<a href="$1" target="_blank" rel="noopener" style="color:var(--primary);text-decoration:underline;">$1</a>',
-		);
+function appendInlineMarkdown(parent: Node, text: string, doc: Document): void {
+	const regex = new RegExp(INLINE_MARKDOWN_RE.source, "g");
+	let lastIndex = 0;
+
+	for (const match of text.matchAll(regex)) {
+		const matchIndex = match.index ?? 0;
+		if (matchIndex > lastIndex) {
+			parent.appendChild(doc.createTextNode(text.slice(lastIndex, matchIndex)));
+		}
+
+		const [fullMatch, urlMatch, boldMatch, italicMatch] = match;
+		if (urlMatch !== undefined) {
+			const safeHref = parseSafeHttpUrl(urlMatch);
+			if (safeHref) {
+				const link = doc.createElement("a");
+				link.href = safeHref;
+				link.target = "_blank";
+				link.rel = "noopener noreferrer";
+				link.style.color = "var(--primary)";
+				link.style.textDecoration = "underline";
+				link.textContent = urlMatch;
+				parent.appendChild(link);
+			} else {
+				parent.appendChild(doc.createTextNode(urlMatch));
+			}
+		} else if (boldMatch !== undefined) {
+			const strong = doc.createElement("strong");
+			appendInlineMarkdown(strong, boldMatch, doc);
+			parent.appendChild(strong);
+		} else if (italicMatch !== undefined) {
+			const em = doc.createElement("em");
+			appendInlineMarkdown(em, italicMatch, doc);
+			parent.appendChild(em);
+		} else {
+			parent.appendChild(doc.createTextNode(fullMatch));
+		}
+
+		lastIndex = matchIndex + fullMatch.length;
+	}
+
+	if (lastIndex < text.length) {
+		parent.appendChild(doc.createTextNode(text.slice(lastIndex)));
+	}
+}
+
+export function renderMarkdown(
+	text: string,
+	doc: Document = document,
+): DocumentFragment {
+	const fragment = doc.createDocumentFragment();
+	const lines = text.split(/\r?\n/);
+	lines.forEach((line, index) => {
+		if (index > 0) {
+			fragment.appendChild(doc.createElement("br"));
+		}
+		if (line.length > 0) {
+			appendInlineMarkdown(fragment, line, doc);
+		}
+	});
+	return fragment;
 }
 
 function getGridCols(count: number): number {
@@ -184,7 +244,7 @@ function createCard(m: {
 	contentDiv.className = "card-content";
 	const markdownDiv = document.createElement("div");
 	markdownDiv.className = "moment-markdown dark:text-neutral-100";
-	markdownDiv.innerHTML = content;
+	markdownDiv.appendChild(content);
 	contentDiv.appendChild(markdownDiv);
 	card.appendChild(contentDiv);
 
@@ -496,33 +556,35 @@ function initMoments() {
 	}
 }
 
-// 首次页面加载
-if (document.readyState === "loading") {
-	document.addEventListener("DOMContentLoaded", initMoments);
-} else {
-	// DOM 已经加载完成
-	initMoments();
+if (typeof document !== "undefined") {
+	// 首次页面加载
+	if (document.readyState === "loading") {
+		document.addEventListener("DOMContentLoaded", initMoments);
+	} else {
+		// DOM 已经加载完成
+		initMoments();
+	}
+
+	// Swup 页面切换后重新加载（监听两种事件名称）
+	document.addEventListener("swup:content:replace", () => {
+		setTimeout(() => {
+			if (document.getElementById("moments-feed") && !hasExternalMoments()) {
+				fetchMoments();
+			}
+			if (document.getElementById("pinned-feed") && !hasExternalPinned()) {
+				fetchPinned();
+			}
+		}, 50);
+	});
+
+	document.addEventListener("swup:contentReplaced", () => {
+		setTimeout(() => {
+			if (document.getElementById("moments-feed") && !hasExternalMoments()) {
+				fetchMoments();
+			}
+			if (document.getElementById("pinned-feed") && !hasExternalPinned()) {
+				fetchPinned();
+			}
+		}, 50);
+	});
 }
-
-// Swup 页面切换后重新加载（监听两种事件名称）
-document.addEventListener("swup:content:replace", () => {
-	setTimeout(() => {
-		if (document.getElementById("moments-feed") && !hasExternalMoments()) {
-			fetchMoments();
-		}
-		if (document.getElementById("pinned-feed") && !hasExternalPinned()) {
-			fetchPinned();
-		}
-	}, 50);
-});
-
-document.addEventListener("swup:contentReplaced", () => {
-	setTimeout(() => {
-		if (document.getElementById("moments-feed") && !hasExternalMoments()) {
-			fetchMoments();
-		}
-		if (document.getElementById("pinned-feed") && !hasExternalPinned()) {
-			fetchPinned();
-		}
-	}, 50);
-});
