@@ -1,0 +1,258 @@
+---
+import I18nKey from "@i18n/i18nKey";
+import { i18n } from "@i18n/translation";
+import { Icon } from "astro-icon/components";
+import DropdownItem from "@/components/common/DropdownItem.astro";
+import DropdownPanel from "@/components/common/DropdownPanel.astro";
+import { DARK_MODE, LIGHT_MODE, SYSTEM_MODE } from "@/constants/constants";
+---
+
+<div class="relative z-50">
+	<button
+		aria-label="Light/Dark Mode"
+		aria-haspopup="menu"
+		aria-expanded="false"
+		aria-controls="theme-mode-panel"
+		type="button"
+		class="relative btn-plain scale-animation rounded-lg h-11 w-11 active:scale-90"
+		id="scheme-switch"
+	>
+		<div
+			class="absolute inset-0 flex items-center justify-center"
+			data-theme-icon={LIGHT_MODE}
+		>
+			<Icon
+				is:inline
+				name="material-symbols:wb-sunny-outline-rounded"
+				class="text-[1.25rem]"
+			/>
+		</div>
+		<div
+			class="absolute inset-0 flex items-center justify-center opacity-0"
+			data-theme-icon={DARK_MODE}
+		>
+			<Icon
+				is:inline
+				name="material-symbols:dark-mode-outline-rounded"
+				class="text-[1.25rem]"
+			/>
+		</div>
+	</button>
+	<div
+		id="theme-mode-panel"
+		inert
+		class="absolute transition float-panel-closed top-11 -right-2 pt-5 z-50"
+		role="menu"
+		aria-labelledby="scheme-switch"
+	>
+		<DropdownPanel>
+			<DropdownItem
+				role="menuitem"
+				isActive={false}
+				isLast={false}
+				data-theme-mode={LIGHT_MODE}
+			>
+				<Icon
+					is:inline
+					name="material-symbols:wb-sunny-outline-rounded"
+					class="text-[1.25rem] mr-3"
+				/>
+				{i18n(I18nKey.lightMode)}
+			</DropdownItem>
+			<DropdownItem
+				role="menuitem"
+				isActive={false}
+				isLast={false}
+				data-theme-mode={DARK_MODE}
+			>
+				<Icon
+					is:inline
+					name="material-symbols:dark-mode-outline-rounded"
+					class="text-[1.25rem] mr-3"
+				/>
+				{i18n(I18nKey.darkMode)}
+			</DropdownItem>
+			<DropdownItem
+				role="menuitem"
+				isActive={false}
+				isLast={true}
+				data-theme-mode={SYSTEM_MODE}
+			>
+				<Icon
+					is:inline
+					name="material-symbols:brightness-auto-outline-rounded"
+					class="text-[1.25rem] mr-3"
+				/>
+				{i18n(I18nKey.systemMode)}
+			</DropdownItem>
+		</DropdownPanel>
+	</div>
+</div>
+
+<script>
+import { DARK_MODE, LIGHT_MODE, SYSTEM_MODE } from "@/constants/constants";
+import type { LIGHT_DARK_MODE } from "@/types/config";
+import {
+	closePanel,
+	initFloatingPanelAccessibility,
+	syncPanelState,
+	togglePanel,
+} from "@/utils/panel-utils";
+import {
+	applyThemeToDocument,
+	getStoredTheme,
+	setTheme,
+} from "@/utils/setting-utils";
+
+interface SwupHooks {
+	on(event: string, callback: () => void): void;
+}
+
+interface SwupInstance {
+	hooks?: SwupHooks;
+}
+
+const INIT_FLAG = "__fireflyLightDarkSwitchInitialized";
+
+type WindowWithThemeSwitch = Window & {
+	swup?: SwupInstance;
+	[INIT_FLAG]?: boolean;
+};
+
+let mode: LIGHT_DARK_MODE = LIGHT_MODE;
+let displayedMode: LIGHT_DARK_MODE = LIGHT_MODE;
+
+function isLightDarkMode(value: string | undefined): value is LIGHT_DARK_MODE {
+	return value === LIGHT_MODE || value === DARK_MODE || value === SYSTEM_MODE;
+}
+
+function updateDisplayedMode() {
+	if (mode === SYSTEM_MODE) {
+		const isSystemDark = window.matchMedia(
+			"(prefers-color-scheme: dark)",
+		).matches;
+		displayedMode = isSystemDark ? DARK_MODE : LIGHT_MODE;
+	} else {
+		displayedMode = mode;
+	}
+}
+
+function syncThemeUI() {
+	const iconNodes = document.querySelectorAll<HTMLElement>(
+		"#scheme-switch [data-theme-icon]",
+	);
+	iconNodes.forEach((node) => {
+		node.classList.toggle("opacity-0", node.dataset.themeIcon !== displayedMode);
+	});
+
+	const modeButtons = document.querySelectorAll<HTMLElement>(
+		"#theme-mode-panel [data-theme-mode]",
+	);
+	modeButtons.forEach((button) => {
+		button.classList.toggle(
+			"current-theme-btn",
+			button.dataset.themeMode === mode,
+		);
+	});
+}
+
+function switchScheme(newMode: LIGHT_DARK_MODE) {
+	mode = newMode;
+	setTheme(newMode);
+	updateDisplayedMode();
+	syncThemeUI();
+	closePanel("theme-mode-panel", { triggerId: "scheme-switch" });
+}
+
+function bindControls() {
+	const trigger = document.getElementById("scheme-switch");
+	if (trigger) {
+		trigger.onclick = () => {
+			togglePanel("theme-mode-panel", "scheme-switch");
+		};
+	}
+
+	const panel = document.getElementById("theme-mode-panel");
+	if (panel) {
+		panel.onclick = (event: MouseEvent) => {
+			const target = event.target;
+			if (!(target instanceof Element)) return;
+			const item = target.closest<HTMLElement>("[data-theme-mode]");
+			const nextMode = item?.dataset.themeMode;
+			if (isLightDarkMode(nextMode)) {
+				switchScheme(nextMode);
+			}
+		};
+	}
+}
+
+function initLightDarkSwitch() {
+	initFloatingPanelAccessibility();
+	bindControls();
+	syncPanelState("theme-mode-panel", "scheme-switch");
+
+	const storedTheme = getStoredTheme();
+	mode = storedTheme;
+	updateDisplayedMode();
+	syncThemeUI();
+
+	if (storedTheme !== SYSTEM_MODE) {
+		const currentTheme = document.documentElement.classList.contains("dark")
+			? DARK_MODE
+			: LIGHT_MODE;
+		if (storedTheme !== currentTheme) {
+			applyThemeToDocument(storedTheme);
+		}
+	}
+
+	const win = window as WindowWithThemeSwitch;
+	if (win[INIT_FLAG]) return;
+	win[INIT_FLAG] = true;
+
+	const mediaQuery = window.matchMedia("(prefers-color-scheme: dark)");
+	const handleSystemChange = () => {
+		if (mode === SYSTEM_MODE) {
+			updateDisplayedMode();
+			syncThemeUI();
+		}
+	};
+	if (mediaQuery.addEventListener) {
+		mediaQuery.addEventListener("change", handleSystemChange);
+	} else {
+		mediaQuery.addListener(handleSystemChange);
+	}
+
+	const handleContentReplace = () => {
+		bindControls();
+		mode = getStoredTheme();
+		updateDisplayedMode();
+		syncThemeUI();
+		syncPanelState("theme-mode-panel", "scheme-switch");
+	};
+
+	const registerSwupHook = () => {
+		const swup = (window as WindowWithThemeSwitch).swup;
+		if (swup?.hooks) {
+			swup.hooks.on("content:replace", handleContentReplace);
+		}
+	};
+
+	if (win.swup?.hooks) {
+		registerSwupHook();
+	} else {
+		document.addEventListener("swup:enable", registerSwupHook, { once: true });
+	}
+
+	const handleThemeChange = () => {
+		if (mode !== SYSTEM_MODE) {
+			mode = getStoredTheme();
+		}
+		updateDisplayedMode();
+		syncThemeUI();
+	};
+
+	window.addEventListener("theme-change", handleThemeChange);
+}
+
+initLightDarkSwitch();
+</script>

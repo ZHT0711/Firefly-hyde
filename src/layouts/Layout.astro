@@ -3,7 +3,7 @@ import GoogleAnalytics from "@components/analytics/GoogleAnalytics.astro";
 import La51Analytics from "@components/analytics/La51Analytics.astro";
 import MicrosoftClarity from "@components/analytics/MicrosoftClarity.astro";
 import UmamiAnalytics from "@components/analytics/UmamiAnalytics.astro";
-import CopyMessage from "@components/common/CopyMessage.svelte"; //复制内容提示组件
+import CopyMessage from "@components/common/CopyMessage.astro"; //复制内容提示组件
 import FancyboxManager from "@components/features/FancyboxManager.astro";
 import FontSetup from "@components/features/FontSetup.astro";
 import MusicManager from "@components/features/MusicManager.astro";
@@ -594,7 +594,7 @@ const siteLang = lang.replace("_", "-");
     <FancyboxManager />
 
     <!-- 复制内容提示组件 -->
-    <CopyMessage client:load />
+    <CopyMessage />
   </body>
 </html>
 

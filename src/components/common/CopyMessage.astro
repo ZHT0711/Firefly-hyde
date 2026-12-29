@@ -1,52 +1,71 @@
 <!-- 复制内容提示组件 -->
-<script lang="ts">
-import { onMount } from "svelte";
-
-const SHOW_DURATION = 3000;
-let isVisible = $state(false);
-let hideTimeout: ReturnType<typeof setTimeout> | null = null;
-
-const showCopyMessage = () => {
-	if (hideTimeout) {
-		clearTimeout(hideTimeout);
-		hideTimeout = null;
-	}
-
-	isVisible = false;
-	setTimeout(() => {
-		isVisible = true;
-		hideTimeout = setTimeout(() => {
-			isVisible = false;
-		}, SHOW_DURATION);
-	}, 10);
-};
-
-const handleCopy = () => {
-	const selection = window.getSelection();
-	if (selection?.toString().trim()) {
-		showCopyMessage();
-	}
-};
-
-onMount(() => {
-	document.addEventListener("copy", handleCopy);
-	return () => {
-		document.removeEventListener("copy", handleCopy);
-		if (hideTimeout) {
-			clearTimeout(hideTimeout);
-		}
-	};
-});
-</script>
-
-<div class="copy-message" class:show={isVisible}>
+<div class="copy-message" data-copy-message>
 	<div class="message-background">
-		<div class="progress-bar" class:active={isVisible}></div>
+		<div class="progress-bar" data-copy-progress></div>
 	</div>
 	<div class="message-content">
 		<span class="text">✨️ 复制成功，转载请标注本文地址</span>
 	</div>
 </div>
+
+<script>
+const SHOW_DURATION = 3000;
+const RESTART_DELAY = 10;
+const INIT_FLAG = "__fireflyCopyMessageInitialized";
+
+type WindowWithCopyMessage = Window & {
+	[INIT_FLAG]?: boolean;
+};
+
+function initCopyMessage() {
+	const win = window as WindowWithCopyMessage;
+	if (win[INIT_FLAG]) return;
+	win[INIT_FLAG] = true;
+
+	let showTimeout: ReturnType<typeof setTimeout> | null = null;
+	let hideTimeout: ReturnType<typeof setTimeout> | null = null;
+
+	const showCopyMessage = () => {
+		const container = document.querySelector<HTMLElement>("[data-copy-message]");
+		const progressBar = document.querySelector<HTMLElement>("[data-copy-progress]");
+		if (!container) return;
+
+		if (showTimeout) {
+			clearTimeout(showTimeout);
+			showTimeout = null;
+		}
+		if (hideTimeout) {
+			clearTimeout(hideTimeout);
+			hideTimeout = null;
+		}
+
+		container.classList.remove("show");
+		progressBar?.classList.remove("active");
+
+		showTimeout = setTimeout(() => {
+			showTimeout = null;
+			container.classList.add("show");
+			progressBar?.classList.add("active");
+			hideTimeout = setTimeout(() => {
+				container.classList.remove("show");
+				progressBar?.classList.remove("active");
+				hideTimeout = null;
+			}, SHOW_DURATION);
+		}, RESTART_DELAY);
+	};
+
+	const handleCopy = () => {
+		const selection = window.getSelection();
+		if (selection?.toString().trim()) {
+			showCopyMessage();
+		}
+	};
+
+	document.addEventListener("copy", handleCopy);
+}
+
+initCopyMessage();
+</script>
 
 <style>
 	.copy-message {
