@@ -1,6 +1,7 @@
 <script lang="ts">
 import I18nKey from "@i18n/i18nKey";
 import { i18n } from "@i18n/translation";
+import { navigateToPage } from "@utils/navigation-utils";
 import { onMount } from "svelte";
 import Icon from "@/components/common/Icon.svelte";
 import type { SearchResult } from "@/global";
@@ -22,6 +23,7 @@ let pageError = false;
 let batch: AbortController | undefined;
 let remaining: ResultLoader<SearchResult>[] = [];
 let nextOffset = 0;
+let activeIndex = -1;
 const PAGE_SIZE = 20;
 const requests = createRequestGate();
 let debounceTimer: ReturnType<typeof setTimeout> | undefined;
@@ -52,6 +54,7 @@ async function search() {
 	results = [];
 	remaining = [];
 	nextOffset = 0;
+	activeIndex = -1;
 	loadError = false;
 	pageError = false;
 	isSearching = Boolean(query);
@@ -141,10 +144,44 @@ function handleInput() {
 	results = [];
 	remaining = [];
 	nextOffset = 0;
+	activeIndex = -1;
 	isSearching = false;
 	loadError = false;
 	pageError = false;
 	if (keyword.trim()) debounceTimer = setTimeout(search, 300);
+}
+
+function handleKeydown(event: KeyboardEvent) {
+	if (event.key === "ArrowDown") {
+		if (results.length > 0) {
+			event.preventDefault();
+			activeIndex = (activeIndex + 1) % results.length;
+			const target = document.querySelector<HTMLElement>(
+				`[data-advanced-search-item="${activeIndex}"]`,
+			);
+			target?.scrollIntoView({ block: "nearest" });
+		}
+		return;
+	}
+	if (event.key === "ArrowUp") {
+		if (results.length > 0) {
+			event.preventDefault();
+			activeIndex = activeIndex <= 0 ? results.length - 1 : activeIndex - 1;
+			const target = document.querySelector<HTMLElement>(
+				`[data-advanced-search-item="${activeIndex}"]`,
+			);
+			target?.scrollIntoView({ block: "nearest" });
+		}
+		return;
+	}
+	if (event.key === "Enter" && activeIndex >= 0 && results[activeIndex]) {
+		event.preventDefault();
+		navigateToPage(results[activeIndex].url);
+		return;
+	}
+	if (event.key === "Escape") {
+		activeIndex = -1;
+	}
 }
 </script>
 
@@ -178,6 +215,7 @@ function handleInput() {
                 placeholder={i18n(I18nKey.search)}
                 bind:value={keyword}
                 on:input={handleInput}
+                on:keydown={handleKeydown}
             >
         </div>
     </div>
@@ -197,9 +235,15 @@ function handleInput() {
             </div>
         {:else if results.length > 0}
             <div class="space-y-4">
-                {#each results as result}
-                    <div class="card-base p-6 block rounded-(--radius-large)">
-                        <a href={result.url} class="block group">
+                {#each results as result, idx}
+                    <div
+                        data-advanced-search-item={idx}
+                        aria-selected={idx === activeIndex}
+                        class:ring-2={idx === activeIndex}
+                        class:ring-(--primary)={idx === activeIndex}
+                        class="card-base p-6 block rounded-(--radius-large) transition"
+                    >
+                        <a href={result.url} class="block group" on:mouseenter={() => (activeIndex = idx)}>
                             <h5 class="mb-2 text-2xl font-bold tracking-tight text-90 group-hover:text-(--primary) transition-colors">
                                 {@html result.meta.title}
                             </h5>

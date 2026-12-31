@@ -1,9 +1,11 @@
 ---
 import { Icon } from "astro-icon/components";
 import LightDarkSwitch from "@/components/controls/LightDarkSwitch.astro";
+import SearchModal from "@/components/controls/SearchModal.astro";
 import {
 	backgroundWallpaper,
 	navBarConfig,
+	navBarSearchConfig,
 	profileConfig,
 	siteConfig,
 } from "@/config";
@@ -97,6 +99,7 @@ let links: NavBarLink[] = navBarConfig.links
                 })}
             </div>
             <div class="flex col-start-3 justify-self-end items-center gap-1">
+                {navBarSearchConfig.method !== undefined && <SearchModal />}
                 <LightDarkSwitch />
                 <button aria-label="Menu" aria-expanded="false" aria-controls="nav-menu-panel" name="Nav Menu" class="btn-plain rounded-lg w-11 h-11 active:scale-90 lg:hidden!" id="nav-menu-switch">
                     <Icon is:inline name="material-symbols:menu-rounded" class="text-[1.25rem]" />
