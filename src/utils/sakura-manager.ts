@@ -1,4 +1,5 @@
 import type { SakuraConfig } from "../types/config";
+import { url } from "./url-utils";
 
 // 樱花对象类
 class Sakura {
@@ -202,20 +203,35 @@ export class SakuraManager {
 	private animationId: number | null = null;
 	private img: HTMLImageElement | null = null;
 	private isRunning = false;
+	private boundHandleResize: () => void;
+	private reducedMotionQuery: MediaQueryList | null = null;
+	private boundHandleReducedMotion:
+		| ((event: MediaQueryListEvent) => void)
+		| null = null;
 
 	constructor(config: SakuraConfig) {
 		this.config = config;
+		this.boundHandleResize = this.handleResize.bind(this);
+		if (typeof window !== "undefined" && "matchMedia" in window) {
+			this.reducedMotionQuery = window.matchMedia(
+				"(prefers-reduced-motion: reduce)",
+			);
+		}
+	}
+
+	private prefersReducedMotion(): boolean {
+		return Boolean(this.reducedMotionQuery?.matches);
 	}
 
 	// 初始化樱花特效
 	async init(): Promise<void> {
-		if (!this.config.enable || this.isRunning) {
+		if (!this.config.enable || this.isRunning || this.prefersReducedMotion()) {
 			return;
 		}
 
 		// 创建图片对象
 		this.img = new Image();
-		this.img.src = "/sakura.png"; // 使用樱花图片
+		this.img.src = url("/assets/images/effects/sakura.png"); // 使用樱花图片
 
 		// 等待图片加载完成
 		await new Promise<void>((resolve, reject) => {
@@ -226,10 +242,26 @@ export class SakuraManager {
 			}
 		});
 
+		if (this.prefersReducedMotion()) {
+			return;
+		}
+
 		this.createCanvas();
 		this.createSakuraList();
 		this.startAnimation();
 		this.isRunning = true;
+
+		if (this.reducedMotionQuery?.addEventListener) {
+			this.boundHandleReducedMotion = (event: MediaQueryListEvent) => {
+				if (event.matches) {
+					this.stop();
+				}
+			};
+			this.reducedMotionQuery.addEventListener(
+				"change",
+				this.boundHandleReducedMotion,
+			);
+		}
 	}
 
 	// 创建画布
@@ -242,11 +274,12 @@ export class SakuraManager {
 			`position: fixed; left: 0; top: 0; pointer-events: none; z-index: ${this.config.zIndex};`,
 		);
 		this.canvas.setAttribute("id", "canvas_sakura");
+		this.canvas.setAttribute("aria-hidden", "true");
 		document.body.appendChild(this.canvas);
 		this.ctx = this.canvas.getContext("2d");
 
 		// 监听窗口大小变化
-		window.addEventListener("resize", this.handleResize.bind(this));
+		window.addEventListener("resize", this.boundHandleResize);
 	}
 
 	// 创建樱花列表
@@ -324,11 +357,23 @@ export class SakuraManager {
 		}
 
 		if (this.canvas) {
-			document.body.removeChild(this.canvas);
+			if (this.canvas.parentNode) {
+				this.canvas.parentNode.removeChild(this.canvas);
+			}
 			this.canvas = null;
 		}
 
-		window.removeEventListener("resize", this.handleResize.bind(this));
+		window.removeEventListener("resize", this.boundHandleResize);
+		if (
+			this.reducedMotionQuery?.removeEventListener &&
+			this.boundHandleReducedMotion
+		) {
+			this.reducedMotionQuery.removeEventListener(
+				"change",
+				this.boundHandleReducedMotion,
+			);
+			this.boundHandleReducedMotion = null;
+		}
 		this.isRunning = false;
 	}
 
@@ -363,15 +408,21 @@ export class SakuraManager {
 let globalSakuraManager: SakuraManager | null = null;
 
 // 初始化樱花特效
-export function initSakura(config: SakuraConfig): void {
+export function initSakura(config: SakuraConfig): SakuraManager {
 	if (globalSakuraManager) {
 		globalSakuraManager.updateConfig(config);
+		if (config.enable && !globalSakuraManager.getIsRunning()) {
+			void globalSakuraManager.init();
+		} else if (!config.enable && globalSakuraManager.getIsRunning()) {
+			globalSakuraManager.stop();
+		}
 	} else {
 		globalSakuraManager = new SakuraManager(config);
 		if (config.enable) {
-			globalSakuraManager.init();
+			void globalSakuraManager.init();
 		}
 	}
+	return globalSakuraManager;
 }
 
 // 切换樱花特效

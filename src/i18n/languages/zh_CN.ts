@@ -255,6 +255,17 @@ export const zh_CN: Translation = {
 	[Key.randomRecommend]: "随机推荐",
 	[Key.noRelatedPosts]: "暂无相关文章",
 	[Key.noRandomPosts]: "暂无随机文章",
+	[Key.randomPostsError]: "加载随机文章失败，请稍后重试",
+	[Key.randomPostsRetry]: "重新加载",
+	[Key.titleChangeHidden]: "w(ﾟДﾟ)w 不要走！再看看嘛！",
+	[Key.titleChangeReturn]: "♪(^∇^*)欢迎回来！",
+	[Key.copyMessageText]: "复制成功，转载请标注本文地址",
+	[Key.welcomeToastGreeting]: "你好，欢迎来到我的博客",
+	[Key.welcomeToastLocationGreeting]: "你好，来自{address}的朋友",
+	[Key.welcomeToastSubtitle]: "欢迎来到我的博客",
+	[Key.welcomeToastClose]: "关闭",
+	[Key.archiveFilterClear]: "清除筛选",
+	[Key.archiveFilterEmpty]: "没有找到符合筛选条件的文章",
 
 	// 加密
 	[Key.postEncrypted]: "本文已加密",

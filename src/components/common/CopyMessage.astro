@@ -1,13 +1,15 @@
 ---
 import I18nKey from "@/i18n/i18nKey";
 import { i18n } from "@/i18n/translation";
+
+const copyText = i18n(I18nKey.copyMessageText);
 ---
 
 <!-- 复制内容提示组件 -->
 <div
 	class="copy-message"
 	data-copy-message
-	data-copy-announcement={i18n(I18nKey.copySuccessMessage)}
+	data-copy-announcement={copyText}
 	aria-hidden="true"
 	inert
 >
@@ -15,7 +17,7 @@ import { i18n } from "@/i18n/translation";
 		<div class="progress-bar" data-copy-progress></div>
 	</div>
 	<div class="message-content">
-		<span class="text">✨️ {i18n(I18nKey.copySuccessMessage)}</span>
+		<span class="text">{copyText}</span>
 	</div>
 </div>
 
@@ -95,26 +97,35 @@ initCopyMessage();
 <style>
 	.copy-message {
 		--duration: 3000ms;
-		--height: 50px;
-		--transition: transform 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
-		--bg-gradient: linear-gradient(90deg, var(--primary) 0%, var(--primary) 25%, var(--primary) 50%, var(--primary) 75%, var(--primary) 100%);
+		--transition: transform 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
 		position: fixed;
-		top: 0;
-		left: 0;
-		width: 100%;
-		height: var(--height);
+		bottom: 1.25rem;
+		right: 1.25rem;
+		max-width: min(24rem, calc(100vw - 2rem));
 		display: flex;
 		align-items: center;
 		justify-content: center;
-		z-index: 9999;
-		transform: translateY(-100%);
+		padding: 0.75rem 1.125rem;
+		border-radius: 0.75rem;
+		border: 1px solid color-mix(in srgb, var(--primary) 28%, transparent);
+		background: var(--card-bg, #ffffff);
+		color: rgba(0, 0, 0, 0.85);
+		z-index: 60;
+		transform: translateY(calc(100% + 1.5rem));
 		transition:
 			var(--transition),
-			opacity 0.4s ease;
-		box-shadow:
-			0 4px 12px rgba(0, 0, 0, 0.15);
+			opacity 0.3s ease;
+		box-shadow: 0 8px 24px rgba(0, 0, 0, 0.14);
 		overflow: hidden;
 		opacity: 0;
+		pointer-events: none;
+	}
+
+	:global(.dark) .copy-message {
+		background: var(--card-bg, #1f2937);
+		color: rgba(255, 255, 255, 0.9);
+		border-color: color-mix(in srgb, var(--primary) 40%, transparent);
+		box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
 	}
 
 	.copy-message.show {
@@ -124,61 +135,44 @@ initCopyMessage();
 
 	.copy-message .message-background {
 		position: absolute;
-		inset: 0;
-		background: var(--bg-gradient);
+		left: 0;
+		right: 0;
+		bottom: 0;
+		height: 3px;
+		background: color-mix(in srgb, var(--primary) 20%, transparent);
 		z-index: 1;
 	}
 
 	.copy-message .progress-bar {
 		position: absolute;
-		top: 0;
-		left: -100%;
-		width: 100%;
-		height: 100%;
-		background: linear-gradient(
-			90deg,
-			rgba(255, 255, 255, 0) 0%,
-			rgba(255, 255, 255, 0.3) 50%,
-			rgba(255, 255, 255, 0) 100%
-		);
-		z-index: 2;
-		transform: translateX(0);
-		transition:
-			transform 0ms;
+		inset: 0;
+		background: var(--primary);
+		transform-origin: left center;
+		transform: scaleX(0);
+		transition: transform 0ms;
 	}
 
 	.copy-message .progress-bar.active {
-		transform: translateX(200%);
+		transform: scaleX(1);
 		transition: transform var(--duration) linear;
 	}
 
 	.copy-message .message-content {
 		display: flex;
 		align-items: center;
-		font-size: 16px;
-		font-weight: 600;
-		color: white;
+		font-size: 0.875rem;
+		font-weight: 500;
+		line-height: 1.4;
 		position: relative;
-		z-index: 3;
-		text-shadow:
-			0 1px 2px rgba(0, 0, 0, 0.15);
+		z-index: 2;
 	}
 
-	@media (max-width: 768px) {
+	@media (max-width: 640px) {
 		.copy-message {
-			--height: 44px;
-		}
-
-		.copy-message .message-content {
-			font-size: 14px;
-			padding: 0 16px;
-			text-align: center;
-		}
-	}
-
-	@media (prefers-color-scheme: dark) {
-		.copy-message {
-			--bg-gradient: linear-gradient(135deg, #1e40af 0%, #1e3a8a 100%);
+			bottom: 1rem;
+			right: 1rem;
+			left: 1rem;
+			max-width: none;
 		}
 	}
 </style>

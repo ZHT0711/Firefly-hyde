@@ -82,24 +82,31 @@ test("shared live announcer, search input labels, and CopyMessage inert/aria-hid
 		await expect(searchInputs.nth(i)).toHaveAttribute("aria-label", /.+/);
 	}
 
-	// CopyMessage starts hidden with aria-hidden="true" and inert
+	// Trigger a search query and verify the shared live region announces search status
+	await searchInputs.first().fill("线性");
+	await expect(announcer).not.toHaveText("", { timeout: 5000 });
+
+	// When CopyMessage opt-in overlay is enabled, verify it starts hidden with aria-hidden="true" and inert
 	const copyMsg = page.locator("[data-copy-message]");
-	await expect(copyMsg).toHaveAttribute("aria-hidden", "true");
-	expect(await copyMsg.evaluate((el) => (el as HTMLElement).inert)).toBe(true);
+	if ((await copyMsg.count()) > 0) {
+		await expect(copyMsg).toHaveAttribute("aria-hidden", "true");
+		expect(await copyMsg.evaluate((el) => (el as HTMLElement).inert)).toBe(
+			true,
+		);
 
-	// Trigger non-empty copy and verify live region announces copy feedback
-	await page.evaluate(() => {
-		const node = document.querySelector("h1, main, body");
-		if (!node) return;
-		const range = document.createRange();
-		range.selectNodeContents(node);
-		const sel = window.getSelection();
-		sel?.removeAllRanges();
-		sel?.addRange(range);
-		document.dispatchEvent(new Event("copy", { bubbles: true }));
-	});
+		await page.evaluate(() => {
+			const node = document.querySelector("h1, main, body");
+			if (!node) return;
+			const range = document.createRange();
+			range.selectNodeContents(node);
+			const sel = window.getSelection();
+			sel?.removeAllRanges();
+			sel?.addRange(range);
+			document.dispatchEvent(new Event("copy", { bubbles: true }));
+		});
 
-	await expect(announcer).not.toHaveText("", { timeout: 2000 });
+		await expect(announcer).not.toHaveText("", { timeout: 2000 });
+	}
 });
 
 test("Fancybox wraps images in native button triggers and opens on keyboard Enter", async ({

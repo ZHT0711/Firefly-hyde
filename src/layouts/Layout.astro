@@ -19,6 +19,7 @@ import {
 	expressiveCodeConfig,
 	musicPlayerConfig,
 	profileConfig,
+	sakuraConfig,
 	siteConfig,
 } from "@/config";
 import {
@@ -576,7 +577,7 @@ const siteLang = lang.replace("_", "-");
 
     <div id="progress-bar"></div>
     <ScrollProgressBar />
-    <TitleChange />
+    {siteConfig.overlays?.titleChange?.enable && <TitleChange />}
     {showMusicFeatures && <GlobalAudio />}
 
     <!-- 页面顶部渐变高光效果 - 只在full和semifull模式下显示 -->
@@ -588,13 +589,13 @@ const siteLang = lang.replace("_", "-");
 
 
     <!-- Sakura Effect -->
-    <SakuraEffect />
+    {(sakuraConfig.enable || sakuraConfig.switchable) && <SakuraEffect />}
 
     <!-- Fancybox Manager -->
     <FancyboxManager />
 
     <!-- 复制内容提示组件 -->
-    <CopyMessage />
+    {siteConfig.overlays?.copyMessage?.enable && <CopyMessage />}
 
     <!-- 全局无障碍状态播报区域（位于 Swup 容器外以在页面切换时保持挂载） -->
     <div

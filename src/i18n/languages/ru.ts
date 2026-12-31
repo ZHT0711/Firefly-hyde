@@ -266,6 +266,17 @@ export const ru: Translation = {
 	[Key.randomRecommend]: "Случайный",
 	[Key.noRelatedPosts]: "Нет похожих статей",
 	[Key.noRandomPosts]: "Нет случайных статей",
+	[Key.randomPostsError]: "Не удалось загрузить случайные статьи",
+	[Key.randomPostsRetry]: "Повторить",
+	[Key.titleChangeHidden]: "Не уходите, загляните ещё!",
+	[Key.titleChangeReturn]: "С возвращением!",
+	[Key.copyMessageText]: "Скопировано! При перепечатке указывайте источник.",
+	[Key.welcomeToastGreeting]: "Привет, добро пожаловать в мой блог",
+	[Key.welcomeToastLocationGreeting]: "Привет, гость из {address}",
+	[Key.welcomeToastSubtitle]: "Добро пожаловать в мой блог",
+	[Key.welcomeToastClose]: "Закрыть",
+	[Key.archiveFilterClear]: "Сбросить фильтр",
+	[Key.archiveFilterEmpty]: "Статьи по выбранному фильтру не найдены",
 
 	// Зашифровано
 	[Key.postEncrypted]: "Эта статья зашифрована",

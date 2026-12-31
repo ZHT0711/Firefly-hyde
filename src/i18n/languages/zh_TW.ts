@@ -257,6 +257,17 @@ export const zh_TW: Translation = {
 	[Key.randomRecommend]: "隨機推薦",
 	[Key.noRelatedPosts]: "暫無相關文章",
 	[Key.noRandomPosts]: "暫無隨機文章",
+	[Key.randomPostsError]: "載入隨機文章失敗，請稍後重試",
+	[Key.randomPostsRetry]: "重新載入",
+	[Key.titleChangeHidden]: "w(ﾟДﾟ)w 不要走！再看看嘛！",
+	[Key.titleChangeReturn]: "♪(^∇^*)歡迎回來！",
+	[Key.copyMessageText]: "複製成功，轉載請標註本文地址",
+	[Key.welcomeToastGreeting]: "你好，歡迎來到我的部落格",
+	[Key.welcomeToastLocationGreeting]: "你好，來自{address}的朋友",
+	[Key.welcomeToastSubtitle]: "歡迎來到我的部落格",
+	[Key.welcomeToastClose]: "關閉",
+	[Key.archiveFilterClear]: "清除篩選",
+	[Key.archiveFilterEmpty]: "沒有找到符合篩選條件的文章",
 
 	// 加密
 	[Key.postEncrypted]: "本文已加密",

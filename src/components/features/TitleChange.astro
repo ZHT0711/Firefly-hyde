@@ -1,27 +1,90 @@
 ---
-const hiddenTitle = "w(ﾟДﾟ)w 不要走！再看看嘛！";
-const returnTitle = "♪(^∇^*)欢迎回来！";
+import I18nKey from "@/i18n/i18nKey";
+import { i18n } from "@/i18n/translation";
+
+const hiddenTitle = i18n(I18nKey.titleChangeHidden);
+const returnTitle = i18n(I18nKey.titleChangeReturn);
 ---
 
-<script is:inline define:vars={{ hiddenTitle, returnTitle }}>
-(function () {
-    const originTitle = document.title;
-    let titleTimer = null;
-    
+<div
+	id="firefly-title-change-config"
+	hidden
+	data-hidden-title={hiddenTitle}
+	data-return-title={returnTitle}
+/>
 
-    function handleVisibilityChange() {
-        if (document.hidden) {
-            document.title = hiddenTitle;
-            clearTimeout(titleTimer);
-        } else {
-            document.title = returnTitle;
-            titleTimer = setTimeout(function () {
-                document.title = originTitle;
-            }, 2000);
-        }
-    }
+<script>
+	const INIT_FLAG = "__fireflyTitleChangeInitialized";
 
-    // Use visibilitychange event
-    document.addEventListener('visibilitychange', handleVisibilityChange);
-})();
+	type WindowWithTitleChange = Window & {
+		[INIT_FLAG]?: boolean;
+		swup?: {
+			hooks?: {
+				on(event: string, callback: () => void): void;
+			};
+		};
+	};
+
+	function initTitleChange() {
+		const win = window as WindowWithTitleChange;
+		if (win[INIT_FLAG]) return;
+
+		const configEl = document.getElementById("firefly-title-change-config");
+		if (!configEl) return;
+
+		win[INIT_FLAG] = true;
+
+		const hiddenTitle = configEl.dataset.hiddenTitle || "";
+		const returnTitle = configEl.dataset.returnTitle || "";
+
+		let originTitle = document.title;
+		let titleTimer: ReturnType<typeof setTimeout> | null = null;
+
+		const clearTitleTimer = () => {
+			if (titleTimer !== null) {
+				clearTimeout(titleTimer);
+				titleTimer = null;
+			}
+		};
+
+		const syncOriginTitle = () => {
+			clearTitleTimer();
+			const current = document.title;
+			if (current && current !== hiddenTitle && current !== returnTitle) {
+				originTitle = current;
+			}
+		};
+
+		const handleVisibilityChange = () => {
+			if (document.hidden) {
+				syncOriginTitle();
+				if (hiddenTitle) {
+					document.title = hiddenTitle;
+				}
+			} else {
+				clearTitleTimer();
+				if (returnTitle) {
+					document.title = returnTitle;
+				}
+				titleTimer = setTimeout(() => {
+					titleTimer = null;
+					document.title = originTitle;
+				}, 2000);
+			}
+		};
+
+		document.addEventListener("visibilitychange", handleVisibilityChange);
+		document.addEventListener("swup:contentReplaced", syncOriginTitle);
+
+		const bindSwupHook = () => {
+			win.swup?.hooks?.on("content:replace", syncOriginTitle);
+		};
+		if (win.swup?.hooks) {
+			bindSwupHook();
+		} else {
+			document.addEventListener("swup:enable", bindSwupHook, { once: true });
+		}
+	}
+
+	initTitleChange();
 </script>
