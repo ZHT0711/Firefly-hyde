@@ -14,12 +14,30 @@ Firefly is a feature-rich static blog theme built on **Astro 6** with **Svelte 5
 | `pnpm build` | Production build (icons → LQIPs → Astro build → Pagefind indexing) |
 | `pnpm preview` | Preview production build |
 | `pnpm check` | `astro check` for type/error checking |
+| `pnpm check:tests` | Type-check unit and browser tests (`tsconfig.tests.json`) |
+| `pnpm test` | Run unit and property regression tests |
+| `pnpm test:browser` | Run Playwright browser regression tests |
 | `pnpm type-check` | `tsc --noEmit --isolatedDeclarations` |
 | `pnpm lint` | Biome lint + auto-fix |
 | `pnpm format` | Biome format |
+| `pnpm exec biome ci ./src` | Strict Biome CI check (no auto-fix, matches `.github/workflows/biome.yml`) |
 | `pnpm new-post <filename>` | Scaffold a new blog post |
 
 Package manager is **pnpm** (enforced). Node.js >= 22 required.
+
+### Pre-Commit Hooks
+
+Local pre-commit guardrails are configured in `.pre-commit-config.yaml` to match CI (`Biome` and `Astro check`) plus baseline file hygiene checks:
+
+```bash
+# Install the git pre-commit hook once per clone
+pre-commit install
+
+# Run all hooks across the repository
+pre-commit run --all-files
+```
+
+If Biome fails on staged files, run `pnpm lint` (or `pnpm format`) to auto-fix formatting and import sorting before committing.
 
 ## Architecture
 
