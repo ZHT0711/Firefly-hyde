@@ -264,6 +264,17 @@ export const en: Translation = {
 	[Key.randomRecommend]: "Random",
 	[Key.noRelatedPosts]: "No related posts",
 	[Key.noRandomPosts]: "No random posts",
+	[Key.randomPostsError]: "Failed to load random posts",
+	[Key.randomPostsRetry]: "Retry",
+	[Key.titleChangeHidden]: "Come back soon!",
+	[Key.titleChangeReturn]: "Welcome back!",
+	[Key.copyMessageText]: "Copied! Please credit the source when sharing.",
+	[Key.welcomeToastGreeting]: "Hello, welcome to my blog",
+	[Key.welcomeToastLocationGreeting]: "Hello, friend from {address}",
+	[Key.welcomeToastSubtitle]: "Welcome to my blog",
+	[Key.welcomeToastClose]: "Close",
+	[Key.archiveFilterClear]: "Clear filter",
+	[Key.archiveFilterEmpty]: "No posts match the current filter",
 
 	// Encrypted
 	[Key.postEncrypted]: "This post is encrypted",

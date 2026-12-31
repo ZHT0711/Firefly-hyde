@@ -37,7 +37,6 @@ interface Props {
 	list?: MusicItem[]; // 歌曲列表
 	playlists?: PlaylistEntry[]; // 歌单列表（左侧显示的歌单分类）
 	playlistCounts?: Record<string, number>; // 每个歌单的歌曲数量
-	playlistSongs?: Record<string, MusicItem[]>; // 每个歌单对应的歌曲数据（构建时生成）
 }
 
 // ========== 数据准备 ==========
@@ -50,7 +49,6 @@ const {
 	list,
 	playlists,
 	playlistCounts = {},
-	playlistSongs = {},
 } = Astro.props;
 
 // 当前播放歌曲信息：优先使用 props 传入的值，否则取列表第一首
@@ -62,10 +60,8 @@ const currentArtist = artist || (list && list[0] ? list[0].artist : "");
 // 歌词文件 URL：将音频文件扩展名替换为 .lrc
 const lrcUrl = currentSrc ? currentSrc.replace(/\.[^/.]+$/, ".lrc") : "";
 
-// 将数据序列化为 JSON 字符串，通过 data 属性传递给客户端 JS
-const playlistData = list ? JSON.stringify(list) : "[]";
+// 将歌单列表元数据序列化为 JSON 字符串，供客户端 JS 读取
 const playlistListData = playlists ? JSON.stringify(playlists) : "[]";
-const playlistSongsData = JSON.stringify(playlistSongs);
 
 // 按需加载：初始仅渲染前 BATCH_SIZE 首，后续通过 JS 滚动加载
 const BATCH_SIZE = 100;
@@ -84,9 +80,7 @@ import { Icon } from "astro-icon/components";
   data-title={currentTitle}
   data-artist={currentArtist}
   data-cover={currentCover}
-  data-playlist={playlistData}
-  data-playlist-list={playlistListData}
-  data-playlist-songs={playlistSongsData}>
+  data-playlist-list={playlistListData}>
 
   <div class="bg-white dark:bg-gray-950 shadow-lg rounded-[40px] p-6 md:p-8 relative overflow-hidden">
     <div class="flex flex-col lg:flex-row gap-8 lg:gap-10 min-h-[560px]">

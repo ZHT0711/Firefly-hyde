@@ -18,6 +18,7 @@ import {
 	live2dWidgetConfig,
 	sidebarLayoutConfig,
 	siteConfig,
+	spineModelConfig,
 } from "@/config";
 import {
 	BANNER_HEIGHT,
@@ -304,7 +305,7 @@ const hasMultipleImages =
     >
         <Navbar></Navbar>
         <!-- 欢迎提示组件 -->
-        <WelcomeToast></WelcomeToast>
+        {siteConfig.overlays?.welcomeToast?.enable && <WelcomeToast />}
     </div>
 </div>
 
@@ -580,6 +581,14 @@ const hasMultipleImages =
             // 键盘控制
             document.addEventListener('keydown', function(e) {
                 if (!isCarouselWallpaperMode() || !isCarouselEnabled()) return;
+                if (document.documentElement.hasAttribute('data-search-modal-open')) return;
+                var target = e.target;
+                if (target instanceof HTMLElement) {
+                    var tag = target.tagName;
+                    if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || target.isContentEditable) {
+                        return;
+                    }
+                }
                 if (e.key === 'ArrowRight') {
                     var slides = getVisibleSlides();
                     changeToSlide(getCurrentIndex(slides) + 1);
@@ -919,7 +928,7 @@ const hasMultipleImages =
             </div>
         </div>
 
-        <SpineModel></SpineModel>
+        {spineModelConfig.enable && <SpineModel />}
         {live2dWidgetConfig.enable && <Live2DWidget config={live2dWidgetConfig} />}
     </div>
 </div>
