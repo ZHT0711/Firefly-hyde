@@ -1,0 +1,27 @@
+repos:
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v5.0.0
+    hooks:
+      - id: check-merge-conflict
+      - id: trailing-whitespace
+        exclude: ^(src/constants/icons\.ts|src/constants/lqips\.json|public/|dist/)
+      - id: check-yaml
+      - id: check-json
+        exclude: ^(tsconfig(\..+)?\.json|wrangler\.jsonc)$
+
+  - repo: local
+    hooks:
+      - id: biome-ci
+        name: Biome CI (src/)
+        entry: pnpm exec biome ci
+        language: system
+        files: ^src/
+        exclude: (^src/.*\.css$|^src/public/|^src/constants/icons\.ts$|^src/constants/lqips\.json$)
+        pass_filenames: true
+
+      - id: astro-check
+        name: Astro Check
+        entry: pnpm run check
+        language: system
+        files: ^src/.*\.(astro|ts|tsx|svelte|js|mjs)$
+        pass_filenames: false

@@ -405,7 +405,31 @@ if (!externalMomentsConfig.enable) {
     function $(id) { return document.getElementById(id); }
     function getImages() { try { return JSON.parse(localStorage.getItem("moment_imgs") || "[]"); } catch(e) { return []; } }
     function setImages(v) { localStorage.setItem("moment_imgs", JSON.stringify(v)); }
-    function esc(t) { var d = document.createElement("div"); d.textContent = t; return d.innerHTML; }
+    function esc(t) {
+      return String(t == null ? "" : t)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+    function sanitizeUrl(raw) {
+      if (!raw || typeof raw !== "string") return "";
+      var trimmed = raw.trim();
+      if (!trimmed) return "";
+      if (trimmed.indexOf("/") === 0 && trimmed.indexOf("//") !== 0) {
+        return trimmed;
+      }
+      try {
+        var parsed = new URL(trimmed, window.location.origin);
+        if (parsed.protocol === "http:" || parsed.protocol === "https:") {
+          return parsed.href;
+        }
+      } catch (_e) {
+        return "";
+      }
+      return "";
+    }
 
     function toast(msg, type) {
       var el = $("toast"); el.textContent = msg; el.className = "toast " + type + " show";
@@ -489,10 +513,34 @@ if (!externalMomentsConfig.enable) {
     }
 
     function renderImgs() {
-      var imgs = getImages(), c = $("img-preview"); c.innerHTML = "";
+      var imgs = getImages(), c = $("img-preview");
+      c.replaceChildren();
       imgs.forEach(function(url, i) {
-        var d = document.createElement("div"); d.className = "img-thumb";
-        d.innerHTML = '<img src="' + url + '" alt="" onerror="this.style.opacity=\'0.3\'"><button class="remove" onclick="removeImage(' + i + ')">×</button>';
+        var d = document.createElement("div");
+        d.className = "img-thumb";
+
+        var img = document.createElement("img");
+        img.alt = "";
+        var safeUrl = sanitizeUrl(url);
+        if (safeUrl) {
+          img.src = safeUrl;
+        } else {
+          img.style.opacity = "0.3";
+        }
+        img.addEventListener("error", function() {
+          img.style.opacity = "0.3";
+        });
+        d.appendChild(img);
+
+        var btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "remove";
+        btn.textContent = "×";
+        btn.addEventListener("click", function() {
+          removeImage(i);
+        });
+        d.appendChild(btn);
+
         c.appendChild(d);
       });
     }
@@ -597,22 +645,102 @@ if (!externalMomentsConfig.enable) {
 
         moments.sort(function(a, b) { return new Date(b.published) - new Date(a.published); });
         $("list-count").textContent = moments.length + " 条";
-        list.innerHTML = "";
+        list.replaceChildren();
 
         moments.forEach(function(m) {
-          var d = document.createElement("div"); d.className = "moment-row";
+          var d = document.createElement("div");
+          d.className = "moment-row";
           var date = new Date(m.published);
           var ds = date.toLocaleDateString("zh-CN") + " " + date.toLocaleTimeString("zh-CN", { hour: "2-digit", minute: "2-digit" });
-          var text = (m.content || "").slice(0, 120) + ((m.content || "").length > 120 ? "..." : "");
-          var imgs = (m.images || []);
-          var imgHtml = imgs.length ? '<div class="moment-images">' + imgs.slice(0, 4).map(function(u) {
-            return '<img src="' + u + '" alt="">';
-          }).join("") + (imgs.length > 4 ? '<span style="font-size:0.75rem;color:var(--text-3);align-self:center;">+' + (imgs.length - 4) + '</span>' : "") + '</div>' : "";
-          var tags = (m.tags || []);
-          var tagStr = tags.length ? '<span class="sep">·</span><span>#' + tags.join(" #") + '</span>' : "";
-          var loc = m.location ? '<span class="sep">·</span><span>📍 ' + esc(m.location) + '</span>' : "";
+          var content = m.content || "";
+          var text = content.slice(0, 120) + (content.length > 120 ? "..." : "");
+          var imgs = Array.isArray(m.images) ? m.images : [];
+          var tags = Array.isArray(m.tags) ? m.tags : [];
 
-          d.innerHTML = '<div class="moment-body"><div class="moment-text">' + esc(text) + '</div>' + imgHtml + '<div class="moment-meta"><span>' + ds + '</span>' + tagStr + loc + '</div></div><div style="display:flex;gap:0.375rem;flex-shrink:0;"><button class="btn btn-sm" onclick="editMoment(\'' + m.id + '\')">编辑</button><button class="btn btn-danger-sm" onclick="deleteMoment(\'' + m.id + '\')">删除</button></div>';
+          var body = document.createElement("div");
+          body.className = "moment-body";
+
+          var textEl = document.createElement("div");
+          textEl.className = "moment-text";
+          textEl.textContent = text;
+          body.appendChild(textEl);
+
+          if (imgs.length) {
+            var imgWrap = document.createElement("div");
+            imgWrap.className = "moment-images";
+            imgs.slice(0, 4).forEach(function(u) {
+              var img = document.createElement("img");
+              img.alt = "";
+              var safeUrl = sanitizeUrl(u);
+              if (safeUrl) {
+                img.src = safeUrl;
+              }
+              imgWrap.appendChild(img);
+            });
+            if (imgs.length > 4) {
+              var more = document.createElement("span");
+              more.style.fontSize = "0.75rem";
+              more.style.color = "var(--text-3)";
+              more.style.alignSelf = "center";
+              more.textContent = "+" + (imgs.length - 4);
+              imgWrap.appendChild(more);
+            }
+            body.appendChild(imgWrap);
+          }
+
+          var meta = document.createElement("div");
+          meta.className = "moment-meta";
+          var dateSpan = document.createElement("span");
+          dateSpan.textContent = ds;
+          meta.appendChild(dateSpan);
+
+          if (tags.length) {
+            var tagSep = document.createElement("span");
+            tagSep.className = "sep";
+            tagSep.textContent = "·";
+            meta.appendChild(tagSep);
+            var tagSpan = document.createElement("span");
+            tagSpan.textContent = "#" + tags.join(" #");
+            meta.appendChild(tagSpan);
+          }
+
+          if (m.location) {
+            var locSep = document.createElement("span");
+            locSep.className = "sep";
+            locSep.textContent = "·";
+            meta.appendChild(locSep);
+            var locSpan = document.createElement("span");
+            locSpan.textContent = "📍 " + m.location;
+            meta.appendChild(locSpan);
+          }
+
+          body.appendChild(meta);
+          d.appendChild(body);
+
+          var actions = document.createElement("div");
+          actions.style.display = "flex";
+          actions.style.gap = "0.375rem";
+          actions.style.flexShrink = "0";
+
+          var editBtn = document.createElement("button");
+          editBtn.type = "button";
+          editBtn.className = "btn btn-sm";
+          editBtn.textContent = "编辑";
+          editBtn.addEventListener("click", function() {
+            editMoment(m.id);
+          });
+          actions.appendChild(editBtn);
+
+          var delBtn = document.createElement("button");
+          delBtn.type = "button";
+          delBtn.className = "btn btn-danger-sm";
+          delBtn.textContent = "删除";
+          delBtn.addEventListener("click", function() {
+            deleteMoment(m.id);
+          });
+          actions.appendChild(delBtn);
+
+          d.appendChild(actions);
           list.appendChild(d);
         });
       }).catch(function() { list.innerHTML = '<div class="empty-state" style="color:var(--danger)">加载失败</div>'; });
