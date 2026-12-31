@@ -248,4 +248,18 @@ export const siteConfig: SiteConfig = {
 		// 歌单配置（网易云歌单链接里 id= 后面的数字；在网易云里往歌单加歌，这里会自动跟着变）
 		playlists: [{ id: "6605846467", name: "我喜欢的音乐", server: "netease" }],
 	},
+
+	// 全局浮层与提示配置（默认关闭，保护阅读专注与隐私）
+	overlays: {
+		titleChange: {
+			enable: false,
+		},
+		copyMessage: {
+			enable: false,
+		},
+		welcomeToast: {
+			enable: false,
+			enableGeolocation: false,
+		},
+	},
 };

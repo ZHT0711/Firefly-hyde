@@ -84,44 +84,22 @@ test("LightDarkSwitch supports Light, Dark, and System modes, Swup transitions, 
 	await expect(systemItem).toHaveClass(/current-theme-btn/);
 });
 
-test("CopyMessage shows toast for 3000ms on non-empty copy and ignores empty selection", async ({
+test("CopyMessage and opt-in overlays are omitted by default", async ({
 	page,
 }) => {
+	const thirdPartyRequests: string[] = [];
+	page.on("request", (req) => {
+		if (req.url().includes("v2.xxapi.cn")) {
+			thirdPartyRequests.push(req.url());
+		}
+	});
 	await page.goto("./");
 	await page.waitForFunction(() => Boolean(window.swup));
 
-	const copyMessage = page.locator(".copy-message");
-	const progressBar = page.locator(".copy-message .progress-bar");
-
-	// Empty selection should NOT show toast
-	await page.evaluate(() => {
-		window.getSelection()?.removeAllRanges();
-		document.dispatchEvent(new Event("copy"));
-	});
-	await page.waitForTimeout(100);
-	await expect(copyMessage).not.toHaveClass(/show/);
-
-	// Non-empty selection SHOULD show toast and auto-hide after 3000ms
-	await page.evaluate(() => {
-		const target = document.querySelector(".navbar-brand") ?? document.body;
-		const range = document.createRange();
-		range.selectNodeContents(target);
-		const selection = window.getSelection();
-		selection?.removeAllRanges();
-		selection?.addRange(range);
-		document.dispatchEvent(new Event("copy"));
-	});
-
-	await expect(copyMessage).toHaveClass(/show/, { timeout: 500 });
-	await expect(progressBar).toHaveClass(/active/);
-
-	// Still visible before 3000ms
-	await page.waitForTimeout(1500);
-	await expect(copyMessage).toHaveClass(/show/);
-
-	// Hidden after 3000ms duration completes
-	await expect(copyMessage).not.toHaveClass(/show/, { timeout: 2500 });
-	await expect(progressBar).not.toHaveClass(/active/);
+	await expect(page.locator(".copy-message")).toHaveCount(0);
+	await expect(page.locator("#welcome-toast")).toHaveCount(0);
+	await expect(page.locator("#spine-model-container")).toHaveCount(0);
+	expect(thirdPartyRequests).toEqual([]);
 });
 
 test("FloatingTOC and SidebarTOC render localized tocEmpty when page has no headings", async ({

@@ -1,18 +1,55 @@
 ---
+import I18nKey from "@/i18n/i18nKey";
+import { i18n } from "@/i18n/translation";
 import MainGridLayout from "@/layouts/MainGridLayout.astro";
 import { getSortedPosts } from "@/utils/content-utils";
 import { formatDateToYYYYMMDD } from "@/utils/date-utils";
-import { getPostUrlBySlug } from "@/utils/url-utils";
+import { getPostUrlBySlug, url } from "@/utils/url-utils";
 
 const posts = await getSortedPosts();
+const archiveUrl = url("/archive/");
+const tagsUrl = url("/tags/");
 ---
 
 <MainGridLayout title="文章" description="文章归档">
-	<section class="editorial-archive" aria-labelledby="archive-title">
+	<section
+		class="editorial-archive"
+		aria-labelledby="archive-title"
+		data-archive-root
+		data-i18n-post-count={i18n(I18nKey.postCount)}
+		data-i18n-posts-count={i18n(I18nKey.postsCount)}
+		data-i18n-uncategorized={i18n(I18nKey.uncategorized)}
+	>
 		<h1 id="archive-title">文章</h1>
-		<ol>
+
+		<div
+			id="archive-filter-banner"
+			hidden
+			class="mb-4 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-(--line-divider) px-4 py-2.5 text-sm"
+		>
+			<div class="flex flex-wrap items-center gap-2">
+				<span
+					id="archive-filter-label"
+					class="font-semibold text-(--primary)"
+				/>
+				<span id="archive-filter-count" class="text-50" />
+			</div>
+			<a
+				href={archiveUrl}
+				id="archive-filter-clear"
+				class="text-(--primary) hover:underline font-medium"
+			>
+				{i18n(I18nKey.archiveFilterClear)}
+			</a>
+		</div>
+
+		<ol id="archive-post-list">
 			{posts.map((post) => (
-				<li>
+				<li
+					data-archive-item
+					data-tags={JSON.stringify(post.data.tags || [])}
+					data-category={post.data.category || ""}
+				>
 					<a href={getPostUrlBySlug(post.id)}>
 						<span class="editorial-archive-title">{post.data.title}</span>
 						<time datetime={post.data.published.toISOString()}>
@@ -22,5 +59,149 @@ const posts = await getSortedPosts();
 				</li>
 			))}
 		</ol>
+
+		<div
+			id="archive-empty-state"
+			hidden
+			class="py-10 text-center text-sm text-50 space-y-3"
+		>
+			<p>{i18n(I18nKey.archiveFilterEmpty)}</p>
+			<div class="flex items-center justify-center gap-4">
+				<a href={archiveUrl} class="text-(--primary) hover:underline font-medium">
+					{i18n(I18nKey.archiveFilterClear)}
+				</a>
+				<a href={tagsUrl} class="text-(--primary) hover:underline font-medium">
+					{i18n(I18nKey.tags)}
+				</a>
+			</div>
+		</div>
 	</section>
 </MainGridLayout>
+
+<script>
+	const INIT_FLAG = "__fireflyArchiveFilterInitialized";
+
+	type WindowWithArchiveFilter = Window & {
+		[INIT_FLAG]?: boolean;
+		swup?: {
+			hooks?: {
+				on(event: string, callback: () => void): void;
+			};
+		};
+	};
+
+	function applyArchiveFilter() {
+		const root = document.querySelector<HTMLElement>("[data-archive-root]");
+		if (!root) return;
+
+		const banner = document.getElementById("archive-filter-banner");
+		const labelEl = document.getElementById("archive-filter-label");
+		const countEl = document.getElementById("archive-filter-count");
+		const listEl = document.getElementById("archive-post-list");
+		const emptyEl = document.getElementById("archive-empty-state");
+		if (!banner || !labelEl || !countEl || !listEl || !emptyEl) return;
+
+		const params = new URLSearchParams(window.location.search);
+		const selectedTags = params
+			.getAll("tag")
+			.map((t) => t.trim())
+			.filter(Boolean);
+		const selectedCategories = params
+			.getAll("category")
+			.map((c) => c.trim())
+			.filter(Boolean);
+		const hasUncategorized = params.has("uncategorized");
+
+		const hasFilter =
+			selectedTags.length > 0 ||
+			selectedCategories.length > 0 ||
+			hasUncategorized;
+
+		const items = Array.from(
+			listEl.querySelectorAll<HTMLElement>("[data-archive-item]"),
+		);
+
+		let visibleCount = 0;
+		for (const item of items) {
+			if (!hasFilter) {
+				item.hidden = false;
+				visibleCount++;
+				continue;
+			}
+
+			let matches = true;
+
+			if (selectedTags.length > 0) {
+				let itemTags: string[] = [];
+				try {
+					const parsed = JSON.parse(item.dataset.tags || "[]");
+					if (Array.isArray(parsed)) {
+						itemTags = parsed.map(String);
+					}
+				} catch {
+					itemTags = [];
+				}
+				matches = selectedTags.some((tag) => itemTags.includes(tag));
+			}
+
+			const itemCategory = (item.dataset.category || "").trim();
+			if (matches && selectedCategories.length > 0) {
+				matches = selectedCategories.includes(itemCategory);
+			}
+			if (matches && hasUncategorized) {
+				matches = itemCategory === "";
+			}
+
+			item.hidden = !matches;
+			if (matches) visibleCount++;
+		}
+
+		if (!hasFilter) {
+			banner.hidden = true;
+			emptyEl.hidden = true;
+			listEl.hidden = false;
+			return;
+		}
+
+		const labels: string[] = [];
+		for (const tag of selectedTags) {
+			labels.push(`#${tag}`);
+		}
+		for (const category of selectedCategories) {
+			labels.push(category);
+		}
+		if (hasUncategorized) {
+			labels.push(root.dataset.i18nUncategorized || "Uncategorized");
+		}
+
+		const countUnit =
+			visibleCount === 1
+				? root.dataset.i18nPostCount || "post"
+				: root.dataset.i18nPostsCount || "posts";
+
+		labelEl.textContent = labels.join(" · ");
+		countEl.textContent = `${visibleCount} ${countUnit}`;
+		banner.hidden = false;
+
+		const isEmpty = visibleCount === 0;
+		emptyEl.hidden = !isEmpty;
+		listEl.hidden = isEmpty;
+	}
+
+	const win = window as WindowWithArchiveFilter;
+	if (!win[INIT_FLAG]) {
+		win[INIT_FLAG] = true;
+		document.addEventListener("swup:contentReplaced", applyArchiveFilter);
+		window.addEventListener("popstate", applyArchiveFilter);
+		const bindSwup = () => {
+			win.swup?.hooks?.on("content:replace", applyArchiveFilter);
+		};
+		if (win.swup?.hooks) {
+			bindSwup();
+		} else {
+			document.addEventListener("swup:enable", bindSwup, { once: true });
+		}
+	}
+
+	applyArchiveFilter();
+</script>
