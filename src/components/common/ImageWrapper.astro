@@ -12,11 +12,10 @@ import {
 import { getLqipProps } from "@/utils/lqip-utils";
 import { url } from "@/utils/url-utils";
 
-interface Props {
+interface BaseProps {
 	id?: string;
 	src: string;
 	class?: string;
-	alt?: string;
 	position?: string;
 	basePath?: string;
 	loading?: "lazy" | "eager";
@@ -30,10 +29,15 @@ interface Props {
 	quality?: number;
 }
 
+type Props =
+	| (BaseProps & { alt: string; decorative?: false })
+	| (BaseProps & { alt?: ""; decorative: true });
+
 const {
 	id,
 	src,
 	alt,
+	decorative = false,
 	position = "center",
 	basePath = "/",
 	loading = "lazy",
@@ -45,6 +49,8 @@ const {
 	sizes,
 	quality = getImageQuality(),
 } = Astro.props;
+
+const resolvedAlt = decorative ? "" : (alt ?? "");
 
 const fallbackFormat = getFallbackFormat();
 const className = Astro.props.class;
@@ -110,7 +116,7 @@ const lqipProps = isLocal
     {isLocal && img && usePicture && (
         <Picture
             src={img}
-            alt={alt || ""}
+            alt={resolvedAlt}
             class={imageClass}
             style={imageStyle}
             loading={loading}
@@ -123,7 +129,7 @@ const lqipProps = isLocal
     {isLocal && img && !usePicture && (
         <Image
             src={img}
-            alt={alt || ""}
+            alt={resolvedAlt}
             class={imageClass}
             style={imageStyle}
             loading={loading}
@@ -131,5 +137,5 @@ const lqipProps = isLocal
             {...responsiveProps}
         />
     )}
-    {!isLocal && <img src={isPublic ? url(src) : src} alt={alt || ""} class={imageClass} style={imageStyle} loading={loading} fetchpriority={fetchpriority} referrerpolicy={referrerPolicy} />}
+    {!isLocal && <img src={isPublic ? url(src) : src} alt={resolvedAlt} class={imageClass} style={imageStyle} loading={loading} fetchpriority={fetchpriority} referrerpolicy={referrerPolicy} />}
 </div>

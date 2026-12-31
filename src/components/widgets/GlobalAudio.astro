@@ -1,51 +1,42 @@
 ---
 import { musicPlayerConfig } from "@/config/musicConfig";
 import { musicList } from "@/data/music";
+import I18nKey from "@/i18n/i18nKey";
+import { i18n } from "@/i18n/translation";
 
 // 默认播放第一首
 const initialPlaylist = JSON.stringify(musicList);
 const initialSong = musicList[0] || {};
 const showMini = musicPlayerConfig.showMiniPlayer ?? false;
+const i18nLabels = {
+	play: i18n(I18nKey.musicPlay),
+	pause: i18n(I18nKey.musicPause),
+	prev: i18n(I18nKey.musicPrev),
+	next: i18n(I18nKey.musicNext),
+	shuffle: i18n(I18nKey.musicShuffle),
+	repeatAll: i18n(I18nKey.musicRepeatAll),
+	repeatOne: i18n(I18nKey.musicRepeatOne),
+	repeatOff: i18n(I18nKey.musicRepeatOff),
+	mute: i18n(I18nKey.musicMute),
+	unmute: i18n(I18nKey.musicUnmute),
+	miniPlayer: i18n(I18nKey.musicMiniPlayer),
+	loadMore: i18n(I18nKey.musicLoadMore),
+};
 ---
 <div transition:persist="firefly-global-audio-wrapper">
     <!-- 全局音频元素，持久化 -->
     <audio id="global-audio-player"></audio>
 
     {showMini && (
-    <!-- 迷你播放器容器，只在非音乐页面显示 -->
-    <div id="mini-player-container" class="fixed bottom-8 left-8 z-[999] flex flex-col items-start gap-4 pointer-events-none opacity-0 transition-opacity duration-300">
-        <!-- 展开的卡片 -->
-        <div id="mini-player-card" class="bg-white/90 dark:bg-gray-900/90 backdrop-blur-md p-4 rounded-3xl shadow-lg border border-white/20 dark:border-white/10 w-64 translate-y-4 opacity-0 scale-95 transition-all duration-300 origin-bottom-left pointer-events-auto">
-            <div class="flex gap-4">
-                <div class="w-16 h-16 rounded-xl overflow-hidden shadow-md shrink-0">
-                    <img id="mini-cover" src={initialSong.cover || "/favicon.svg"} class="w-full h-full object-cover" alt="cover"/>
-                </div>
-                <div class="flex flex-col justify-center min-w-0 flex-1">
-                    <h3 id="mini-title" class="font-bold text-gray-700 dark:text-gray-300 text-sm truncate">{initialSong.title || "Firefly Music"}</h3>
-                    <p id="mini-artist" class="text-xs text-gray-500 dark:text-gray-400 truncate mt-1">{initialSong.artist || "Music"}</p>
-                </div>
-            </div>
-            <div class="flex justify-between items-center mt-4 px-4">
-                <button id="mini-prev" class="text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-300 transition-colors">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="19 20 9 12 19 4 19 20"/><line x1="5" x2="5" y1="19" y2="5"/></svg>
-                </button>
-                <button id="mini-play" class="w-14 h-14 rounded-full bg-gray-200 dark:bg-gray-700 text-gray-700 dark:text-gray-300 shadow flex items-center justify-center hover:scale-105 transition-transform">
-                    <svg id="mini-icon-play" xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="ml-1 fill-current"><polygon points="5 3 19 12 5 21 5 3"/></svg>
-                    <svg id="mini-icon-pause" class="hidden fill-current" xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>
-                </button>
-                <button id="mini-next" class="text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-300 transition-colors">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 4 15 12 5 20 5 4"/><line x1="19" x2="19" y1="5" y2="19"/></svg>
-                </button>
-            </div>
-        </div>
-
+    <!-- 迷你播放器容器，只在非音乐页面显示（flex-col-reverse 保证 FAB 先获得焦点，随后 Tab 进入展开卡片） -->
+    <div id="mini-player-container" class="fixed bottom-8 left-8 z-[999] flex flex-col-reverse items-start gap-4 pointer-events-none opacity-0 transition-opacity duration-300" role="region" aria-label={i18nLabels.miniPlayer}>
         <!-- 悬浮圆形按钮 -->
-        <button id="mini-fab" title="打开音乐播放器" class="w-16 h-16 rounded-full bg-white/90 dark:bg-gray-900/90 backdrop-blur-md shadow-lg border border-white/20 dark:border-white/10 flex items-center justify-center relative overflow-hidden group pointer-events-auto transition-transform hover:scale-105 active:scale-95 cursor-pointer">
+        <button type="button" id="mini-fab" title={i18nLabels.miniPlayer} aria-label={i18nLabels.miniPlayer} aria-expanded="false" aria-controls="mini-player-card" class="w-16 h-16 rounded-full bg-white/90 dark:bg-gray-900/90 backdrop-blur-md shadow-lg border border-white/20 dark:border-white/10 flex items-center justify-center relative overflow-hidden group pointer-events-auto transition-transform hover:scale-105 active:scale-95 cursor-pointer">
             <div class="absolute inset-0 rounded-full animate-spin-slow" id="mini-fab-spin" style="animation-play-state: paused;">
-                <img id="mini-fab-cover" src={initialSong.cover || "/favicon.svg"} class="w-full h-full object-cover opacity-60" alt="fab-cover"/>
+                <img id="mini-fab-cover" src={initialSong.cover || "/favicon.svg"} class="w-full h-full object-cover opacity-60" alt="" aria-hidden="true"/>
             </div>
             <!-- Center Icon -->
-            <div class="relative z-10 w-9 h-9 rounded-full bg-black/20 backdrop-blur-sm flex items-center justify-center text-white">
+            <div class="relative z-10 w-9 h-9 rounded-full bg-black/20 backdrop-blur-sm flex items-center justify-center text-white" aria-hidden="true">
                 <div class="w-3.5 h-3.5 flex gap-0.5 items-end justify-center group-hover:hidden" id="mini-fab-visualizer">
                     <div class="w-0.5 bg-white h-1.5 rounded-full transition-all duration-300"></div>
                     <div class="w-0.5 bg-white h-3 rounded-full transition-all duration-300"></div>
@@ -59,11 +50,36 @@ const showMini = musicPlayerConfig.showMiniPlayer ?? false;
                 </div>
             </div>
         </button>
+
+        <!-- 展开的卡片 -->
+        <div id="mini-player-card" aria-hidden="true" inert class="bg-white/90 dark:bg-gray-900/90 backdrop-blur-md p-4 rounded-3xl shadow-lg border border-white/20 dark:border-white/10 w-64 translate-y-4 opacity-0 scale-95 transition-all duration-300 origin-bottom-left pointer-events-none">
+            <div class="flex gap-4">
+                <div class="w-16 h-16 rounded-xl overflow-hidden shadow-md shrink-0">
+                    <img id="mini-cover" src={initialSong.cover || "/favicon.svg"} class="w-full h-full object-cover" alt="" aria-hidden="true"/>
+                </div>
+                <div class="flex flex-col justify-center min-w-0 flex-1">
+                    <h3 id="mini-title" class="font-bold text-gray-700 dark:text-gray-300 text-sm truncate">{initialSong.title || "Firefly Music"}</h3>
+                    <p id="mini-artist" class="text-xs text-gray-500 dark:text-gray-400 truncate mt-1">{initialSong.artist || "Music"}</p>
+                </div>
+            </div>
+            <div class="flex justify-between items-center mt-4 px-4">
+                <button type="button" id="mini-prev" aria-label={i18nLabels.prev} title={i18nLabels.prev} class="text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-300 transition-colors">
+                    <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="19 20 9 12 19 4 19 20"/><line x1="5" x2="5" y1="19" y2="5"/></svg>
+                </button>
+                <button type="button" id="mini-play" aria-label={i18nLabels.play} title={i18nLabels.play} class="w-14 h-14 rounded-full bg-gray-200 dark:bg-gray-700 text-gray-700 dark:text-gray-300 shadow flex items-center justify-center hover:scale-105 transition-transform">
+                    <svg aria-hidden="true" id="mini-icon-play" xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="ml-1 fill-current"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+                    <svg aria-hidden="true" id="mini-icon-pause" class="hidden fill-current" xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>
+                </button>
+                <button type="button" id="mini-next" aria-label={i18nLabels.next} title={i18nLabels.next} class="text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-300 transition-colors">
+                    <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 4 15 12 5 20 5 4"/><line x1="19" x2="19" y1="5" y2="19"/></svg>
+                </button>
+            </div>
+        </div>
     </div>
     )}
 </div>
 
-<script define:vars={{ initialPlaylist }} is:inline>
+<script define:vars={{ initialPlaylist, i18nLabels }} is:inline>
     class GlobalMusicPlayer {
         constructor() {
             // First time init: assume elements are present
@@ -108,36 +124,38 @@ const showMini = musicPlayerConfig.showMiniPlayer ?? false;
                 else if (btn.id === 'repeat-btn') this.toggleRepeat();
             });
 
-            // Delegated progress bar click/drag
-            document.addEventListener('mousedown', (e) => {
-                const pc = e.target.closest('#progress-container');
-                if (!pc || !this.audio || !this.audio.duration) return;
-                this.isDraggingProgress = true;
-                this._seekFromEvent(e, pc);
-                const onMove = (ev) => { if (this.isDraggingProgress) { ev.preventDefault(); this._seekFromEvent(ev, pc); } };
-                const onEnd = () => { this.isDraggingProgress = false; document.removeEventListener('mousemove', onMove); document.removeEventListener('mouseup', onEnd); };
-                document.addEventListener('mousemove', onMove);
-                document.addEventListener('mouseup', onEnd);
-            });
-
-            // Delegated volume bar click
-            document.addEventListener('click', (e) => {
-                const vc = e.target.closest('#volume-control');
-                if (!vc || !this.audio) return;
-                const rect = vc.getBoundingClientRect();
-                const pos = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
-                this.audio.volume = pos;
-                const vb = document.getElementById('volume-bar');
-                if (vb) vb.style.width = `${pos * 100}%`;
-                
-                // Broadcast volume change for sidebar sync
-                window.dispatchEvent(new CustomEvent('fm:volume', {
-                    detail: {
-                        volume: pos,
-                        isMuted: false
+            // Delegated range input listeners for progress and volume sliders (keyboard + pointer)
+            const handleRangeChange = (e) => {
+                const target = e.target;
+                if (!(target instanceof HTMLInputElement)) return;
+                if (target.id === 'progress-container') {
+                    const pct = Math.max(0, Math.min(100, parseFloat(target.value) || 0));
+                    target.style.setProperty('--range-progress', `${pct}%`);
+                    if (this.audio && this.audio.duration) {
+                        this.audio.currentTime = (pct / 100) * this.audio.duration;
+                        const ct = document.getElementById('current-time');
+                        if (ct) ct.textContent = this.formatTime(this.audio.currentTime);
                     }
-                }));
-            });
+                } else if (target.id === 'volume-control') {
+                    if (!this.audio) return;
+                    const pct = Math.max(0, Math.min(100, parseFloat(target.value) || 0));
+                    const pos = pct / 100;
+                    this.audio.volume = pos;
+                    this.audio.muted = pos === 0;
+                    target.style.setProperty('--range-progress', `${pct}%`);
+                    this._syncMuteBtnUI();
+
+                    // Broadcast volume change for sidebar sync
+                    window.dispatchEvent(new CustomEvent('fm:volume', {
+                        detail: {
+                            volume: pos,
+                            isMuted: this.audio.muted
+                        }
+                    }));
+                }
+            };
+            document.addEventListener('input', handleRangeChange);
+            document.addEventListener('change', handleRangeChange);
 
             // Listen for future navigations
             document.addEventListener('astro:page-load', () => this.handlePageLoad());
@@ -241,7 +259,12 @@ const showMini = musicPlayerConfig.showMiniPlayer ?? false;
                 if (!this.container || !this.container.isConnected) return;
                 
                 const { progress, currentTimeStr, durationStr } = e.detail;
-                if (this.progressBar) this.progressBar.style.width = `${progress}%`;
+                const pc = document.getElementById('progress-container');
+                if (pc instanceof HTMLInputElement && document.activeElement !== pc) {
+                    const clamped = Math.max(0, Math.min(100, Number(progress) || 0));
+                    pc.value = String(clamped);
+                    pc.style.setProperty('--range-progress', `${clamped}%`);
+                }
                 if (this.currentTimeEl) this.currentTimeEl.textContent = currentTimeStr;
                 if (this.totalTimeEl) this.totalTimeEl.textContent = durationStr;
             });
@@ -255,7 +278,13 @@ const showMini = musicPlayerConfig.showMiniPlayer ?? false;
                     this.audio.volume = volume;
                     this.audio.muted = isMuted;
                 }
-                if (this.volumeBar) this.volumeBar.style.width = `${(isMuted ? 0 : volume) * 100}%`;
+                const pct = Math.round((isMuted ? 0 : volume) * 100);
+                const vc = document.getElementById('volume-control');
+                if (vc instanceof HTMLInputElement) {
+                    vc.value = String(pct);
+                    vc.style.setProperty('--range-progress', `${pct}%`);
+                }
+                this._syncMuteBtnUI();
             });
 
             // Play mode change event - only sync when on /music page
@@ -482,10 +511,12 @@ const showMini = musicPlayerConfig.showMiniPlayer ?? false;
             if(this.miniFab && !this.miniFab.dataset.bound) {
                 this.miniFab.addEventListener('click', (e) => {
                     e.stopPropagation();
+                    this.openMiniPlayer();
                     this.togglePlay();
                 });
                 this.miniFab.addEventListener('mouseenter', () => this.openMiniPlayer());
                 this.miniFab.addEventListener('mouseleave', () => this.scheduleCloseMiniPlayer());
+                this.miniFab.addEventListener('focus', () => this.openMiniPlayer());
                 this.miniFab.dataset.bound = "true";
             }
             
@@ -493,6 +524,26 @@ const showMini = musicPlayerConfig.showMiniPlayer ?? false;
                 this.miniCard.addEventListener('mouseenter', () => this.openMiniPlayer());
                 this.miniCard.addEventListener('mouseleave', () => this.scheduleCloseMiniPlayer());
                 this.miniCard.dataset.bound = "true";
+            }
+
+            if (this.miniContainer && !this.miniContainer.dataset.bound) {
+                this.miniContainer.addEventListener('focusin', () => this.openMiniPlayer());
+                this.miniContainer.addEventListener('focusout', (e) => {
+                    if (!this.miniContainer.contains(e.relatedTarget)) {
+                        this.scheduleCloseMiniPlayer();
+                    }
+                });
+                this.miniContainer.addEventListener('keydown', (e) => {
+                    if (e.key === 'Escape' && this.isMiniOpen) {
+                        e.preventDefault();
+                        const wasInCard = this.miniCard && this.miniCard.contains(document.activeElement);
+                        this.closeMiniPlayer();
+                        if (wasInCard && this.miniFab) {
+                            this.miniFab.focus();
+                        }
+                    }
+                });
+                this.miniContainer.dataset.bound = "true";
             }
             
             // Remove old document logic for clicking outside since we are using hover now
@@ -513,27 +564,9 @@ const showMini = musicPlayerConfig.showMiniPlayer ?? false;
         }
 
         bindUIEvents() {
-            if (this.playBtn && !this.playBtn.dataset.bound) {
-                this.playBtn.addEventListener('click', () => this.togglePlay());
-                this.playBtn.dataset.bound = "true";
-            }
-            if (this.prevBtn && !this.prevBtn.dataset.bound) {
-                this.prevBtn.addEventListener('click', () => this.prevSong());
-                this.prevBtn.dataset.bound = "true";
-            }
-            if (this.nextBtn && !this.nextBtn.dataset.bound) {
-                this.nextBtn.addEventListener('click', () => this.nextSong(false));
-                this.nextBtn.dataset.bound = "true";
-            }
-            if (this.shuffleBtn && !this.shuffleBtn.dataset.bound) {
-                this.shuffleBtn.addEventListener('click', () => this.toggleShuffle());
-                this.shuffleBtn.dataset.bound = "true";
-            }
-            if (this.repeatBtn && !this.repeatBtn.dataset.bound) {
-                this.repeatBtn.addEventListener('click', () => this.toggleRepeat());
-                this.repeatBtn.dataset.bound = "true";
-            }
-            
+            // Note: #play-btn, #prev-btn, #next-btn, #shuffle-btn, #repeat-btn,
+            // #progress-container, and #volume-control are handled via document-level
+            // delegation in constructor to prevent double-firing across Swup swaps.
             if (this.btnPlaylist && !this.btnPlaylist.dataset.bound) {
                 this.btnPlaylist.addEventListener('click', () => this.switchView('playlist'));
                 this.btnPlaylist.dataset.bound = "true";
@@ -548,70 +581,12 @@ const showMini = musicPlayerConfig.showMiniPlayer ?? false;
                 this.btnVolumeMute.addEventListener('click', () => this.toggleMute());
                 this.btnVolumeMute.dataset.bound = "true";
             }
-            
-            // Progress Bar Dragging (mouse + touch)
-            if(this.progressContainer && !this.progressContainer.dataset.bound) {
-                const startProgressDrag = (e) => {
-                    e.preventDefault(); // prevent scrolling on touch
-                    this.isDraggingProgress = true;
-                    this.updateProgressFromEvent(e);
-
-                    const onMove = (moveEvent) => {
-                         if (this.isDraggingProgress) {
-                             moveEvent.preventDefault();
-                             this.updateProgressFromEvent(moveEvent);
-                         }
-                    };
-
-                    const onEnd = () => {
-                        this.isDraggingProgress = false;
-                        document.removeEventListener('mousemove', onMove);
-                        document.removeEventListener('mouseup', onEnd);
-                        document.removeEventListener('touchmove', onMove);
-                        document.removeEventListener('touchend', onEnd);
-                    };
-
-                    document.addEventListener('mousemove', onMove);
-                    document.addEventListener('mouseup', onEnd);
-                    document.addEventListener('touchmove', onMove, { passive: false });
-                    document.addEventListener('touchend', onEnd);
-                };
-                this.progressContainer.addEventListener('mousedown', startProgressDrag);
-                this.progressContainer.addEventListener('touchstart', startProgressDrag, { passive: false });
-                this.progressContainer.dataset.bound = "true";
+            if (this.volumeControl instanceof HTMLInputElement && this.audio) {
+                const pct = Math.round((this.audio.muted ? 0 : this.audio.volume) * 100);
+                this.volumeControl.value = String(pct);
+                this.volumeControl.style.setProperty('--range-progress', `${pct}%`);
             }
-
-            // Volume Bar Dragging (mouse + touch)
-             if(this.volumeControl && !this.volumeControl.dataset.bound) {
-                const startVolumeDrag = (e) => {
-                    e.preventDefault();
-                    this.isDraggingVolume = true;
-                    this.updateVolumeFromEvent(e);
-
-                    const onMove = (moveEvent) => {
-                        if (this.isDraggingVolume) {
-                             moveEvent.preventDefault();
-                             this.updateVolumeFromEvent(moveEvent);
-                        }
-                    };
-
-                    const onEnd = () => {
-                        this.isDraggingVolume = false;
-                        document.removeEventListener('mousemove', onMove);
-                        document.removeEventListener('mouseup', onEnd);
-                        document.removeEventListener('touchmove', onMove);
-                        document.removeEventListener('touchend', onEnd);
-                    };
-
-                    document.addEventListener('mousemove', onMove);
-                    document.addEventListener('mouseup', onEnd);
-                    document.addEventListener('touchmove', onMove, { passive: false });
-                    document.addEventListener('touchend', onEnd);
-                };
-                this.volumeControl.addEventListener('mousedown', startVolumeDrag);
-                this.volumeControl.addEventListener('touchstart', startVolumeDrag, { passive: false });
-                this.volumeControl.dataset.bound = "true";
-             }
+            this._syncMuteBtnUI();
         }
         
         updateProgressFromEvent(e) {
@@ -758,6 +733,8 @@ const showMini = musicPlayerConfig.showMiniPlayer ?? false;
 
             items.forEach(item => {
                 const isMatch = this.matchesPlaylistQuery(item, query);
+                const row = item.closest('li') || item;
+                row.classList.toggle('hidden', !isMatch);
                 item.classList.toggle('hidden', !isMatch);
                 if (isMatch) visibleCount += 1;
             });
@@ -796,7 +773,8 @@ const showMini = musicPlayerConfig.showMiniPlayer ?? false;
 
             // Remove items beyond the first batch
             for (let i = allItems.length - 1; i >= batchSize; i--) {
-                allItems[i].remove();
+                const row = allItems[i].closest('li') || allItems[i];
+                row.remove();
             }
 
             this.renderedCount = batchSize;
@@ -835,6 +813,7 @@ const showMini = musicPlayerConfig.showMiniPlayer ?? false;
 
             entries.forEach(e => {
                 const isTarget = e.dataset.playlistId === playlistId;
+                e.setAttribute('aria-pressed', isTarget ? 'true' : 'false');
                 if (isTarget) {
                     e.classList.add('playlist-active', 'border-0');
                     e.classList.remove('border', 'border-transparent', 'hover:bg-black/5', 'dark:hover:bg-white/5', 'hover:border-gray-200', 'dark:hover:border-gray-700/50');
@@ -890,23 +869,25 @@ const showMini = musicPlayerConfig.showMiniPlayer ?? false;
             if (batch.length === 0) return;
 
             const renderItem = (song, index) => `
-                <li class="playlist-item group flex items-center gap-3 p-3 rounded-2xl hover:bg-black/5 dark:hover:bg-white/5 border border-transparent transition-all cursor-pointer ${index === this.currentIndex ? 'active border-gray-300 dark:border-gray-600 bg-black/5 dark:bg-white/5' : ''}" data-index="${index}" data-search="${(song.title || '').replace(/"/g, '&quot;')} ${(song.artist || '').replace(/"/g, '&quot;')} ${(song.duration || '').replace(/"/g, '&quot;')}">
-                    <span class="font-mono text-gray-500 dark:text-gray-400 text-sm font-bold w-6 text-center group-hover:text-gray-100 dark:text-white transition-colors">${String(index + 1).padStart(2, '0')}</span>
-                    <div class="relative w-12 h-12 rounded-lg overflow-hidden shrink-0 border border-gray-200 dark:border-gray-700/50">
-                        <img src="${song.cover || ''}" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" alt="cover" loading="lazy"/>
-                        <div class="absolute inset-0 bg-black/10 flex items-center justify-center opacity-0 group-[.active]:opacity-100 transition-opacity">
-                            <div class="w-1.5 h-4 gap-0.5 flex items-end justify-center">
-                                <div class="w-0.5 bg-white h-2 animate-pulse"></div>
-                                <div class="w-0.5 bg-white h-3 animate-pulse delay-75"></div>
-                                <div class="w-0.5 bg-white h-1 animate-pulse delay-150"></div>
+                <li class="playlist-list-row list-none">
+                    <button type="button" class="playlist-item group w-full text-left flex items-center gap-3 p-3 rounded-2xl hover:bg-black/5 dark:hover:bg-white/5 border border-transparent transition-all cursor-pointer ${index === this.currentIndex ? 'active border-gray-300 dark:border-gray-600 bg-black/5 dark:bg-white/5' : ''}" data-index="${index}" data-search="${(song.title || '').replace(/"/g, '&quot;')} ${(song.artist || '').replace(/"/g, '&quot;')} ${(song.duration || '').replace(/"/g, '&quot;')}"${index === this.currentIndex ? ' aria-current="true"' : ''}>
+                        <span class="font-mono text-gray-500 dark:text-gray-400 text-sm font-bold w-6 text-center group-hover:text-gray-100 dark:text-white transition-colors">${String(index + 1).padStart(2, '0')}</span>
+                        <div class="relative w-12 h-12 rounded-lg overflow-hidden shrink-0 border border-gray-200 dark:border-gray-700/50">
+                            <img src="${song.cover || ''}" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" alt="" aria-hidden="true" loading="lazy"/>
+                            <div class="absolute inset-0 bg-black/10 flex items-center justify-center opacity-0 group-[.active]:opacity-100 transition-opacity" aria-hidden="true">
+                                <div class="w-1.5 h-4 gap-0.5 flex items-end justify-center">
+                                    <div class="w-0.5 bg-white h-2 animate-pulse"></div>
+                                    <div class="w-0.5 bg-white h-3 animate-pulse delay-75"></div>
+                                    <div class="w-0.5 bg-white h-1 animate-pulse delay-150"></div>
+                                </div>
                             </div>
                         </div>
-                    </div>
-                    <div class="flex-1 min-w-0 flex flex-col justify-center gap-1">
-                        <h3 class="font-bold text-gray-700 dark:text-gray-300 truncate text-sm leading-none">${song.title || 'Unknown'}</h3>
-                        <p class="text-[11px] text-gray-500 dark:text-gray-400 truncate uppercase tracking-wider">${song.artist || ''}</p>
-                    </div>
-                    <div class="text-xs font-mono text-gray-500 dark:text-gray-400 font-bold playlist-duration" data-song-index="${index}">${song.duration || '--:--'}</div>
+                        <div class="flex-1 min-w-0 flex flex-col justify-center gap-1">
+                            <h3 class="font-bold text-gray-700 dark:text-gray-300 truncate text-sm leading-none">${song.title || 'Unknown'}</h3>
+                            <p class="text-[11px] text-gray-500 dark:text-gray-400 truncate uppercase tracking-wider">${song.artist || ''}</p>
+                        </div>
+                        <div class="text-xs font-mono text-gray-500 dark:text-gray-400 font-bold playlist-duration" data-song-index="${index}">${song.duration || '--:--'}</div>
+                    </button>
                 </li>
             `;
 
@@ -942,21 +923,24 @@ const showMini = musicPlayerConfig.showMiniPlayer ?? false;
             if (!loadMoreEl) {
                 const playlistListEl = document.getElementById('playlist-list');
                 if (!playlistListEl) return;
-                loadMoreEl = document.createElement('div');
+                loadMoreEl = document.createElement('button');
+                loadMoreEl.type = 'button';
                 loadMoreEl.id = 'playlist-load-more';
-                loadMoreEl.className = 'flex items-center justify-center py-4 text-sm text-gray-500 dark:text-gray-400 cursor-pointer hover:text-gray-700 dark:hover:text-gray-300 transition-colors';
+                loadMoreEl.className = 'w-full flex items-center justify-center py-4 text-sm text-gray-500 dark:text-gray-400 cursor-pointer hover:text-gray-700 dark:hover:text-gray-300 transition-colors bg-transparent border-0';
                 playlistListEl.parentNode.insertBefore(loadMoreEl, playlistListEl.nextSibling);
             }
 
             if (this.renderedCount >= this.playlist.length) {
                 // All songs loaded
-                loadMoreEl.innerHTML = '<span class="font-mono text-xs text-gray-400 dark:text-gray-500">已加载全部歌曲</span>';
+                loadMoreEl.innerHTML = '<span class="font-mono text-xs text-gray-500 dark:text-gray-400">已加载全部歌曲</span>';
                 loadMoreEl.style.cursor = 'default';
                 loadMoreEl.classList.add('pointer-events-none');
+                loadMoreEl.disabled = true;
             } else {
-                loadMoreEl.innerHTML = `<span class="font-mono">加载更多歌曲 (${this.renderedCount}/${this.playlist.length})</span>`;
+                loadMoreEl.innerHTML = `<span class="font-mono">${i18nLabels.loadMore} (${this.renderedCount}/${this.playlist.length})</span>`;
                 loadMoreEl.style.cursor = 'pointer';
                 loadMoreEl.classList.remove('pointer-events-none');
+                loadMoreEl.disabled = false;
             }
         }
 
@@ -1158,20 +1142,34 @@ const showMini = musicPlayerConfig.showMiniPlayer ?? false;
              this.updateUI();
         }
 
+        _syncMuteBtnUI() {
+            const muteBtn = this.btnVolumeMute || document.getElementById('btn-volume-mute');
+            const highIcon = this.iconVolumeHigh || document.getElementById('icon-volume-high');
+            const muteIcon = this.iconVolumeMute || document.getElementById('icon-volume-mute');
+            const isMuted = !!(this.audio && (this.audio.muted || this.audio.volume === 0));
+            if (highIcon && muteIcon) {
+                highIcon.classList.toggle('hidden', isMuted);
+                muteIcon.classList.toggle('hidden', !isMuted);
+            }
+            if (muteBtn) {
+                const label = isMuted ? i18nLabels.unmute : i18nLabels.mute;
+                muteBtn.setAttribute('aria-label', label);
+                muteBtn.setAttribute('title', label);
+                muteBtn.setAttribute('aria-pressed', isMuted ? 'true' : 'false');
+            }
+        }
+
         toggleMute() {
             // Toggle mute state
             if (this.audio) {
                 this.audio.muted = !this.audio.muted;
-                
-                // Update volume icons
-                if (this.iconVolumeHigh && this.iconVolumeMute) {
-                    if (this.audio.muted) {
-                        this.iconVolumeHigh.classList.add('hidden');
-                        this.iconVolumeMute.classList.remove('hidden');
-                    } else {
-                        this.iconVolumeHigh.classList.remove('hidden');
-                        this.iconVolumeMute.classList.add('hidden');
-                    }
+                this._syncMuteBtnUI();
+
+                const vc = document.getElementById('volume-control');
+                if (vc instanceof HTMLInputElement) {
+                    const pct = Math.round((this.audio.muted ? 0 : this.audio.volume) * 100);
+                    vc.value = String(pct);
+                    vc.style.setProperty('--range-progress', `${pct}%`);
                 }
                 
                 // Broadcast volume change for sidebar sync
@@ -1197,6 +1195,9 @@ const showMini = musicPlayerConfig.showMiniPlayer ?? false;
             this.isMiniOpen = false;
             this.miniCard?.classList.add('opacity-0', 'scale-95', 'pointer-events-none');
             this.miniCard?.classList.remove('opacity-100', 'scale-100', 'pointer-events-auto');
+            this.miniCard?.setAttribute('aria-hidden', 'true');
+            if (this.miniCard) this.miniCard.inert = true;
+            this.miniFab?.setAttribute('aria-expanded', 'false');
             this.miniFab?.classList.remove('opacity-0', 'pointer-events-none', 'scale-0');
         }
 
@@ -1205,11 +1206,9 @@ const showMini = musicPlayerConfig.showMiniPlayer ?? false;
             this.isMiniOpen = true;
             this.miniCard?.classList.remove('opacity-0', 'scale-95', 'pointer-events-none');
             this.miniCard?.classList.add('opacity-100', 'scale-100', 'pointer-events-auto');
-            // Do NOT hide FAB completely on hover open, otherwise we can't click it!
-            // But checking previous logic: hide if mini is open.
-            // If user wants hover effect, FAB must remain visible to be hovered.
-            // So we remove the "hide fab" logic.
-            // this.miniFab?.classList.add('opacity-0', 'pointer-events-none', 'scale-0');
+            this.miniCard?.setAttribute('aria-hidden', 'false');
+            if (this.miniCard) this.miniCard.inert = false;
+            this.miniFab?.setAttribute('aria-expanded', 'true');
         }
 
         scheduleCloseMiniPlayer() {
@@ -1232,8 +1231,10 @@ const showMini = musicPlayerConfig.showMiniPlayer ?? false;
                 this.playlistContainer?.classList.remove('hidden');
                 this.btnPlaylist?.classList.remove('text-gray-500', 'dark:text-gray-400');
                 this.btnPlaylist?.classList.add('bg-gray-200', 'dark:bg-gray-700', 'text-gray-700', 'dark:text-gray-300', 'shadow-sm');
+                this.btnPlaylist?.setAttribute('aria-pressed', 'true');
                 this.btnLyrics?.classList.add('text-gray-500', 'dark:text-gray-400');
                 this.btnLyrics?.classList.remove('bg-gray-200', 'dark:bg-gray-700', 'text-gray-700', 'dark:text-gray-300', 'shadow-sm');
+                this.btnLyrics?.setAttribute('aria-pressed', 'false');
                 this.applyPlaylistSearch();
                 this.scrollActivePlaylistItemIntoView();
                 // Re-setup lazy loading when switching to playlist view
@@ -1243,8 +1244,10 @@ const showMini = musicPlayerConfig.showMiniPlayer ?? false;
                 this.playlistContainer?.classList.add('hidden');
                 this.btnLyrics?.classList.remove('text-gray-500', 'dark:text-gray-400');
                 this.btnLyrics?.classList.add('bg-gray-200', 'dark:bg-gray-700', 'text-gray-700', 'dark:text-gray-300', 'shadow-sm');
+                this.btnLyrics?.setAttribute('aria-pressed', 'true');
                 this.btnPlaylist?.classList.add('text-gray-500', 'dark:text-gray-400');
                 this.btnPlaylist?.classList.remove('bg-gray-200', 'dark:bg-gray-700', 'text-gray-700', 'dark:text-gray-300', 'shadow-sm');
+                this.btnPlaylist?.setAttribute('aria-pressed', 'false');
             }
         }
         
@@ -1258,6 +1261,11 @@ const showMini = musicPlayerConfig.showMiniPlayer ?? false;
              if (this.miniCover) this.miniCover.src = coverSrc;
              if (this.miniFabCover) this.miniFabCover.src = coverSrc;
 
+             const playLabel = this.isPlaying ? i18nLabels.pause : i18nLabels.play;
+             if (this.miniPlayBtn) {
+                 this.miniPlayBtn.setAttribute('aria-label', playLabel);
+                 this.miniPlayBtn.setAttribute('title', playLabel);
+             }
              if (this.isPlaying) {
                  this.miniIconPlay?.classList.add('hidden');
                  this.miniIconPause?.classList.remove('hidden');
@@ -1309,6 +1317,11 @@ const showMini = musicPlayerConfig.showMiniPlayer ?? false;
             this.updateRepeatBtn();
 
             // Play/Pause State
+            const mainPlayBtn = document.getElementById('play-btn');
+            if (mainPlayBtn) {
+                mainPlayBtn.setAttribute('aria-label', playLabel);
+                mainPlayBtn.setAttribute('title', playLabel);
+            }
             if (this.isPlaying) {
                 if (mainIconPlay) mainIconPlay.classList.add('hidden');
                 if (mainIconPause) mainIconPause.classList.remove('hidden');
@@ -1342,11 +1355,13 @@ const showMini = musicPlayerConfig.showMiniPlayer ?? false;
                 if(idx === this.currentIndex) {
                     item.classList.add('active', 'border-gray-300', 'dark:border-gray-600', 'bg-black/5', 'dark:bg-white/5');
                     item.classList.remove('border-transparent');
+                    item.setAttribute('aria-current', 'true');
                     if(iconDiv) iconDiv.classList.remove('opacity-0');
                     if(title) title.classList.add('text-gray-900', 'dark:text-white');
                 } else {
                     item.classList.remove('active', 'border-gray-300', 'dark:border-gray-600', 'bg-black/5', 'dark:bg-white/5');
                     item.classList.add('border-transparent');
+                    item.removeAttribute('aria-current');
                     if(iconDiv) iconDiv.classList.add('opacity-0');
                     if(title) title.classList.remove('text-gray-900', 'dark:text-white');
                 }
@@ -1357,6 +1372,7 @@ const showMini = musicPlayerConfig.showMiniPlayer ?? false;
             // Use dynamic query to handle cases where elements are not yet bound
             const shuffleBtn = this.shuffleBtn || document.getElementById('shuffle-btn');
             if (shuffleBtn) {
+                shuffleBtn.setAttribute('aria-pressed', this.isShuffle ? 'true' : 'false');
                 if (this.isShuffle) {
                     shuffleBtn.style.color = 'var(--primary)';
                     shuffleBtn.classList.remove('text-gray-500', 'dark:text-gray-400');
@@ -1371,6 +1387,13 @@ const showMini = musicPlayerConfig.showMiniPlayer ?? false;
             // Use dynamic query to handle cases where elements are not yet bound
             const repeatBtn = this.repeatBtn || document.getElementById('repeat-btn');
              if (repeatBtn) {
+                const repeatLabel = this.repeatMode === 'one'
+                    ? i18nLabels.repeatOne
+                    : this.repeatMode === 'off'
+                        ? i18nLabels.repeatOff
+                        : i18nLabels.repeatAll;
+                repeatBtn.setAttribute('aria-label', repeatLabel);
+                repeatBtn.setAttribute('title', repeatLabel);
                 // Highlight if 'all' or 'one'
                 if (this.repeatMode === 'all' || this.repeatMode === 'one') {
                      repeatBtn.style.color = 'var(--primary)';
@@ -1398,14 +1421,15 @@ const showMini = musicPlayerConfig.showMiniPlayer ?? false;
             // Direct query — no dependency on cached references
             const ctEl = document.getElementById('current-time');
             const ttEl = document.getElementById('total-time');
-            const pbEl = document.getElementById('music-progress-bar');
+            const pcEl = document.getElementById('progress-container');
 
             if(ctEl) ctEl.textContent = this.formatTime(currentTime);
             if(ttEl && duration) ttEl.textContent = this.formatTime(duration);
 
-            if(pbEl && duration) {
-                const percent = (currentTime / duration) * 100;
-                pbEl.style.width = `${percent}%`;
+            if(pcEl instanceof HTMLInputElement && duration && document.activeElement !== pcEl) {
+                const percent = Math.max(0, Math.min(100, (currentTime / duration) * 100));
+                pcEl.value = String(percent);
+                pcEl.style.setProperty('--range-progress', `${percent}%`);
             }
 
             this.syncLyrics(currentTime);

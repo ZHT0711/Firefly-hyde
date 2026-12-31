@@ -1,14 +1,27 @@
+---
+import I18nKey from "@/i18n/i18nKey";
+import { i18n } from "@/i18n/translation";
+---
+
 <!-- 复制内容提示组件 -->
-<div class="copy-message" data-copy-message>
+<div
+	class="copy-message"
+	data-copy-message
+	data-copy-announcement={i18n(I18nKey.copySuccessMessage)}
+	aria-hidden="true"
+	inert
+>
 	<div class="message-background">
 		<div class="progress-bar" data-copy-progress></div>
 	</div>
 	<div class="message-content">
-		<span class="text">✨️ 复制成功，转载请标注本文地址</span>
+		<span class="text">✨️ {i18n(I18nKey.copySuccessMessage)}</span>
 	</div>
 </div>
 
 <script>
+import { announceStatus } from "@/utils/live-announcer";
+
 const SHOW_DURATION = 3000;
 const RESTART_DELAY = 10;
 const INIT_FLAG = "__fireflyCopyMessageInitialized";
@@ -40,14 +53,26 @@ function initCopyMessage() {
 		}
 
 		container.classList.remove("show");
+		container.setAttribute("aria-hidden", "true");
+		container.inert = true;
 		progressBar?.classList.remove("active");
+
+		const announcement =
+			container.dataset.copyAnnouncement || container.textContent?.trim() || "";
+		if (announcement) {
+			announceStatus(announcement);
+		}
 
 		showTimeout = setTimeout(() => {
 			showTimeout = null;
+			container.removeAttribute("aria-hidden");
+			container.inert = false;
 			container.classList.add("show");
 			progressBar?.classList.add("active");
 			hideTimeout = setTimeout(() => {
 				container.classList.remove("show");
+				container.setAttribute("aria-hidden", "true");
+				container.inert = true;
 				progressBar?.classList.remove("active");
 				hideTimeout = null;
 			}, SHOW_DURATION);

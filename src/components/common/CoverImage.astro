@@ -13,11 +13,10 @@ import {
 import { getLqipProps } from "@/utils/lqip-utils";
 import { url } from "@/utils/url-utils";
 
-interface Props {
+interface BaseProps {
 	id?: string;
 	src: string;
 	class?: string;
-	alt?: string;
 	position?: string;
 	basePath?: string;
 	preview?: boolean;
@@ -27,10 +26,15 @@ interface Props {
 	apiUrls?: string[];
 }
 
+type Props =
+	| (BaseProps & { alt: string; decorative?: false })
+	| (BaseProps & { alt?: ""; decorative: true });
+
 const {
 	id,
 	src,
 	alt,
+	decorative = false,
 	position = "center",
 	basePath = "/",
 	preview = false,
@@ -39,6 +43,8 @@ const {
 	loading = "lazy",
 	apiUrls = [],
 } = Astro.props;
+
+const resolvedAlt = decorative ? "" : (alt ?? "");
 
 const configQuality = getImageQuality();
 const fallbackFormat = getFallbackFormat();
@@ -194,7 +200,7 @@ const remoteReferrerPolicy =
 	{isLocal && img && (
 		<Picture
 			src={img}
-			alt={alt || ""}
+			alt={resolvedAlt}
 			class={imageClass}
 			style={imageStyle}
 			loading={loading}
@@ -211,7 +217,7 @@ const remoteReferrerPolicy =
 	{!isLocal && (
 		<img
 			src={isPublic ? url(src) : src}
-			alt={alt || ""}
+			alt={resolvedAlt}
 			class={imageClass}
 			style={imageStyle}
 			loading={loading}

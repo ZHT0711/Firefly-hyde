@@ -485,6 +485,27 @@ enum I18nKey {
 	videoPrev = "videoPrev",
 	videoNext = "videoNext",
 	videoLoadError = "videoLoadError",
+
+	// 无障碍交互标签与状态
+	musicShuffle = "musicShuffle",
+	musicRepeatAll = "musicRepeatAll",
+	musicRepeatOne = "musicRepeatOne",
+	musicRepeatOff = "musicRepeatOff",
+	musicSearchPlaceholder = "musicSearchPlaceholder",
+	musicMute = "musicMute",
+	musicUnmute = "musicUnmute",
+	musicMiniPlayer = "musicMiniPlayer",
+	musicLoadMore = "musicLoadMore",
+	scrollToContent = "scrollToContent",
+	searchResultsCount = "searchResultsCount",
+	lightboxOpenImage = "lightboxOpenImage",
+	copySuccessMessage = "copySuccessMessage",
+	paginationNav = "paginationNav",
+	carouselRegion = "carouselRegion",
+	carouselPause = "carouselPause",
+	carouselPlay = "carouselPlay",
+	carouselPrev = "carouselPrev",
+	carouselNext = "carouselNext",
 }
 
 export default I18nKey;

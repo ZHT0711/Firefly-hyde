@@ -5,6 +5,7 @@ import { navigateToPage } from "@utils/navigation-utils";
 import { onMount } from "svelte";
 import Icon from "@/components/common/Icon.svelte";
 import type { SearchResult } from "@/global";
+import { announceStatus } from "@/utils/live-announcer";
 import {
 	closePanel,
 	initFloatingPanelAccessibility,
@@ -93,6 +94,16 @@ const search = async (keyword: string, isDesktop: boolean): Promise<void> => {
 
 			result = searchResults;
 			setPanelVisibility(true, isDesktop);
+			if (searchResults.length > 0) {
+				announceStatus(
+					i18n(I18nKey.searchResultsCount).replace(
+						"{count}",
+						String(searchResults.length),
+					),
+				);
+			} else {
+				announceStatus(i18n(I18nKey.searchNoResults));
+			}
 		} catch (error) {
 			console.error("Search error:", error);
 			result = [];
@@ -148,7 +159,7 @@ $: if (initialized && (keywordMobile || keywordMobile === "")) {
 ">
     <Icon icon="material-symbols:search"
           class="absolute text-[1.25rem] pointer-events-none ml-3 transition my-auto text-black/30 dark:text-white/30"></Icon>
-    <input placeholder="{i18n(I18nKey.search)}" bind:value={keywordDesktop}
+    <input placeholder="{i18n(I18nKey.search)}" aria-label={i18n(I18nKey.search)} bind:value={keywordDesktop}
            on:focus={() => search(keywordDesktop, true)}
            class="transition-all pl-10 text-sm bg-transparent outline-0
          h-full w-40 active:w-60 focus:w-60 text-black/50 dark:text-white/50"
@@ -172,7 +183,7 @@ top-20 left-4 md:left-[unset] right-4 shadow-2xl rounded-2xl p-2">
   ">
         <Icon icon="material-symbols:search"
               class="absolute text-[1.25rem] pointer-events-none ml-3 transition my-auto text-black/30 dark:text-white/30"></Icon>
-        <input placeholder={i18n(I18nKey.search)} bind:value={keywordMobile}
+        <input placeholder={i18n(I18nKey.search)} aria-label={i18n(I18nKey.search)} bind:value={keywordMobile}
                class="pl-10 absolute inset-0 text-sm bg-transparent outline-0
                focus:w-60 text-black/50 dark:text-white/50"
         >

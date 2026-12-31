@@ -1,14 +1,18 @@
 ---
 import { Icon } from "astro-icon/components";
+import I18nKey from "@/i18n/i18nKey";
+import { i18n } from "@/i18n/translation";
 ---
 
-<div
+<button
+  type="button"
   id="scroll-down-indicator"
   class="scroll-down-indicator"
-  onclick="document.getElementById('main-grid')?.scrollIntoView({ behavior: 'smooth' })"
+  aria-label={i18n(I18nKey.scrollToContent)}
+  onclick="document.getElementById('main-grid')?.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' })"
 >
-  <Icon is:inline name="material-symbols:keyboard-arrow-down-rounded" class="scroll-down-icon" />
-</div>
+  <Icon is:inline name="material-symbols:keyboard-arrow-down-rounded" class="scroll-down-icon" aria-hidden="true" />
+</button>
 
 <script is:inline>
   (function () {

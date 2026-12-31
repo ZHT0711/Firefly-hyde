@@ -4,6 +4,7 @@ import { i18n } from "@i18n/translation";
 import { onMount } from "svelte";
 import Icon from "@/components/common/Icon.svelte";
 import type { SearchResult } from "@/global";
+import { announceStatus } from "@/utils/live-announcer";
 import { ensurePagefind } from "@/utils/pagefind-loader";
 import {
 	createRequestGate,
@@ -56,6 +57,7 @@ async function search() {
 	pageError = false;
 	isSearching = Boolean(query);
 	if (!query) return;
+	announceStatus(i18n(I18nKey.searchLoading));
 	const controller = new AbortController();
 	batch = controller;
 	try {
@@ -75,12 +77,33 @@ async function search() {
 			remaining = response.results;
 			nextOffset = page.length;
 			results = page;
+			const totalCount = remaining.length;
+			if (totalCount > 0) {
+				announceStatus(
+					i18n(I18nKey.searchResultsCount).replace(
+						"{count}",
+						String(totalCount),
+					),
+				);
+			} else {
+				announceStatus(i18n(I18nKey.searchNoResults));
+			}
 		} else {
 			results = fakeResult.filter(
 				(item) =>
 					item.excerpt.toLowerCase().includes(query.toLowerCase()) ||
 					item.meta.title.toLowerCase().includes(query.toLowerCase()),
 			);
+			if (results.length > 0) {
+				announceStatus(
+					i18n(I18nKey.searchResultsCount).replace(
+						"{count}",
+						String(results.length),
+					),
+				);
+			} else {
+				announceStatus(i18n(I18nKey.searchNoResults));
+			}
 		}
 	} catch (error) {
 		if (requests.isCurrent(request)) {
@@ -176,6 +199,7 @@ function handleInput() {
                 type="text"
                 class="block w-full p-4 pl-10 text-sm bg-transparent border border-black/10 dark:border-white/10 rounded-lg focus:ring-2 focus:ring-(--primary) focus:border-(--primary) hover:border-black/20 dark:hover:border-white/20 text-75 placeholder:opacity-50 transition-colors outline-hidden"
                 placeholder={i18n(I18nKey.search)}
+                aria-label={i18n(I18nKey.search)}
                 bind:value={keyword}
                 on:input={handleInput}
             >
