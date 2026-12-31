@@ -255,7 +255,39 @@ const notebookList = Object.keys(externalNotebooksConfig.notebookGists).sort();
       var allEntries = [];
 
       function $(id) { return document.getElementById(id); }
-      function esc(t) { var d = document.createElement("div"); d.textContent = t; return d.innerHTML; }
+      function esc(t) {
+        return String(t == null ? "" : t)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#39;");
+      }
+      function sanitizeUrl(raw) {
+        if (!raw || typeof raw !== "string") return "";
+        var trimmed = raw.trim();
+        if (!trimmed) return "";
+        if (trimmed.indexOf("/") === 0 && trimmed.indexOf("//") !== 0) {
+          return trimmed;
+        }
+        try {
+          var parsed = new URL(trimmed, window.location.origin);
+          if (parsed.protocol === "http:" || parsed.protocol === "https:") {
+            return parsed.href;
+          }
+        } catch (_e) {
+          return "";
+        }
+        return "";
+      }
+      function decodeEscapedUrl(u) {
+        return String(u == null ? "" : u)
+          .replace(/&amp;/g, "&")
+          .replace(/&quot;/g, '"')
+          .replace(/&#39;/g, "'")
+          .replace(/&lt;/g, "<")
+          .replace(/&gt;/g, ">");
+      }
       function toast(msg, type) {
         var el = $("toast");
         el.setAttribute("role", type === "err" ? "alert" : "status");
@@ -366,21 +398,59 @@ const notebookList = Object.keys(externalNotebooksConfig.notebookGists).sort();
           return;
         }
 
-        list.innerHTML = "";
+        list.replaceChildren();
         filtered.forEach(function(e) {
-          var d = document.createElement("div"); d.className = "entry-row";
+          var d = document.createElement("div");
+          d.className = "entry-row";
           var date = e.date || (e.createdAt ? new Date(e.createdAt).toISOString().split("T")[0] : "");
           var preview = (e.content || "").replace(/[#*`>\-\[\]!]/g, "").replace(/\n/g, " ").slice(0, 80);
-          d.innerHTML =
-            '<div class="entry-info">' +
-            '<div class="entry-title">' + esc(e.title || "无标题") + '</div>' +
-            '<div class="entry-meta"><span>' + date + '</span></div>' +
-            (preview ? '<div class="entry-preview">' + esc(preview) + '</div>' : "") +
-            '</div>' +
-            '<div class="entry-actions">' +
-            '<button type="button" class="btn btn-sm" onclick="editEntry(\'' + e.id + '\')">编辑</button>' +
-            '<button type="button" class="btn btn-danger-sm" onclick="deleteEntry(\'' + e.id + '\')">删除</button>' +
-            '</div>';
+
+          var info = document.createElement("div");
+          info.className = "entry-info";
+
+          var titleEl = document.createElement("div");
+          titleEl.className = "entry-title";
+          titleEl.textContent = e.title || "无标题";
+          info.appendChild(titleEl);
+
+          var metaEl = document.createElement("div");
+          metaEl.className = "entry-meta";
+          var dateSpan = document.createElement("span");
+          dateSpan.textContent = date;
+          metaEl.appendChild(dateSpan);
+          info.appendChild(metaEl);
+
+          if (preview) {
+            var previewEl = document.createElement("div");
+            previewEl.className = "entry-preview";
+            previewEl.textContent = preview;
+            info.appendChild(previewEl);
+          }
+
+          d.appendChild(info);
+
+          var actions = document.createElement("div");
+          actions.className = "entry-actions";
+
+          var editBtn = document.createElement("button");
+          editBtn.type = "button";
+          editBtn.className = "btn btn-sm";
+          editBtn.textContent = "编辑";
+          editBtn.addEventListener("click", function() {
+            editEntry(e.id);
+          });
+          actions.appendChild(editBtn);
+
+          var delBtn = document.createElement("button");
+          delBtn.type = "button";
+          delBtn.className = "btn btn-danger-sm";
+          delBtn.textContent = "删除";
+          delBtn.addEventListener("click", function() {
+            deleteEntry(e.id);
+          });
+          actions.appendChild(delBtn);
+
+          d.appendChild(actions);
           list.appendChild(d);
         });
       }
@@ -428,34 +498,50 @@ const notebookList = Object.keys(externalNotebooksConfig.notebookGists).sort();
 
       function renderMarkdown(md) {
         if (!md) return "";
-        var html = md;
-        html = html.replace(/```(\w*)\n([\s\S]*?)```/g, function(m, l, c) { return '<pre><code>' + esc(c) + '</code></pre>'; });
-        html = html.replace(/`([^`]+)`/g, '<code>$1</code>');
-        html = html.replace(/^### (.+)$/gm, '<h3>$1</h3>');
-        html = html.replace(/^## (.+)$/gm, '<h2>$1</h2>');
-        html = html.replace(/^# (.+)$/gm, '<h1>$1</h1>');
-        html = html.replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
-        html = html.replace(/\*(.+?)\*/g, '<em>$1</em>');
-        html = html.replace(/!\[([^\]]*)\]\(([^)]+)\)/g, '<img src="$2" alt="$1">');
-        html = html.replace(/\[([^\]]+)\]\(([^)]+)\)/g, '<a href="$2" target="_blank" rel="noopener noreferrer">$1</a>');
-        html = html.replace(/^> (.+)$/gm, '<blockquote>$1</blockquote>');
-        html = html.replace(/^- (.+)$/gm, '<li>$1</li>');
-        html = html.replace(/(<li>.*<\/li>\n?)+/g, '<ul>$&</ul>');
-        html = html.replace(/^---$/gm, '<hr>');
-        html = html.replace(/\n\n/g, '</p><p>');
-        html = html.replace(/\n/g, '<br>');
-        html = '<p>' + html + '</p>';
-        html = html.replace(/<p>\s*<\/p>/g, '');
-        html = html.replace(/<p>\s*(<h[1-6]>)/g, '$1');
-        html = html.replace(/(<\/h[1-6]>)\s*<\/p>/g, '$1');
-        html = html.replace(/<p>\s*(<pre>)/g, '$1');
-        html = html.replace(/(<\/pre>)\s*<\/p>/g, '$1');
-        html = html.replace(/<p>\s*(<ul>)/g, '$1');
-        html = html.replace(/(<\/ul>)\s*<\/p>/g, '$1');
-        html = html.replace(/<p>\s*(<blockquote>)/g, '$1');
-        html = html.replace(/(<\/blockquote>)\s*<\/p>/g, '$1');
-        html = html.replace(/<p>\s*(<hr>)/g, '$1');
-        html = html.replace(/(<hr>)\s*<\/p>/g, '$1');
+        var codeBlocks = [];
+        var html = String(md).replace(/```(\w*)\n([\s\S]*?)```/g, function(_m, _l, c) {
+          var token = "@@CODEBLOCK" + codeBlocks.length + "@@";
+          codeBlocks.push("<pre><code>" + esc(c) + "</code></pre>");
+          return token;
+        });
+        html = esc(html);
+        html = html.replace(/`([^`]+)`/g, "<code>$1</code>");
+        html = html.replace(/^### (.+)$/gm, "<h3>$1</h3>");
+        html = html.replace(/^## (.+)$/gm, "<h2>$1</h2>");
+        html = html.replace(/^# (.+)$/gm, "<h1>$1</h1>");
+        html = html.replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>");
+        html = html.replace(/\*(.+?)\*/g, "<em>$1</em>");
+        html = html.replace(/!\[([^\]]*)\]\(([^)]+)\)/g, function(_m, alt, rawUrl) {
+          var safeUrl = sanitizeUrl(decodeEscapedUrl(rawUrl));
+          if (!safeUrl) return alt;
+          return '<img src="' + esc(safeUrl) + '" alt="' + alt + '">';
+        });
+        html = html.replace(/\[([^\]]+)\]\(([^)]+)\)/g, function(_m, label, rawUrl) {
+          var safeUrl = sanitizeUrl(decodeEscapedUrl(rawUrl));
+          if (!safeUrl) return label;
+          return '<a href="' + esc(safeUrl) + '" target="_blank" rel="noopener noreferrer">' + label + "</a>";
+        });
+        html = html.replace(/^&gt; (.+)$/gm, "<blockquote>$1</blockquote>");
+        html = html.replace(/^- (.+)$/gm, "<li>$1</li>");
+        html = html.replace(/(<li>.*<\/li>\n?)+/g, "<ul>$&</ul>");
+        html = html.replace(/^---$/gm, "<hr>");
+        html = html.replace(/\n\n/g, "</p><p>");
+        html = html.replace(/\n/g, "<br>");
+        html = "<p>" + html + "</p>";
+        html = html.replace(/@@CODEBLOCK(\d+)@@/g, function(_m, idx) {
+          return codeBlocks[Number(idx)] || "";
+        });
+        html = html.replace(/<p>\s*<\/p>/g, "");
+        html = html.replace(/<p>\s*(<h[1-6]>)/g, "$1");
+        html = html.replace(/(<\/h[1-6]>)\s*<\/p>/g, "$1");
+        html = html.replace(/<p>\s*(<pre>)/g, "$1");
+        html = html.replace(/(<\/pre>)\s*<\/p>/g, "$1");
+        html = html.replace(/<p>\s*(<ul>)/g, "$1");
+        html = html.replace(/(<\/ul>)\s*<\/p>/g, "$1");
+        html = html.replace(/<p>\s*(<blockquote>)/g, "$1");
+        html = html.replace(/(<\/blockquote>)\s*<\/p>/g, "$1");
+        html = html.replace(/<p>\s*(<hr>)/g, "$1");
+        html = html.replace(/(<hr>)\s*<\/p>/g, "$1");
         return html;
       }
 
