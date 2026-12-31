@@ -4,12 +4,14 @@ import {
 	ADMIN_AUTH_KEY,
 	createGistJsonArray,
 	createTokenController,
+	decodeEscapedUrl,
 	doLogout,
 	esc,
 	fetchGistJsonArray,
 	GITHUB_API_BASE,
 	patchGistJsonArray,
 	requireAdminAuth,
+	sanitizeUrl,
 	TOKEN_STORAGE_KEY,
 } from "../src/utils/admin-gist-client";
 
@@ -65,10 +67,31 @@ function createMockElement(id: string): {
 	};
 }
 
-test("esc escapes HTML special characters", () => {
+test("esc escapes HTML special characters including quotes", () => {
 	assert.equal(
-		esc('<script>alert("a & b")</script>'),
-		'&lt;script&gt;alert("a &amp; b")&lt;/script&gt;',
+		esc(`<script>alert("a & 'b'")</script>`),
+		"&lt;script&gt;alert(&quot;a &amp; &#39;b&#39;&quot;)&lt;/script&gt;",
+	);
+});
+
+test("sanitizeUrl allows safe http/https and relative paths while rejecting dangerous schemes", () => {
+	assert.equal(
+		sanitizeUrl("https://example.com/img.png"),
+		"https://example.com/img.png",
+	);
+	assert.equal(
+		sanitizeUrl("/Firefly-hyde/favicon.svg"),
+		"/Firefly-hyde/favicon.svg",
+	);
+	assert.equal(sanitizeUrl("javascript:alert(1)"), "");
+	assert.equal(sanitizeUrl("data:image/svg+xml,<svg/>"), "");
+	assert.equal(sanitizeUrl(""), "");
+});
+
+test("decodeEscapedUrl restores HTML-escaped URL entities", () => {
+	assert.equal(
+		decodeEscapedUrl("https://example.com/docs?a=1&amp;b=2"),
+		"https://example.com/docs?a=1&b=2",
 	);
 });
 

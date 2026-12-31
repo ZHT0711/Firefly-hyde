@@ -183,11 +183,11 @@ if (!externalMomentsConfig.enable) {
       $,
       bindAdminShellControls,
       createTokenController,
-      esc,
       fetchGistJsonArray,
       GITHUB_API_BASE,
       patchGistJsonArray,
       requireAdminAuth,
+      sanitizeUrl,
       toast,
     } from "@/utils/admin-gist-client";
 
@@ -256,13 +256,18 @@ if (!externalMomentsConfig.enable) {
       const imgs = getImages();
       const container = $("img-preview");
       if (!container) return;
-      container.innerHTML = "";
+      container.replaceChildren();
       imgs.forEach((imgUrl, index) => {
         const d = document.createElement("div");
         d.className = "img-thumb";
         const img = document.createElement("img");
-        img.src = imgUrl;
         img.alt = "";
+        const safeUrl = sanitizeUrl(imgUrl);
+        if (safeUrl) {
+          img.src = safeUrl;
+        } else {
+          img.style.opacity = "0.3";
+        }
         img.addEventListener("error", () => {
           img.style.opacity = "0.3";
         });
@@ -439,32 +444,101 @@ if (!externalMomentsConfig.enable) {
         );
         const countEl = $("list-count");
         if (countEl) countEl.textContent = `${moments.length} 条`;
-        list.innerHTML = "";
+        list.replaceChildren();
 
         moments.forEach((m) => {
           const d = document.createElement("div");
           d.className = "moment-row";
           const date = new Date(m.published);
           const ds = `${date.toLocaleDateString("zh-CN")} ${date.toLocaleTimeString("zh-CN", { hour: "2-digit", minute: "2-digit" })}`;
+          const content = m.content || "";
           const text =
-            (m.content || "").slice(0, 120) +
-            ((m.content || "").length > 120 ? "..." : "");
-          const imgs = m.images || [];
-          const imgHtml = imgs.length
-            ? `<div class="moment-images">${imgs
-                .slice(0, 4)
-                .map((u) => `<img src="${u}" alt="">`)
-                .join("")}${imgs.length > 4 ? `<span style="font-size:0.75rem;color:var(--text-3);align-self:center;">+${imgs.length - 4}</span>` : ""}</div>`
-            : "";
-          const tags = m.tags || [];
-          const tagStr = tags.length
-            ? `<span class="sep">·</span><span>#${tags.join(" #")}</span>`
-            : "";
-          const loc = m.location
-            ? `<span class="sep">·</span><span>📍 ${esc(m.location)}</span>`
-            : "";
+            content.slice(0, 120) + (content.length > 120 ? "..." : "");
+          const imgs = Array.isArray(m.images) ? m.images : [];
+          const tags = Array.isArray(m.tags) ? m.tags : [];
 
-          d.innerHTML = `<div class="moment-body"><div class="moment-text">${esc(text)}</div>${imgHtml}<div class="moment-meta"><span>${ds}</span>${tagStr}${loc}</div></div><div style="display:flex;gap:0.375rem;flex-shrink:0;"><button type="button" class="btn btn-sm" data-action="edit" data-id="${esc(m.id)}">编辑</button><button type="button" class="btn btn-danger-sm" data-action="delete" data-id="${esc(m.id)}">删除</button></div>`;
+          const body = document.createElement("div");
+          body.className = "moment-body";
+
+          const textEl = document.createElement("div");
+          textEl.className = "moment-text";
+          textEl.textContent = text;
+          body.appendChild(textEl);
+
+          if (imgs.length) {
+            const imgWrap = document.createElement("div");
+            imgWrap.className = "moment-images";
+            imgs.slice(0, 4).forEach((u) => {
+              const img = document.createElement("img");
+              img.alt = "";
+              const safeUrl = sanitizeUrl(u);
+              if (safeUrl) {
+                img.src = safeUrl;
+              }
+              imgWrap.appendChild(img);
+            });
+            if (imgs.length > 4) {
+              const more = document.createElement("span");
+              more.style.fontSize = "0.75rem";
+              more.style.color = "var(--text-3)";
+              more.style.alignSelf = "center";
+              more.textContent = `+${imgs.length - 4}`;
+              imgWrap.appendChild(more);
+            }
+            body.appendChild(imgWrap);
+          }
+
+          const meta = document.createElement("div");
+          meta.className = "moment-meta";
+          const dateSpan = document.createElement("span");
+          dateSpan.textContent = ds;
+          meta.appendChild(dateSpan);
+
+          if (tags.length) {
+            const tagSep = document.createElement("span");
+            tagSep.className = "sep";
+            tagSep.textContent = "·";
+            meta.appendChild(tagSep);
+            const tagSpan = document.createElement("span");
+            tagSpan.textContent = `#${tags.join(" #")}`;
+            meta.appendChild(tagSpan);
+          }
+
+          if (m.location) {
+            const locSep = document.createElement("span");
+            locSep.className = "sep";
+            locSep.textContent = "·";
+            meta.appendChild(locSep);
+            const locSpan = document.createElement("span");
+            locSpan.textContent = `📍 ${m.location}`;
+            meta.appendChild(locSpan);
+          }
+
+          body.appendChild(meta);
+          d.appendChild(body);
+
+          const actions = document.createElement("div");
+          actions.style.display = "flex";
+          actions.style.gap = "0.375rem";
+          actions.style.flexShrink = "0";
+
+          const editBtn = document.createElement("button");
+          editBtn.type = "button";
+          editBtn.className = "btn btn-sm";
+          editBtn.dataset.action = "edit";
+          editBtn.dataset.id = m.id;
+          editBtn.textContent = "编辑";
+          actions.appendChild(editBtn);
+
+          const delBtn = document.createElement("button");
+          delBtn.type = "button";
+          delBtn.className = "btn btn-danger-sm";
+          delBtn.dataset.action = "delete";
+          delBtn.dataset.id = m.id;
+          delBtn.textContent = "删除";
+          actions.appendChild(delBtn);
+
+          d.appendChild(actions);
           list.appendChild(d);
         });
       } catch {

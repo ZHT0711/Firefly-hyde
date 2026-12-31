@@ -57,10 +57,43 @@ export function $<T extends HTMLElement = HTMLElement>(id: string): T | null {
 }
 
 export function esc(text: string): string {
-	return String(text)
+	return String(text ?? "")
 		.replace(/&/g, "&amp;")
 		.replace(/</g, "&lt;")
-		.replace(/>/g, "&gt;");
+		.replace(/>/g, "&gt;")
+		.replace(/"/g, "&quot;")
+		.replace(/'/g, "&#39;");
+}
+
+export function sanitizeUrl(raw: string): string {
+	if (!raw || typeof raw !== "string") return "";
+	const trimmed = raw.trim();
+	if (!trimmed) return "";
+	if (trimmed.startsWith("/") && !trimmed.startsWith("//")) {
+		return trimmed;
+	}
+	try {
+		const baseOrigin =
+			typeof window !== "undefined" && window.location?.origin
+				? window.location.origin
+				: "https://localhost";
+		const parsed = new URL(trimmed, baseOrigin);
+		if (parsed.protocol === "http:" || parsed.protocol === "https:") {
+			return parsed.href;
+		}
+	} catch {
+		return "";
+	}
+	return "";
+}
+
+export function decodeEscapedUrl(url: string): string {
+	return String(url ?? "")
+		.replace(/&amp;/g, "&")
+		.replace(/&quot;/g, '"')
+		.replace(/&#39;/g, "'")
+		.replace(/&lt;/g, "<")
+		.replace(/&gt;/g, ">");
 }
 
 export function toast(msg: string, type: ToastType): void {
