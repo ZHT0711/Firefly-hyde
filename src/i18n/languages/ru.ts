@@ -503,4 +503,12 @@ export const ru: Translation = {
 	[Key.videoPrev]: "Предыдущее видео",
 	[Key.videoNext]: "Следующее видео",
 	[Key.videoLoadError]: "Не удалось загрузить видео",
+
+	// Навигация и области доступности
+	[Key.skipToContent]: "Перейти к основному содержимому",
+	[Key.primaryNavigation]: "Основная навигация",
+	[Key.categoryNavigation]: "Навигация по категориям",
+	[Key.breadcrumbNavigation]: "Навигационная цепочка",
+	[Key.scrollableTable]: "Прокручиваемая таблица",
+	[Key.scrollableMath]: "Прокручиваемая математическая формула",
 };

@@ -24,9 +24,9 @@ const topMaxCount = topTags.length > 0 ? topTags[0].count : 1;
 <MainGridLayout title={i18n(I18nKey.tags)} description={i18n(I18nKey.allTags)}>
     <!-- 页面标题 -->
     <div class="card-base px-8 py-6 mb-4">
-        <div class="text-2xl font-bold text-(--primary) mb-2">
+        <h1 class="text-2xl font-bold text-(--primary) mb-2">
             {i18n(I18nKey.tags)}
-        </div>
+        </h1>
         <p class="text-30 text-sm">
             {i18n(I18nKey.allTags)} · {tags.length} {i18n(I18nKey.tagsCount)}
         </p>
@@ -43,7 +43,7 @@ const topMaxCount = topTags.length > 0 ? topTags[0].count : 1;
                        style={`--tag-depth: ${getDepth(t.count)}`}
                     >
                         <span class="font-medium">
-                            <span class="opacity-50">#</span>{t.name.trim()}
+                            <span aria-hidden="true">#</span>{t.name.trim()}
                         </span>
                         <span class="tag-count-badge text-xs font-bold px-1.5 rounded-md
                                      min-w-[1.5rem] text-center">

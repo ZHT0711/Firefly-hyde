@@ -5,12 +5,13 @@
 
 /* ===== 主题相关变量 ===== */
 :root
-  --primary: oklch(0.70 0.14 var(--hue))
+  --primary: oklch(0.48 0.14 var(--hue))
+  --primary-fg: #ffffff
   --page-bg: oklch(0.95 0.01 var(--hue))
   --card-bg: white
   --card-bg-transparent: unquote("rgb(255 255 255 / var(--card-transparent-opacity, 0.6))")
   
-  --btn-content: oklch(0.55 0.12 var(--hue))
+  --btn-content: oklch(0.45 0.12 var(--hue))
   --btn-regular-bg: oklch(0.95 0.025 var(--hue))
   --btn-regular-bg-hover: oklch(0.9 0.05 var(--hue))
   --btn-regular-bg-active: oklch(0.85 0.08 var(--hue))
@@ -32,6 +33,15 @@
   --line-color: rgba(0, 0, 0, 0.1)
   --meta-divider: rgba(0, 0, 0, 0.2)
   --content-meta: rgba(0, 0, 0, 0.7)
+  --text-muted: var(--content-meta)
+  --badge-post-bg: #92400e
+  --badge-post-fg: #ffffff
+  --badge-moment-bg: var(--primary)
+  --badge-moment-fg: var(--primary-fg)
+  --badge-bangumi-bg: #b91c1c
+  --badge-bangumi-fg: #ffffff
+  --badge-life-bg: #047857
+  --badge-life-fg: #ffffff
   
   --inline-code-bg: var(--btn-regular-bg)
   --inline-code-color: var(--btn-content)
@@ -90,6 +100,7 @@
 /* 暗色主题变量 */
 :root.dark
   --primary: oklch(0.75 0.14 var(--hue))
+  --primary-fg: oklch(0.16 0.02 var(--hue))
   --page-bg: oklch(0.16 0.014 var(--hue))
   --card-bg: oklch(0.23 0.015 var(--hue))
   --card-bg-transparent: unquote("rgb(23 23 23 / var(--card-transparent-opacity, 0.6))")
@@ -108,7 +119,16 @@
   --line-divider: rgba(255, 255, 255, 0.08)
   --line-color: rgba(255, 255, 255, 0.1)
   --meta-divider: rgba(255, 255, 255, 0.2)
-  --content-meta: rgba(255, 255, 255, 0.6)
+  --content-meta: rgba(255, 255, 255, 0.72)
+  --text-muted: var(--content-meta)
+  --badge-post-bg: #fbbf24
+  --badge-post-fg: #1c1917
+  --badge-moment-bg: var(--primary)
+  --badge-moment-fg: var(--primary-fg)
+  --badge-bangumi-bg: #f87171
+  --badge-bangumi-fg: #1c1917
+  --badge-life-bg: #34d399
+  --badge-life-fg: #1c1917
   
   --muted: oklch(0.25 0.015 var(--hue))
   --selection-bg: oklch(0.40 0.08 var(--hue))

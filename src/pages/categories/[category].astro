@@ -99,15 +99,15 @@ const initialLayoutClass =
 <MainGridLayout title={`${decodedCategory} - ${i18n(I18nKey.categories)}`}>
     <!-- 面包屑导航 -->
     <div class="card-base px-6 py-4 mb-6">
-        <nav class="flex items-center gap-2 text-sm text-30">
-            <a href="/" class="hover:text-(--primary) transition-colors">
-                <Icon name="material-symbols:home" class="inline-block align-middle" />
+        <nav aria-label={i18n(I18nKey.breadcrumbNavigation)} class="flex items-center gap-2 text-sm text-30">
+            <a href="/" aria-label={i18n(I18nKey.home)} class="hover:text-(--primary) transition-colors">
+                <Icon name="material-symbols:home" class="inline-block align-middle" aria-hidden="true" />
             </a>
-            <span class="opacity-50">/</span>
+            <span class="opacity-50" aria-hidden="true">/</span>
             <a href={getCategoryPageUrl()} class="hover:text-(--primary) transition-colors">
                 {i18n(I18nKey.categories)}
             </a>
-            <span class="opacity-50">/</span>
+            <span class="opacity-50" aria-hidden="true">/</span>
             <span class="text-90 font-medium">{decodedCategory}</span>
         </nav>
     </div>
@@ -146,7 +146,7 @@ const initialLayoutClass =
                                      active:scale-95"
                         >
                             #{tag.name}
-                            <span class="ml-1 text-xs opacity-60">({tag.count})</span>
+                            <span class="ml-1 text-xs">({tag.count})</span>
                         </a>
                     ))}
                 </div>

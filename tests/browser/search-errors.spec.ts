@@ -27,9 +27,9 @@ test("first-page fragment failure shows an error and recovers through search ret
 	});
 	await page.goto("search/?q=first");
 	await expect(page.getByRole("alert")).toHaveText(/搜索暂时不可用/);
-	await expect(page.locator("h5")).toHaveCount(0);
+	await expect(page.locator("main#swup-container h2")).toHaveCount(0);
 	await page.getByRole("button", { name: "重试搜索" }).click();
-	await expect(page.locator("h5")).toHaveText([
+	await expect(page.locator("main#swup-container h2")).toHaveText([
 		"Recovered 0",
 		"Recovered 1",
 		"Recovered 2",
@@ -68,16 +68,16 @@ test("late pagination rejection cannot restore an error after new input", async 
 		};
 	});
 	await page.goto("search/?q=old");
-	await expect(page.locator("h5")).toHaveCount(20);
+	await expect(page.locator("main#swup-container h2")).toHaveCount(20);
 	await page.getByRole("button", { name: /查看更多结果/ }).click();
 	await page.waitForFunction(() => Boolean(window.__pending.reject));
 	await page.locator("input").fill("new");
-	await expect(page.locator("h5")).toHaveText("new0");
+	await expect(page.locator("main#swup-container h2")).toHaveText("new0");
 	await page.evaluate(async () => {
 		window.__pending.reject();
 		await new Promise((resolve) => setTimeout(resolve, 0));
 	});
 	await expect(page.getByRole("alert")).toHaveCount(0);
-	await expect(page.locator("h5")).toHaveText("new0");
+	await expect(page.locator("main#swup-container h2")).toHaveText("new0");
 	expect(errors).toEqual([]);
 });

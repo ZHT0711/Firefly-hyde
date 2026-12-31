@@ -30,9 +30,17 @@
       .anchor-icon {
         @apply mx-[0.45ch]!;
       }
+
+      &:focus-visible {
+        @apply opacity-100!;
+        outline: 2px solid var(--primary);
+        outline-offset: 2px;
+        border-radius: 0.25rem;
+      }
     }
 
-    &:hover {
+    &:hover,
+    &:focus-within {
       .anchor {
         @apply opacity-100!;
       }
@@ -123,6 +131,12 @@
     max-width: 100%;
     overflow-x: auto;
     margin: 1em 0;
+
+    &:focus-visible {
+      outline: 2px solid var(--primary);
+      outline-offset: 2px;
+      border-radius: 0.375rem;
+    }
   }
 
   .horizontal-scroll-container {
@@ -130,6 +144,12 @@
     overflow-x: auto;
     -webkit-overflow-scrolling: touch;
     overscroll-behavior-x: contain;
+
+    &:focus-visible {
+      outline: 2px solid var(--primary);
+      outline-offset: 2px;
+      border-radius: 0.375rem;
+    }
   }
 
   .image-grid {

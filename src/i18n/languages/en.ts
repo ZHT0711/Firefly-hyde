@@ -500,4 +500,12 @@ export const en: Translation = {
 	[Key.videoPrev]: "Previous video",
 	[Key.videoNext]: "Next video",
 	[Key.videoLoadError]: "Video failed to load",
+
+	// Accessibility navigation and regions
+	[Key.skipToContent]: "Skip to main content",
+	[Key.primaryNavigation]: "Primary navigation",
+	[Key.categoryNavigation]: "Category navigation",
+	[Key.breadcrumbNavigation]: "Breadcrumb",
+	[Key.scrollableTable]: "Scrollable table",
+	[Key.scrollableMath]: "Scrollable math formula",
 };

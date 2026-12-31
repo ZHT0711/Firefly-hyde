@@ -141,12 +141,12 @@ import { Icon } from "astro-icon/components";
 
         <!-- 播放进度条：当前时间 | 进度条 | 总时长 -->
         <div class="flex items-center gap-3 px-4">
-          <span id="current-time" class="w-10 text-right text-xs font-mono font-bold text-gray-500">0:00</span>
+          <span id="current-time" class="w-10 text-right text-xs font-mono font-bold text-gray-600 dark:text-gray-300">0:00</span>
           <div class="flex-1 h-1.5 bg-gray-300 dark:bg-gray-700 rounded-full relative overflow-hidden cursor-pointer shadow-inner" id="progress-container">
             <!-- 进度条填充部分：宽度由 JS 动态设置 -->
             <div id="music-progress-bar" class="absolute top-0 left-0 h-full transition-all duration-100 ease-linear" style="width: 0%; background-color: var(--primary);"></div>
           </div>
-          <span id="total-time" class="w-10 text-xs font-mono font-bold text-gray-500">0:00</span>
+          <span id="total-time" class="w-10 text-xs font-mono font-bold text-gray-600 dark:text-gray-300">0:00</span>
         </div>
 
         <!-- 歌单列表区域（左侧底部） -->
@@ -244,7 +244,7 @@ import { Icon } from "astro-icon/components";
             <div id="playlist-container" class="absolute inset-0 flex flex-col hidden">
               <!-- 搜索框（固定在顶部） -->
               <div class="shrink-0 px-4 pt-4 pb-2">
-                <div class="flex items-center gap-2 rounded-2xl border border-gray-200 dark:border-gray-700 bg-black/5 px-3 py-2.5 shadow-inner dark:bg-white/5">
+                <div class="flex items-center gap-2 rounded-2xl border border-gray-200 dark:border-gray-700 bg-black/5 px-3 py-2.5 shadow-inner dark:bg-white/5 focus-within:ring-2 focus-within:ring-(--primary) focus-within:border-(--primary)">
                   <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-gray-500 dark:text-gray-400 shrink-0">
                     <circle cx="11" cy="11" r="8"></circle>
                     <path d="m21 21-4.3-4.3"></path>
@@ -254,7 +254,7 @@ import { Icon } from "astro-icon/components";
                     type="search"
                     placeholder="搜索歌曲、歌手"
                     autocomplete="off"
-                    class="w-full bg-transparent text-sm text-gray-700 dark:text-gray-300 placeholder:text-gray-500 dark:text-gray-400 outline-none"
+                    class="w-full bg-transparent text-sm text-gray-700 dark:text-gray-300 placeholder:text-gray-500 dark:placeholder:text-gray-400 focus-visible:outline-2 focus-visible:outline-(--primary) focus-visible:outline-offset-2 rounded"
                   />
                 </div>
               </div>

@@ -488,4 +488,12 @@ export const zh_CN: Translation = {
 	[Key.videoPrev]: "上一个视频",
 	[Key.videoNext]: "下一个视频",
 	[Key.videoLoadError]: "视频加载失败",
+
+	// 无障碍导航与区域标签
+	[Key.skipToContent]: "跳到主要内容",
+	[Key.primaryNavigation]: "主导航",
+	[Key.categoryNavigation]: "分类导航",
+	[Key.breadcrumbNavigation]: "面包屑导航",
+	[Key.scrollableTable]: "可滚动表格",
+	[Key.scrollableMath]: "可滚动数学公式",
 };

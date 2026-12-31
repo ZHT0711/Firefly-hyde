@@ -1,4 +1,4 @@
-import { test, expect } from "@playwright/test";
+import { expect, test } from "@playwright/test";
 import fc from "fast-check";
 import type {} from "./globals";
 
@@ -31,7 +31,7 @@ test("real Pagefind search loads once without a HEAD probe", async ({
 	});
 	await page.goto("search/?q=线性");
 	await expect(page.locator("input")).toHaveValue("线性");
-	await expect(page.locator("h5").first()).toBeVisible();
+	await expect(page.locator("main#swup-container h2").first()).toBeVisible();
 	expect(requests).toEqual(["GET"]);
 });
 
@@ -47,7 +47,7 @@ test("failed Pagefind module imports can be retried without reloading", async ({
 	await page.goto("search/?q=线性");
 	await expect(page.getByRole("button", { name: "重试搜索" })).toBeVisible();
 	await page.getByRole("button", { name: "重试搜索" }).click();
-	await expect(page.locator("h5").first()).toBeVisible();
+	await expect(page.locator("main#swup-container h2").first()).toBeVisible();
 	expect(requests).toBe(2);
 });
 
@@ -76,12 +76,14 @@ test("generated result counts paginate completely with only visible fragments fe
 		numRuns: 5,
 	})) {
 		await page.goto(`search/?q=${count}`);
-		await expect(page.locator("h5")).toHaveCount(20);
+		await expect(page.locator("main#swup-container h2")).toHaveCount(20);
 		expect(await page.evaluate(() => window.__loads)).toBe(20);
 		for (let displayed = 20; displayed < count; ) {
 			await page.getByRole("button", { name: /查看更多结果/ }).click();
 			displayed = Math.min(displayed + 20, count);
-			await expect(page.locator("h5")).toHaveCount(displayed);
+			await expect(page.locator("main#swup-container h2")).toHaveCount(
+				displayed,
+			);
 		}
 		expect(await page.evaluate(() => window.__loads)).toBe(count);
 		await expect(
@@ -121,14 +123,14 @@ test("late responses cannot overwrite newer input or resurrect cleared results",
 	await input.fill("slow1");
 	await page.waitForFunction(() => Boolean(window.__pending.slow1));
 	await input.fill("fast");
-	await expect(page.locator("h5")).toHaveText("fast");
+	await expect(page.locator("main#swup-container h2")).toHaveText("fast");
 	await page.evaluate(() => window.__pending.slow1());
-	await expect(page.locator("h5")).toHaveText("fast");
+	await expect(page.locator("main#swup-container h2")).toHaveText("fast");
 	await input.fill("slow2");
 	await page.waitForFunction(() => Boolean(window.__pending.slow2));
 	await input.fill("   ");
 	await page.evaluate(() => window.__pending.slow2());
-	await expect(page.locator("h5")).toHaveCount(0);
+	await expect(page.locator("main#swup-container h2")).toHaveCount(0);
 	await expect(page.getByText("请输入搜索关键词。")).toBeVisible();
 });
 

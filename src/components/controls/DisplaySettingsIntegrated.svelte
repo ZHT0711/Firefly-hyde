@@ -546,7 +546,9 @@ $effect(() => {
                 before:absolute before:-left-3 before:top-1/2 before:-translate-y-1/2"
             >
                 {i18n(I18nKey.themeColor)}
-                <button aria-label="Reset to Default" class="btn-regular w-7 h-7 rounded-md  active:scale-90"
+                <button type="button" aria-label="Reset to Default" class="btn-regular w-7 h-7 rounded-md  active:scale-90"
+                        disabled={hue === defaultHue}
+                        class:invisible={hue === defaultHue}
                         class:opacity-0={hue === defaultHue} class:pointer-events-none={hue === defaultHue} onclick={resetHue}>
                     <div class="text-(--btn-content)">
                         <Icon icon="fa7-solid:arrow-rotate-left" class="text-[0.875rem]"></Icon>
@@ -575,7 +577,9 @@ $effect(() => {
                 before:absolute before:-left-3 before:top-1/2 before:-translate-y-1/2"
             >
                 {i18n(I18nKey.wallpaperMode)}
-                <button aria-label="Reset to Default" class="btn-regular w-7 h-7 rounded-md  active:scale-90"
+                <button type="button" aria-label="Reset to Default" class="btn-regular w-7 h-7 rounded-md  active:scale-90"
+                        disabled={wallpaperMode === defaultWallpaperMode}
+                        class:invisible={wallpaperMode === defaultWallpaperMode}
                         class:opacity-0={wallpaperMode === defaultWallpaperMode} class:pointer-events-none={wallpaperMode === defaultWallpaperMode} onclick={resetWallpaperMode}>
                     <div class="text-(--btn-content)">
                         <Icon icon="fa7-solid:arrow-rotate-left" class="text-[0.875rem]"></Icon>
@@ -633,7 +637,9 @@ $effect(() => {
                 before:absolute before:-left-3 before:top-1/2 before:-translate-y-1/2"
             >
                 {i18n(I18nKey.overlaySettings)}
-                <button aria-label="Reset to Default" class="btn-regular w-7 h-7 rounded-md active:scale-90"
+                <button type="button" aria-label="Reset to Default" class="btn-regular w-7 h-7 rounded-md active:scale-90"
+                        disabled={overlaySettingsIsDefault}
+                        class:invisible={overlaySettingsIsDefault}
                         class:opacity-0={overlaySettingsIsDefault} class:pointer-events-none={overlaySettingsIsDefault} onclick={resetOverlaySettings}>
                     <div class="text-(--btn-content)">
                         <Icon icon="fa7-solid:arrow-rotate-left" class="text-[0.875rem]"></Icon>
@@ -673,7 +679,9 @@ $effect(() => {
                 before:absolute before:-left-3 before:top-1/2 before:-translate-y-1/2"
             >
                 {i18n(I18nKey.wallpaperSettings)}
-                <button aria-label="Reset to Default" class="btn-regular w-7 h-7 rounded-md  active:scale-90"
+                <button type="button" aria-label="Reset to Default" class="btn-regular w-7 h-7 rounded-md  active:scale-90"
+                        disabled={bannerSettingsIsDefault}
+                        class:invisible={bannerSettingsIsDefault}
                         class:opacity-0={bannerSettingsIsDefault} class:pointer-events-none={bannerSettingsIsDefault} onclick={resetBannerSettings}>
                     <div class="text-(--btn-content)">
                         <Icon icon="fa7-solid:arrow-rotate-left" class="text-[0.875rem]"></Icon>
@@ -684,6 +692,9 @@ $effect(() => {
                 <!-- Banner Title Switch -->
                 {#if isBannerTitleSwitchable}
                 <button
+                    type="button"
+                    role="switch"
+                    aria-checked={bannerTitleEnabled}
                     class="w-full btn-regular rounded-md py-2 px-3 flex items-center gap-3 text-left active:scale-95 transition-all relative overflow-hidden"
                     class:bg-(--btn-regular-bg-hover)={bannerTitleEnabled}
                     onclick={toggleBannerTitleEnabled}
@@ -702,6 +713,9 @@ $effect(() => {
                 <!-- Banner Carousel Switch -->
                 {#if isBannerCarouselSwitchable && wallpaperMode === WALLPAPER_BANNER}
                 <button
+                    type="button"
+                    role="switch"
+                    aria-checked={bannerCarouselEnabled}
                     class="w-full btn-regular rounded-md py-2 px-3 flex items-center gap-3 text-left active:scale-95 transition-all relative overflow-hidden"
                     class:bg-(--btn-regular-bg-hover)={bannerCarouselEnabled}
                     onclick={toggleBannerCarouselEnabled}
@@ -720,6 +734,9 @@ $effect(() => {
                 <!-- Fullscreen Carousel Switch -->
                 {#if isFullscreenCarouselSwitchable && wallpaperMode === WALLPAPER_FULLSCREEN}
                 <button
+                    type="button"
+                    role="switch"
+                    aria-checked={fullscreenCarouselEnabled}
                     class="w-full btn-regular rounded-md py-2 px-3 flex items-center gap-3 text-left active:scale-95 transition-all relative overflow-hidden"
                     class:bg-(--btn-regular-bg-hover)={fullscreenCarouselEnabled}
                     onclick={toggleFullscreenCarouselEnabled}
@@ -738,6 +755,9 @@ $effect(() => {
                 <!-- Waves Animation Switch -->
                 {#if isWavesSwitchable}
                 <button
+                    type="button"
+                    role="switch"
+                    aria-checked={wavesEnabled}
                     class="w-full btn-regular rounded-md py-2 px-3 flex items-center gap-3 text-left active:scale-95 transition-all relative overflow-hidden"
                     class:bg-(--btn-regular-bg-hover)={wavesEnabled}
                     onclick={toggleWavesEnabled}
@@ -756,6 +776,9 @@ $effect(() => {
                 <!-- Gradient Transition Switch -->
                 {#if isGradientSwitchable}
                 <button
+                    type="button"
+                    role="switch"
+                    aria-checked={gradientEnabled}
                     class="w-full btn-regular rounded-md py-2 px-3 flex items-center gap-3 text-left active:scale-95 transition-all relative overflow-hidden"
                     class:bg-(--btn-regular-bg-hover)={gradientEnabled}
                     onclick={toggleGradientEnabled}
@@ -783,7 +806,9 @@ $effect(() => {
                 before:absolute before:-left-3 before:top-1/2 before:-translate-y-1/2"
             >
                 {i18n(I18nKey.effectsSettings)}
-                <button aria-label="Reset to Default" class="btn-regular w-7 h-7 rounded-md  active:scale-90"
+                <button type="button" aria-label="Reset to Default" class="btn-regular w-7 h-7 rounded-md  active:scale-90"
+                        disabled={sakuraEnabled === defaultSakuraEnabled}
+                        class:invisible={sakuraEnabled === defaultSakuraEnabled}
                         class:opacity-0={sakuraEnabled === defaultSakuraEnabled} class:pointer-events-none={sakuraEnabled === defaultSakuraEnabled} onclick={() => { sakuraEnabled = defaultSakuraEnabled; setSakuraEnabled(defaultSakuraEnabled); }}>
                     <div class="text-(--btn-content)">
                         <Icon icon="fa7-solid:arrow-rotate-left" class="text-[0.875rem]"></Icon>
@@ -792,6 +817,9 @@ $effect(() => {
             </div>
             <div class="space-y-1">
                 <button
+                    type="button"
+                    role="switch"
+                    aria-checked={sakuraEnabled}
                     class="w-full btn-regular rounded-md py-2 px-3 flex items-center gap-3 text-left active:scale-95 transition-all relative overflow-hidden"
                     class:bg-(--btn-regular-bg-hover)={sakuraEnabled}
                     onclick={toggleSakuraEnabled}
@@ -818,7 +846,9 @@ $effect(() => {
                 before:absolute before:-left-3 before:top-1/2 before:-translate-y-1/2"
             >
                 {i18n(I18nKey.postListLayout)}
-                <button aria-label="Reset to Default" class="btn-regular w-7 h-7 rounded-md  active:scale-90"
+                <button type="button" aria-label="Reset to Default" class="btn-regular w-7 h-7 rounded-md  active:scale-90"
+                        disabled={currentLayout === effectiveDefaultLayout}
+                        class:invisible={currentLayout === effectiveDefaultLayout}
                         class:opacity-0={currentLayout === effectiveDefaultLayout} class:pointer-events-none={currentLayout === effectiveDefaultLayout} onclick={resetLayout}>
                     <div class="text-(--btn-content)">
                         <Icon icon="fa7-solid:arrow-rotate-left" class="text-[0.875rem]"></Icon>
@@ -866,7 +896,9 @@ $effect(() => {
                 before:absolute before:-left-3 before:top-1/2 before:-translate-y-1/2"
             >
                 {i18n(I18nKey.postCoverImage)}
-                <button aria-label="Reset to Default" class="btn-regular w-7 h-7 rounded-md  active:scale-90"
+                <button type="button" aria-label="Reset to Default" class="btn-regular w-7 h-7 rounded-md  active:scale-90"
+                        disabled={postCoverImageEnabled === defaultPostCoverImageEnabled}
+                        class:invisible={postCoverImageEnabled === defaultPostCoverImageEnabled}
                         class:opacity-0={postCoverImageEnabled === defaultPostCoverImageEnabled} class:pointer-events-none={postCoverImageEnabled === defaultPostCoverImageEnabled} onclick={() => { postCoverImageEnabled = defaultPostCoverImageEnabled; setPostCoverImageEnabled(defaultPostCoverImageEnabled); }}>
                     <div class="text-(--btn-content)">
                         <Icon icon="fa7-solid:arrow-rotate-left" class="text-[0.875rem]"></Icon>
@@ -875,6 +907,9 @@ $effect(() => {
             </div>
             <div class="space-y-1">
                 <button
+                    type="button"
+                    role="switch"
+                    aria-checked={postCoverImageEnabled}
                     class="w-full btn-regular rounded-md py-2 px-3 flex items-center gap-3 text-left active:scale-95 transition-all relative overflow-hidden"
                     class:bg-(--btn-regular-bg-hover)={postCoverImageEnabled}
                     onclick={togglePostCoverImageEnabled}

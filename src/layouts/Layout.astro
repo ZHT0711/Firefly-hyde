@@ -28,6 +28,8 @@ import {
 	PAGE_WIDTH,
 } from "@/constants/constants";
 import { defaultFavicons } from "@/constants/icon";
+import I18nKey from "@/i18n/i18nKey";
+import { i18n } from "@/i18n/translation";
 import type { Favicon } from "@/types/config";
 import { isHomePage } from "@/utils/layout-utils";
 import { url } from "@/utils/url-utils";
@@ -562,6 +564,8 @@ const siteLang = lang.replace("_", "-");
   </head>
   <body
     class="min-h-screen"
+    data-scrollable-table-label={i18n(I18nKey.scrollableTable)}
+    data-scrollable-math-label={i18n(I18nKey.scrollableMath)}
     class:list={[
       {
         "is-home": isHomePageCheck,
@@ -573,6 +577,7 @@ const siteLang = lang.replace("_", "-");
       },
     ]}
   >
+    <a href="#swup-container" class="skip-link">{i18n(I18nKey.skipToContent)}</a>
 
     <div id="progress-bar"></div>
     <ScrollProgressBar />
@@ -795,8 +800,34 @@ function disableAnimation() {
 
   initFloatingPanelAccessibility();
 
+  function updateOverflowContainerTabindex(container: HTMLElement) {
+    const isScrollable = container.scrollWidth > container.clientWidth + 1;
+    if (isScrollable) {
+      container.setAttribute("tabindex", "0");
+    } else {
+      container.removeAttribute("tabindex");
+    }
+  }
+
+  function configureOverflowContainer(container: HTMLElement, label: string) {
+    container.setAttribute("role", "region");
+    container.setAttribute("aria-label", label);
+    updateOverflowContainerTabindex(container);
+  }
+
+  function syncOverflowContainerAccessibility() {
+    const containers = document.querySelectorAll<HTMLElement>(
+      ".katex-display-container, .horizontal-scroll-container"
+    );
+    containers.forEach((container) => {
+      updateOverflowContainerTabindex(container);
+    });
+  }
+
   function initCustomScrollbar() {
     // 只处理katex元素的滚动条，使用浏览器原生滚动条
+    const mathLabel =
+      document.body.dataset.scrollableMathLabel || "Scrollable math formula";
     const katexElements = document.querySelectorAll(
       ".katex-display:not([data-scrollbar-initialized])"
     ) as NodeListOf<HTMLElement>;
@@ -812,18 +843,25 @@ function disableAnimation() {
       container.style.cssText = `
 			overflow-x: auto;
 		`;
+      configureOverflowContainer(container, mathLabel);
 
       element.setAttribute("data-scrollbar-initialized", "true");
     });
   }
 
   function initHorizontalOverflowContainers() {
+    const defaultTableLabel =
+      document.body.dataset.scrollableTableLabel || "Scrollable table";
     const markdownTables = document.querySelectorAll(
       ".custom-md table:not([data-horizontal-scroll-ready])"
     ) as NodeListOf<HTMLElement>;
 
     markdownTables.forEach((table) => {
+      const captionText = table.querySelector("caption")?.textContent?.trim();
+      const tableLabel = captionText || defaultTableLabel;
+
       if (table.parentElement?.classList.contains("horizontal-scroll-container")) {
+        configureOverflowContainer(table.parentElement, tableLabel);
         table.dataset.horizontalScrollReady = "true";
         return;
       }
@@ -832,14 +870,15 @@ function disableAnimation() {
       container.className = "horizontal-scroll-container";
       table.parentNode?.insertBefore(container, table);
       container.appendChild(table);
+      configureOverflowContainer(container, tableLabel);
       table.dataset.horizontalScrollReady = "true";
     });
-
   }
 
   function initContentOverflowEnhancements() {
     initCustomScrollbar();
     initHorizontalOverflowContainers();
+    syncOverflowContainerAccessibility();
   }
 
   function scheduleContentOverflowEnhancements() {
@@ -1455,6 +1494,7 @@ function disableAnimation() {
       "--banner-height-extend",
       `${offset}px`
     );
+    syncOverflowContainerAccessibility();
   };
 
   // 页面加载完成后初始化banner和内容溢出容器

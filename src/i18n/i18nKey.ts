@@ -485,6 +485,14 @@ enum I18nKey {
 	videoPrev = "videoPrev",
 	videoNext = "videoNext",
 	videoLoadError = "videoLoadError",
+
+	// 无障碍导航与区域标签
+	skipToContent = "skipToContent",
+	primaryNavigation = "primaryNavigation",
+	categoryNavigation = "categoryNavigation",
+	breadcrumbNavigation = "breadcrumbNavigation",
+	scrollableTable = "scrollableTable",
+	scrollableMath = "scrollableMath",
 }
 
 export default I18nKey;

@@ -152,12 +152,12 @@ function handleInput() {
     <!-- Title Section -->
     <div class="mb-4">
         <div class="flex items-center gap-3 mb-3">
-            <div class="h-8 w-8 rounded-lg bg-(--primary) flex items-center justify-center text-white dark:text-black/70">
+            <div class="h-8 w-8 rounded-lg bg-(--primary) flex items-center justify-center text-(--primary-fg)">
                 <Icon icon="material-symbols:search" class="text-[1.5rem]"></Icon>
             </div>
-            <div class="text-3xl font-bold text-90">
+            <h1 class="text-3xl font-bold text-90">
                 {title}
-            </div>
+            </h1>
         </div>
         {#if description}
             <p class="text-base text-50 leading-relaxed">
@@ -200,9 +200,9 @@ function handleInput() {
                 {#each results as result}
                     <div class="card-base p-6 block rounded-(--radius-large)">
                         <a href={result.url} class="block group">
-                            <h5 class="mb-2 text-2xl font-bold tracking-tight text-90 group-hover:text-(--primary) transition-colors">
+                            <h2 class="mb-2 text-2xl font-bold tracking-tight text-90 group-hover:text-(--primary) transition-colors">
                                 {@html result.meta.title}
-                            </h5>
+                            </h2>
                             <p class="font-normal text-75">
                                 {@html result.excerpt}
                             </p>

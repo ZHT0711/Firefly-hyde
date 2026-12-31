@@ -280,19 +280,19 @@ onMount(async () => {
                      text-75 pr-8 whitespace-nowrap text-ellipsis overflow-hidden flex items-center gap-2"
 						>
 							{#if post.type === 'post'}
-								<span class="px-1.5 py-0.5 text-[10px] bg-amber-500 text-white rounded-md shrink-0 uppercase tracking-wider opacity-80 font-normal">
+								<span class="px-1.5 py-0.5 text-[10px] bg-(--badge-post-bg) text-(--badge-post-fg) rounded-md shrink-0 uppercase tracking-wider font-medium">
 									文章
 								</span>
 							{:else if post.type === 'moment'}
-								<span class="px-1.5 py-0.5 text-[10px] bg-(--primary) text-white rounded-md shrink-0 uppercase tracking-wider opacity-80 font-normal">
+								<span class="px-1.5 py-0.5 text-[10px] bg-(--badge-moment-bg) text-(--badge-moment-fg) rounded-md shrink-0 uppercase tracking-wider font-medium">
 									{i18n(I18nKey.moments) || 'Moment'}
 								</span>
 							{:else if post.type === 'bangumi'}
-								<span class="px-1.5 py-0.5 text-[10px] bg-red-500 text-white rounded-md shrink-0 uppercase tracking-wider opacity-80 font-normal">
+								<span class="px-1.5 py-0.5 text-[10px] bg-(--badge-bangumi-bg) text-(--badge-bangumi-fg) rounded-md shrink-0 uppercase tracking-wider font-medium">
 									{i18n(I18nKey.bangumi) || 'Record'}
 								</span>
 							{:else if post.type === 'life'}
-								<span class="px-1.5 py-0.5 text-[10px] bg-emerald-600 text-white rounded-md shrink-0 uppercase tracking-wider opacity-80 font-normal">
+								<span class="px-1.5 py-0.5 text-[10px] bg-(--badge-life-bg) text-(--badge-life-fg) rounded-md shrink-0 uppercase tracking-wider font-medium">
 									生活
 								</span>
 							{/if}

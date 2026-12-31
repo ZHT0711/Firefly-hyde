@@ -4,6 +4,8 @@ import Pagination from "@/components/common/Pagination.astro";
 import HomeIntro from "@/components/layout/HomeIntro.astro";
 import PostPage from "@/components/layout/PostPage.astro";
 import { siteConfig } from "@/config";
+import I18nKey from "@/i18n/i18nKey";
+import { i18n } from "@/i18n/translation";
 import MainGridLayout from "@/layouts/MainGridLayout.astro";
 import { getSortedPosts } from "@/utils/content-utils";
 export const getStaticPaths = (async ({ paginate }) => {
@@ -20,7 +22,13 @@ const len = page.data.length;
 ---
 
 <MainGridLayout>
-  {page.currentPage === 1 && <HomeIntro />}
+  {page.currentPage === 1 ? (
+    <HomeIntro />
+  ) : (
+    <h1 class="sr-only">
+      {`${siteConfig.title} - ${i18n(I18nKey.paginationPage)} ${page.currentPage}`}
+    </h1>
+  )}
   <PostPage page={page} />
   {
     page.total > page.size && (
