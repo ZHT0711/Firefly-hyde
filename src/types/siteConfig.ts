@@ -201,4 +201,19 @@ export type SiteConfig = {
 		 */
 		noReferrerDomains?: string[];
 	};
+
+	// 全局浮层与提示配置（默认全部关闭，按需开启）
+	overlays?: {
+		titleChange?: {
+			enable: boolean;
+		};
+		copyMessage?: {
+			enable: boolean;
+		};
+		welcomeToast?: {
+			enable: boolean;
+			/** 是否允许调用第三方 IP 地理位置接口，默认 false */
+			enableGeolocation?: boolean;
+		};
+	};
 };

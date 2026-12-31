@@ -6,6 +6,7 @@ import { url } from "@/utils/url-utils";
 
 <!-- Spine Web Player CSS 将在 script 中动态加载 -->{
   spineModelConfig.enable && (
+    <>
     <div
       id="spine-model-container"
       style={`
@@ -21,8 +22,6 @@ import { url } from "@/utils/url-utils";
       <div id="spine-player-container" style="width: 100%; height: 100%;" />
       <div id="spine-error" style="display: none;" />
     </div>
-  )
-}
 
 <!-- 引入消息框组件 -->
 <MessageBox />
@@ -458,3 +457,6 @@ import { url } from "@/utils/url-utils";
     scheduleInit(initSpineModel);
   }
 </script>
+    </>
+  )
+}

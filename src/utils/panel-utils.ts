@@ -13,11 +13,6 @@ export const FLOATING_PANELS: readonly FloatingPanelConfig[] = [
 	{ panelId: "theme-mode-panel", triggerId: "scheme-switch" },
 	{ panelId: "wallpaper-mode-panel", triggerId: "wallpaper-mode-switch" },
 	{
-		panelId: "search-panel",
-		triggerId: "search-switch",
-		ignoreIds: ["search-bar"],
-	},
-	{
 		panelId: "floating-toc-panel",
 		triggerId: "floating-toc-trigger",
 		ignoreIds: ["floating-toc-btn"],
@@ -56,17 +51,9 @@ function isElementVisible(el: HTMLElement | null): boolean {
 	return el.offsetParent !== null || el.getClientRects().length > 0;
 }
 
-function restoreTriggerFocus(panelId: string, trigger: HTMLElement | null) {
+function restoreTriggerFocus(_panelId: string, trigger: HTMLElement | null) {
 	if (trigger && isElementVisible(trigger)) {
 		trigger.focus();
-		return;
-	}
-	if (panelId === "search-panel") {
-		const desktopInput =
-			document.querySelector<HTMLElement>("#search-bar input");
-		if (desktopInput && isElementVisible(desktopInput)) {
-			desktopInput.focus();
-		}
 	}
 }
 

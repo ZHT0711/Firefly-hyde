@@ -1,10 +1,39 @@
 ---
 import { musicPlayerConfig } from "@/config/musicConfig";
-import { musicList } from "@/data/music";
+import { type MusicItem, musicList, playlistSongs } from "@/data/music";
+
+// 构建规范化的单份歌曲数组 + 歌单索引映射，避免 HTML 重复序列化
+const canonicalSongs: MusicItem[] = [];
+const songIndexByUrl = new Map<string, number>();
+
+const registerSong = (song: MusicItem): number => {
+	const existing = songIndexByUrl.get(song.url);
+	if (existing !== undefined) {
+		return existing;
+	}
+	const idx = canonicalSongs.length;
+	canonicalSongs.push(song);
+	songIndexByUrl.set(song.url, idx);
+	return idx;
+};
+
+for (const song of musicList) {
+	registerSong(song);
+}
+
+const playlistIndexMap: Record<string, number[]> = {};
+for (const [playlistId, tracks] of Object.entries(playlistSongs)) {
+	if (playlistId === "all" || !Array.isArray(tracks)) continue;
+	playlistIndexMap[playlistId] = tracks.map(registerSong);
+}
+
+const serializedMusicData = JSON.stringify({
+	songs: canonicalSongs,
+	playlistIndexMap,
+}).replace(/<\/script/gi, "<\\/script");
 
 // 默认播放第一首
-const initialPlaylist = JSON.stringify(musicList);
-const initialSong = musicList[0] || {};
+const initialSong = canonicalSongs[0] || {};
 const showMini = musicPlayerConfig.showMiniPlayer ?? false;
 ---
 <div transition:persist="firefly-global-audio-wrapper">
@@ -63,11 +92,35 @@ const showMini = musicPlayerConfig.showMiniPlayer ?? false;
     )}
 </div>
 
-<script define:vars={{ initialPlaylist }} is:inline>
+<script is:inline type="application/json" id="firefly-music-data" set:html={serializedMusicData} />
+
+<script is:inline>
+    function readEmbeddedMusicData() {
+        const el = document.getElementById('firefly-music-data');
+        if (!el || !el.textContent) {
+            return { songs: [], playlistIndexMap: {} };
+        }
+        try {
+            const parsed = JSON.parse(el.textContent);
+            return {
+                songs: Array.isArray(parsed.songs) ? parsed.songs : [],
+                playlistIndexMap: parsed.playlistIndexMap && typeof parsed.playlistIndexMap === 'object'
+                    ? parsed.playlistIndexMap
+                    : {},
+            };
+        } catch (e) {
+            console.warn('Failed to parse embedded music data:', e);
+            return { songs: [], playlistIndexMap: {} };
+        }
+    }
+
     class GlobalMusicPlayer {
         constructor() {
-            // First time init: assume elements are present
-            this.playlist = JSON.parse(initialPlaylist);
+            // Single JSON.parse() of canonical songs + playlist index map
+            const musicData = readEmbeddedMusicData();
+            this.allSongs = musicData.songs;
+            this.playlistIndexMap = musicData.playlistIndexMap;
+            this.playlist = this.allSongs;
             this.currentIndex = 0;
             this.isPlaying = false;
             this.isShuffle = false;
@@ -165,7 +218,7 @@ const showMini = musicPlayerConfig.showMiniPlayer ?? false;
                     this.container = null;
                     this._mainPlayerBound = false;
                 }
-                const el = document.querySelector('[data-playlist-songs]');
+                const el = document.querySelector('.music-player-widget');
                 if (el && !this.container) {
                     this.container = el;
                     this._bindMainPlayer();
@@ -309,7 +362,7 @@ const showMini = musicPlayerConfig.showMiniPlayer ?? false;
             }
 
             // Check for Main Player widget (MutationObserver also watches for this)
-            this.container = document.querySelector('[data-playlist-songs]');
+            this.container = document.querySelector('.music-player-widget');
             // If container exists but is disconnected (swup replaced it), reset binding flag
             if (this.container && !this.container.isConnected) {
                 this._mainPlayerBound = false;
@@ -392,12 +445,6 @@ const showMini = musicPlayerConfig.showMiniPlayer ?? false;
                  this.syncLyrics(this.audio ? this.audio.currentTime : 0);
             } else if(this.lrcUrl) {
                 this.loadLyrics();
-            }
-
-            // Load static per-playlist songs from build-time data
-            const playlistSongsAttr = this.container?.dataset?.playlistSongs;
-            if (playlistSongsAttr) {
-                try { this.playlistSongs = JSON.parse(playlistSongsAttr); } catch(e) {}
             }
 
             this.updatePlaylistDurations();
@@ -670,8 +717,21 @@ const showMini = musicPlayerConfig.showMiniPlayer ?? false;
 
                         this.highlightPlaylistEntry(playlistId);
 
-                        // Use build-time static playlist data (with durations)
-                        const songs = this.playlistSongs[playlistId];
+                        // Resolve playlist from canonical songs array via playlistIndexMap
+                        let songs = this.playlistSongs[playlistId];
+                        if (!songs) {
+                            if (playlistId === 'all') {
+                                songs = this.allSongs;
+                            } else {
+                                const indices = this.playlistIndexMap[playlistId];
+                                if (Array.isArray(indices)) {
+                                    songs = indices
+                                        .map((idx) => this.allSongs[idx])
+                                        .filter(Boolean);
+                                    this.playlistSongs[playlistId] = songs;
+                                }
+                            }
+                        }
                         if (songs && songs.length > 0) {
                             this.playlist = songs;
                             this.playlistCounts[playlistId] = songs.length;
@@ -873,6 +933,26 @@ const showMini = musicPlayerConfig.showMiniPlayer ?? false;
         }
 
         /**
+         * Validate media/cover URLs so only http(s) URLs (including resolved relative paths) are allowed.
+         * @param {string} rawUrl
+         * @returns {string}
+         */
+        getSafeMediaUrl(rawUrl) {
+            if (!rawUrl || typeof rawUrl !== 'string') return '';
+            const trimmed = rawUrl.trim();
+            if (!trimmed) return '';
+            try {
+                const parsed = new URL(trimmed, window.location.origin);
+                if (parsed.protocol === 'http:' || parsed.protocol === 'https:') {
+                    return parsed.href;
+                }
+            } catch (_e) {
+                return '';
+            }
+            return '';
+        }
+
+        /**
          * 渲染播放列表（支持分批渲染）
          * @param {Object} options - { append: boolean, start: number, end: number }
          *   append=false: 清空并只渲染前 BATCH_SIZE 首
@@ -889,31 +969,83 @@ const showMini = musicPlayerConfig.showMiniPlayer ?? false;
 
             if (batch.length === 0) return;
 
-            const renderItem = (song, index) => `
-                <li class="playlist-item group flex items-center gap-3 p-3 rounded-2xl hover:bg-black/5 dark:hover:bg-white/5 border border-transparent transition-all cursor-pointer ${index === this.currentIndex ? 'active border-gray-300 dark:border-gray-600 bg-black/5 dark:bg-white/5' : ''}" data-index="${index}" data-search="${(song.title || '').replace(/"/g, '&quot;')} ${(song.artist || '').replace(/"/g, '&quot;')} ${(song.duration || '').replace(/"/g, '&quot;')}">
-                    <span class="font-mono text-gray-500 dark:text-gray-400 text-sm font-bold w-6 text-center group-hover:text-gray-100 dark:text-white transition-colors">${String(index + 1).padStart(2, '0')}</span>
-                    <div class="relative w-12 h-12 rounded-lg overflow-hidden shrink-0 border border-gray-200 dark:border-gray-700/50">
-                        <img src="${song.cover || ''}" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" alt="cover" loading="lazy"/>
-                        <div class="absolute inset-0 bg-black/10 flex items-center justify-center opacity-0 group-[.active]:opacity-100 transition-opacity">
-                            <div class="w-1.5 h-4 gap-0.5 flex items-end justify-center">
-                                <div class="w-0.5 bg-white h-2 animate-pulse"></div>
-                                <div class="w-0.5 bg-white h-3 animate-pulse delay-75"></div>
-                                <div class="w-0.5 bg-white h-1 animate-pulse delay-150"></div>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="flex-1 min-w-0 flex flex-col justify-center gap-1">
-                        <h3 class="font-bold text-gray-700 dark:text-gray-300 truncate text-sm leading-none">${song.title || 'Unknown'}</h3>
-                        <p class="text-[11px] text-gray-500 dark:text-gray-400 truncate uppercase tracking-wider">${song.artist || ''}</p>
-                    </div>
-                    <div class="text-xs font-mono text-gray-500 dark:text-gray-400 font-bold playlist-duration" data-song-index="${index}">${song.duration || '--:--'}</div>
-                </li>
-            `;
+            const buildPlaylistItem = (song, index) => {
+                const li = document.createElement('li');
+                li.className = `playlist-item group flex items-center gap-3 p-3 rounded-2xl hover:bg-black/5 dark:hover:bg-white/5 border border-transparent transition-all cursor-pointer${index === this.currentIndex ? ' active border-gray-300 dark:border-gray-600 bg-black/5 dark:bg-white/5' : ''}`;
+                li.setAttribute('data-index', String(index));
+                li.setAttribute(
+                    'data-search',
+                    `${song.title || ''} ${song.artist || ''} ${song.duration || ''}`,
+                );
+
+                const indexSpan = document.createElement('span');
+                indexSpan.className = 'font-mono text-gray-500 dark:text-gray-400 text-sm font-bold w-6 text-center group-hover:text-gray-100 dark:text-white transition-colors';
+                indexSpan.textContent = String(index + 1).padStart(2, '0');
+                li.appendChild(indexSpan);
+
+                const coverWrap = document.createElement('div');
+                coverWrap.className = 'relative w-12 h-12 rounded-lg overflow-hidden shrink-0 border border-gray-200 dark:border-gray-700/50';
+
+                const img = document.createElement('img');
+                const safeCover = this.getSafeMediaUrl(song.cover);
+                if (safeCover) {
+                    img.src = safeCover;
+                }
+                img.className = 'w-full h-full object-cover group-hover:scale-110 transition-transform duration-700';
+                img.alt = 'cover';
+                img.loading = 'lazy';
+                coverWrap.appendChild(img);
+
+                const overlay = document.createElement('div');
+                overlay.className = 'absolute inset-0 bg-black/10 flex items-center justify-center opacity-0 group-[.active]:opacity-100 transition-opacity';
+                const bars = document.createElement('div');
+                bars.className = 'w-1.5 h-4 gap-0.5 flex items-end justify-center';
+                for (const barClass of [
+                    'w-0.5 bg-white h-2 animate-pulse',
+                    'w-0.5 bg-white h-3 animate-pulse delay-75',
+                    'w-0.5 bg-white h-1 animate-pulse delay-150',
+                ]) {
+                    const bar = document.createElement('div');
+                    bar.className = barClass;
+                    bars.appendChild(bar);
+                }
+                overlay.appendChild(bars);
+                coverWrap.appendChild(overlay);
+                li.appendChild(coverWrap);
+
+                const infoWrap = document.createElement('div');
+                infoWrap.className = 'flex-1 min-w-0 flex flex-col justify-center gap-1';
+
+                const titleEl = document.createElement('h3');
+                titleEl.className = 'font-bold text-gray-700 dark:text-gray-300 truncate text-sm leading-none';
+                titleEl.textContent = song.title || 'Unknown';
+                infoWrap.appendChild(titleEl);
+
+                const artistEl = document.createElement('p');
+                artistEl.className = 'text-[11px] text-gray-500 dark:text-gray-400 truncate uppercase tracking-wider';
+                artistEl.textContent = song.artist || '';
+                infoWrap.appendChild(artistEl);
+                li.appendChild(infoWrap);
+
+                const durationEl = document.createElement('div');
+                durationEl.className = 'text-xs font-mono text-gray-500 dark:text-gray-400 font-bold playlist-duration';
+                durationEl.setAttribute('data-song-index', String(index));
+                durationEl.textContent = song.duration || '--:--';
+                li.appendChild(durationEl);
+
+                return li;
+            };
+
+            const fragment = document.createDocumentFragment();
+            const baseIndex = append ? actualStart : start;
+            batch.forEach((song, i) => {
+                fragment.appendChild(buildPlaylistItem(song, baseIndex + i));
+            });
 
             if (append) {
-                playlistListEl.insertAdjacentHTML('beforeend', batch.map((song, i) => renderItem(song, actualStart + i)).join(''));
+                playlistListEl.appendChild(fragment);
             } else {
-                playlistListEl.innerHTML = batch.map((song, i) => renderItem(song, start + i)).join('');
+                playlistListEl.replaceChildren(fragment);
                 this.renderedCount = 0;
             }
 
@@ -1609,41 +1741,61 @@ const showMini = musicPlayerConfig.showMiniPlayer ?? false;
         }
 
         renderLyrics() {
+            if (!this.lyricsContainer || !this.lyricsContainer.isConnected) {
+                this.lyricsContainer = document.getElementById('lyrics-container');
+            }
             if (!this.lyricsContainer) return;
-            
-            const html = this.lyrics.map((line, index) => {
-                let lineHTML = '';
-                
+
+            const wrapper = document.createElement('div');
+            wrapper.className = 'py-[50%] flex flex-col items-center w-full space-y-2';
+            const fragment = document.createDocumentFragment();
+
+            this.lyrics.forEach((line, index) => {
+                const lineEl = document.createElement('div');
+                lineEl.className = 'lyric-line transition-all duration-300 py-2 leading-6 text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:text-gray-300 cursor-pointer text-sm font-medium tracking-wide text-center';
+                lineEl.setAttribute('data-time', String(line.time));
+                lineEl.setAttribute('data-index', String(index));
+
+                const innerEl = document.createElement('div');
+                innerEl.className = 'lyric-line-inner';
+
+                const textRow = document.createElement('div');
                 if (line.words && line.words.length > 0) {
-                     // Support word-by-word
-                     let wordHtml = line.words.map((w, wIdx) => {
-                          return `<span class="lyric-word transition-colors duration-150 inline-block" data-time="${w.time}">${w.text}</span>`;
-                     }).join('');
-                     lineHTML += `<div>${wordHtml}</div>`;
+                    // Support word-by-word
+                    line.words.forEach((w) => {
+                        const wordSpan = document.createElement('span');
+                        wordSpan.className = 'lyric-word transition-colors duration-150 inline-block';
+                        wordSpan.setAttribute('data-time', String(w.time));
+                        wordSpan.textContent = w.text;
+                        textRow.appendChild(wordSpan);
+                    });
                 } else {
-                     // Standard line
-                     lineHTML += `<div>${line.text}</div>`;
+                    // Standard line
+                    textRow.textContent = line.text;
                 }
+                innerEl.appendChild(textRow);
 
                 if (line.translation) {
-                     lineHTML += `<div class="text-xs opacity-70 mt-1">${line.translation}</div>`;
+                    const transEl = document.createElement('div');
+                    transEl.className = 'text-xs opacity-70 mt-1';
+                    transEl.textContent = line.translation;
+                    innerEl.appendChild(transEl);
                 }
 
-                return `<div class="lyric-line transition-all duration-300 py-2 leading-6 text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:text-gray-300 cursor-pointer text-sm font-medium tracking-wide text-center" data-time="${line.time}" data-index="${index}"><div class="lyric-line-inner">${lineHTML}</div></div>`;
-            }).join('');
-            
-            this.lyricsContainer.innerHTML = `<div class="py-[50%] flex flex-col items-center w-full space-y-2">${html}</div>`; 
-            
-            const lines = this.lyricsContainer.querySelectorAll('.lyric-line');
-            lines.forEach((lineElement) => {
-                lineElement.addEventListener('click', () => {
-                   const time = parseFloat(lineElement.getAttribute('data-time'));
-                   if(this.audio) {
-                       this.audio.currentTime = time;
-                       if (this.audio.paused) this.togglePlay();
-                   }
+                lineEl.appendChild(innerEl);
+                lineEl.addEventListener('click', () => {
+                    const time = parseFloat(lineEl.getAttribute('data-time'));
+                    if (this.audio) {
+                        this.audio.currentTime = time;
+                        if (this.audio.paused) this.togglePlay();
+                    }
                 });
+
+                fragment.appendChild(lineEl);
             });
+
+            wrapper.appendChild(fragment);
+            this.lyricsContainer.replaceChildren(wrapper);
         }
         
         syncLyrics(currentTime) {
@@ -1775,6 +1927,8 @@ const showMini = musicPlayerConfig.showMiniPlayer ?? false;
         newInstance.lrcUrl = oldInstance.lrcUrl;
         newInstance.audio = oldInstance.audio;
         newInstance.isMiniOpen = oldInstance.isMiniOpen;
+        newInstance.allSongs = oldInstance.allSongs;
+        newInstance.playlistIndexMap = oldInstance.playlistIndexMap;
         newInstance.playlistSongs = oldInstance.playlistSongs;
         newInstance.activePlaylistId = oldInstance.activePlaylistId;
         

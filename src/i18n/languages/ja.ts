@@ -263,6 +263,17 @@ export const ja: Translation = {
 	[Key.randomRecommend]: "ランダム",
 	[Key.noRelatedPosts]: "関連記事がありません",
 	[Key.noRandomPosts]: "ランダム記事がありません",
+	[Key.randomPostsError]: "ランダム記事の読み込みに失敗しました",
+	[Key.randomPostsRetry]: "再読み込み",
+	[Key.titleChangeHidden]: "また見に来てくださいね！",
+	[Key.titleChangeReturn]: "おかえりなさい！",
+	[Key.copyMessageText]: "コピーしました。転載時は出典を明記してください。",
+	[Key.welcomeToastGreeting]: "こんにちは、ブログへようこそ",
+	[Key.welcomeToastLocationGreeting]: "こんにちは、{address}からの訪問者さん",
+	[Key.welcomeToastSubtitle]: "ブログへようこそ",
+	[Key.welcomeToastClose]: "閉じる",
+	[Key.archiveFilterClear]: "フィルターを解除",
+	[Key.archiveFilterEmpty]: "条件に一致する記事が見つかりませんでした",
 
 	// 暗号化
 	[Key.postEncrypted]: "この記事は暗号化されています",

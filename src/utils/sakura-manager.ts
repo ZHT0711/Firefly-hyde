@@ -1,4 +1,5 @@
 import type { SakuraConfig } from "../types/config";
+import { url } from "./url-utils";
 
 // 樱花对象类
 class Sakura {
@@ -202,9 +203,11 @@ export class SakuraManager {
 	private animationId: number | null = null;
 	private img: HTMLImageElement | null = null;
 	private isRunning = false;
+	private boundHandleResize: () => void;
 
 	constructor(config: SakuraConfig) {
 		this.config = config;
+		this.boundHandleResize = this.handleResize.bind(this);
 	}
 
 	// 初始化樱花特效
@@ -215,7 +218,7 @@ export class SakuraManager {
 
 		// 创建图片对象
 		this.img = new Image();
-		this.img.src = "/sakura.png"; // 使用樱花图片
+		this.img.src = url("/assets/images/effects/sakura.png"); // 使用樱花图片
 
 		// 等待图片加载完成
 		await new Promise<void>((resolve, reject) => {
@@ -246,7 +249,7 @@ export class SakuraManager {
 		this.ctx = this.canvas.getContext("2d");
 
 		// 监听窗口大小变化
-		window.addEventListener("resize", this.handleResize.bind(this));
+		window.addEventListener("resize", this.boundHandleResize);
 	}
 
 	// 创建樱花列表
@@ -324,11 +327,13 @@ export class SakuraManager {
 		}
 
 		if (this.canvas) {
-			document.body.removeChild(this.canvas);
+			if (this.canvas.parentNode) {
+				this.canvas.parentNode.removeChild(this.canvas);
+			}
 			this.canvas = null;
 		}
 
-		window.removeEventListener("resize", this.handleResize.bind(this));
+		window.removeEventListener("resize", this.boundHandleResize);
 		this.isRunning = false;
 	}
 
@@ -363,15 +368,21 @@ export class SakuraManager {
 let globalSakuraManager: SakuraManager | null = null;
 
 // 初始化樱花特效
-export function initSakura(config: SakuraConfig): void {
+export function initSakura(config: SakuraConfig): SakuraManager {
 	if (globalSakuraManager) {
 		globalSakuraManager.updateConfig(config);
+		if (config.enable && !globalSakuraManager.getIsRunning()) {
+			void globalSakuraManager.init();
+		} else if (!config.enable && globalSakuraManager.getIsRunning()) {
+			globalSakuraManager.stop();
+		}
 	} else {
 		globalSakuraManager = new SakuraManager(config);
 		if (config.enable) {
-			globalSakuraManager.init();
+			void globalSakuraManager.init();
 		}
 	}
+	return globalSakuraManager;
 }
 
 // 切换樱花特效

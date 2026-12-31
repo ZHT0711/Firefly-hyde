@@ -253,6 +253,21 @@ enum I18nKey {
 	randomRecommend = "randomRecommend",
 	noRelatedPosts = "noRelatedPosts",
 	noRandomPosts = "noRandomPosts",
+	randomPostsError = "randomPostsError",
+	randomPostsRetry = "randomPostsRetry",
+
+	// 全局浮层提示
+	titleChangeHidden = "titleChangeHidden",
+	titleChangeReturn = "titleChangeReturn",
+	copyMessageText = "copyMessageText",
+	welcomeToastGreeting = "welcomeToastGreeting",
+	welcomeToastLocationGreeting = "welcomeToastLocationGreeting",
+	welcomeToastSubtitle = "welcomeToastSubtitle",
+	welcomeToastClose = "welcomeToastClose",
+
+	// 归档筛选
+	archiveFilterClear = "archiveFilterClear",
+	archiveFilterEmpty = "archiveFilterEmpty",
 
 	// 加密
 	postEncrypted = "postEncrypted",
