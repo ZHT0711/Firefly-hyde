@@ -14,7 +14,7 @@ const searchPageUrl = url("/search/");
 	title={`${i18n(I18nKey.search)} (/)`}
 	aria-haspopup="dialog"
 	aria-expanded="false"
-	class="btn-plain rounded-lg w-11 h-11 active:scale-90 flex items-center justify-center"
+	class="btn-plain rounded-md w-9 h-9 sm:w-10 sm:h-10 active:scale-90 flex items-center justify-center"
 	data-search-url={searchPageUrl}
 	data-i18n-search={i18n(I18nKey.search)}
 	data-i18n-loading={i18n(I18nKey.searchLoading)}
@@ -415,7 +415,7 @@ const searchPageUrl = url("/search/");
 			dialog.setAttribute("aria-modal", "true");
 			dialog.setAttribute("aria-label", labels.search);
 			dialog.className =
-				"w-full max-w-xl rounded-2xl shadow-2xl border border-black/10 dark:border-white/10 overflow-hidden flex flex-col max-h-[75vh]";
+				"w-full max-w-xl overflow-hidden flex flex-col max-h-[75vh]";
 
 			const header = document.createElement("div");
 			header.className =
@@ -439,7 +439,7 @@ const searchPageUrl = url("/search/");
 			const closeBtn = document.createElement("button");
 			closeBtn.type = "button";
 			closeBtn.className =
-				"btn-plain rounded-lg min-h-10 min-w-10 px-2.5 py-1.5 text-xs font-medium text-50 shrink-0";
+				"btn-plain rounded-sm px-2 py-1 text-xs font-medium text-50 shrink-0";
 			closeBtn.setAttribute("aria-label", labels.close);
 			closeBtn.textContent = "ESC";
 			closeBtn.addEventListener("click", () => closeModal(true));
@@ -582,8 +582,7 @@ const searchPageUrl = url("/search/");
 		align-items: flex-start;
 		justify-content: center;
 		padding: 10vh 1rem 1rem;
-		background: rgba(0, 0, 0, 0.45);
-		backdrop-filter: blur(4px);
+		background: rgba(0, 0, 0, 0.35);
 	}
 
 	#search-modal-dialog {
@@ -593,10 +592,10 @@ const searchPageUrl = url("/search/");
 		display: flex;
 		flex-direction: column;
 		overflow: hidden;
-		border-radius: 1rem;
-		background: #ffffff;
-		border: 1px solid rgba(0, 0, 0, 0.1);
-		box-shadow: 0 20px 50px rgba(0, 0, 0, 0.22);
+		border-radius: 0.25rem;
+		background: var(--card-bg, #ffffff);
+		border: 1px solid var(--line-divider, rgba(0, 0, 0, 0.1));
+		box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
 	}
 
 	@media (max-width: 640px) {
@@ -610,9 +609,9 @@ const searchPageUrl = url("/search/");
 	}
 
 	.dark #search-modal-dialog {
-		background: #1b1e24;
-		border-color: rgba(255, 255, 255, 0.12);
-		box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
+		background: var(--card-bg, #17191a);
+		border-color: var(--line-divider, rgba(255, 255, 255, 0.12));
+		box-shadow: 0 8px 28px rgba(0, 0, 0, 0.45);
 	}
 
 	#search-modal-results mark {

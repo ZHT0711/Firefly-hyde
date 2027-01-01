@@ -21,18 +21,18 @@ const randomPostsRetryText = i18n(I18nKey.randomPostsRetry);
 const skeletonRows = [0, 1, 2, 3, 4];
 ---
 
-<div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6 my-6">
   {/* 左栏：相关文章（静态） */}
-  <div class="card-base p-3 sm:p-5 md:p-6 flex flex-col">
-    <div class="flex items-center gap-2 pb-3 mb-1 border-b border-(--line-divider)">
+  <div class="card-base px-0 py-2 sm:p-4 md:p-5 flex flex-col">
+    <div class="flex items-center gap-2 pb-3 mb-2 border-b border-(--line-divider)">
       <Icon is:inline
         name="material-symbols:signpost"
         class="text-xl text-(--primary)"
       />
-      <span class="text-base font-bold text-black/75 dark:text-white/75 transition">
+      <span class="text-base font-bold text-black/80 dark:text-white/80 transition">
         {i18n(I18nKey.relatedPosts)}
       </span>
-      <span class="ml-auto text-xs px-2 py-0.5 rounded-full bg-(--btn-regular-bg) text-(--btn-content) transition">
+      <span class="ml-auto text-xs text-(--content-meta) transition">
         {i18n(I18nKey.smartRecommend)}
       </span>
     </div>
@@ -41,21 +41,21 @@ const skeletonRows = [0, 1, 2, 3, 4];
         <a
           href={getPostUrlBySlug(post.id)}
           class:list={[
-            "group flex items-center gap-3 px-3 py-3 -mx-1 rounded-lg",
+            "group flex items-center gap-3.5 px-1 sm:px-2 py-3.5 rounded-sm",
             "transition-all hover:bg-black/5 dark:hover:bg-white/5 active:scale-[0.98]",
             idx < relatedPosts.length - 1 && "border-b border-dashed border-(--line-divider)",
           ]}
         >
-          <div class="shrink-0 w-6 h-6 rounded-md bg-(--enter-btn-bg) text-(--primary) flex items-center justify-center text-sm font-bold transition">
+          <div class="shrink-0 w-6 h-6 rounded-sm bg-(--enter-btn-bg) text-(--primary) flex items-center justify-center text-xs font-bold transition">
             {idx + 1}
           </div>
           <div class="flex-1 min-w-0">
-            <div class="font-bold text-sm text-black/75 dark:text-white/75 truncate transition group-hover:text-(--primary)">
+            <div class="font-semibold text-sm text-black/80 dark:text-white/80 truncate transition group-hover:text-(--primary)">
               {post.data.title}
             </div>
-            <div class="flex items-center gap-1.5 text-xs text-(--content-meta) transition mt-0.5">
+            <div class="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-(--content-meta) transition mt-1">
               {post.data.category && (
-                <span class="shrink-0 px-1.5 py-0.5 rounded bg-black/5 dark:bg-white/10 text-(--content-meta)">
+                <span class="shrink-0 px-1.5 py-0.5 rounded-sm bg-black/5 dark:bg-white/10 text-(--content-meta)">
                   {post.data.category}
                 </span>
               )}
@@ -69,7 +69,7 @@ const skeletonRows = [0, 1, 2, 3, 4];
         </a>
       ))
     ) : (
-      <div class="flex-1 flex flex-col items-center justify-center min-h-40 text-(--content-meta) transition">
+      <div class="flex-1 flex flex-col items-center justify-center min-h-32 text-(--content-meta) transition">
         <Icon is:inline name="material-symbols:article-outline" class="text-4xl mb-3 opacity-50" />
         <span class="text-sm">{noRelatedPostsText}</span>
       </div>
@@ -77,22 +77,22 @@ const skeletonRows = [0, 1, 2, 3, 4];
   </div>
 
   {/* 右栏：随机文章（客户端 fetch 渲染） */}
-  <div class="card-base p-3 sm:p-5 md:p-6 flex flex-col">
-    <div class="flex items-center gap-2 pb-3 mb-1 border-b border-(--line-divider)">
+  <div class="card-base px-0 py-2 sm:p-4 md:p-5 flex flex-col">
+    <div class="flex items-center gap-2 pb-3 mb-2 border-b border-(--line-divider)">
       <Icon is:inline
         name="material-symbols:recommend"
         class="text-xl text-(--primary)"
       />
-      <span class="text-base font-bold text-black/75 dark:text-white/75 transition">
+      <span class="text-base font-bold text-black/80 dark:text-white/80 transition">
         {i18n(I18nKey.randomPosts)}
       </span>
-      <span class="ml-auto text-xs px-2 py-0.5 rounded-full bg-(--btn-regular-bg) text-(--btn-content) transition">
+      <span class="ml-auto text-xs text-(--content-meta) transition">
         {i18n(I18nKey.randomRecommend)}
       </span>
     </div>
     <div
       id="random-posts-list"
-      class="flex-1 min-h-[300px]"
+      class="flex-1"
       data-api-url={apiUrl}
       data-current-id={currentPostId}
       data-related-ids={relatedIds}
@@ -101,11 +101,11 @@ const skeletonRows = [0, 1, 2, 3, 4];
         {skeletonRows.map((idx) => (
           <div
             class:list={[
-              "flex items-center gap-3 px-3 py-3 -mx-1 rounded-lg animate-pulse",
+              "flex items-center gap-3.5 px-1 sm:px-2 py-3.5 rounded-sm animate-pulse",
               idx < skeletonRows.length - 1 && "border-b border-dashed border-(--line-divider)",
             ]}
           >
-            <div class="shrink-0 w-6 h-6 rounded-md bg-black/8 dark:bg-white/10" />
+            <div class="shrink-0 w-6 h-6 rounded-sm bg-black/8 dark:bg-white/10" />
             <div class="flex-1 min-w-0 space-y-1.5">
               <div class="h-4 w-3/4 rounded bg-black/8 dark:bg-white/10" />
               <div class="h-3 w-1/2 rounded bg-black/6 dark:bg-white/8" />
@@ -115,16 +115,16 @@ const skeletonRows = [0, 1, 2, 3, 4];
         ))}
       </div>
       <div id="random-posts-items" />
-      <div id="random-posts-empty" hidden class="min-h-[300px] flex flex-col items-center justify-center text-(--content-meta) transition">
+      <div id="random-posts-empty" hidden class="min-h-32 flex flex-col items-center justify-center text-(--content-meta) transition">
         <Icon is:inline name="material-symbols:article-outline" class="text-4xl mb-3 opacity-50" />
         <span class="text-sm">{noRandomPostsText}</span>
       </div>
-      <div id="random-posts-error" hidden role="alert" class="min-h-[300px] flex flex-col items-center justify-center gap-3 text-center text-(--content-meta) transition">
+      <div id="random-posts-error" hidden role="alert" class="min-h-32 flex flex-col items-center justify-center gap-3 text-center text-(--content-meta) transition">
         <span class="text-sm">{randomPostsErrorText}</span>
         <button
           type="button"
           id="random-posts-retry"
-          class="btn-plain rounded-lg min-h-11 px-4 py-2 text-sm font-medium text-(--primary)"
+          class="btn-plain rounded-sm px-4 py-2 text-sm font-medium text-(--primary)"
         >
           {randomPostsRetryText}
         </button>
@@ -227,14 +227,14 @@ const skeletonRows = [0, 1, 2, 3, 4];
         var a = document.createElement("a");
         a.href = href;
         a.className =
-          "group flex items-center gap-3 px-3 py-3 -mx-1 rounded-lg transition-all hover:bg-black/5 dark:hover:bg-white/5 active:scale-[0.98]" +
+          "group flex items-center gap-3.5 px-1 sm:px-2 py-3.5 rounded-sm transition-all hover:bg-black/5 dark:hover:bg-white/5 active:scale-[0.98]" +
           (idx < picked.length - 1
             ? " border-b border-dashed border-(--line-divider)"
             : "");
 
         var num = document.createElement("div");
         num.className =
-          "shrink-0 w-6 h-6 rounded-md bg-(--enter-btn-bg) text-(--primary) flex items-center justify-center text-sm font-bold transition";
+          "shrink-0 w-6 h-6 rounded-sm bg-(--enter-btn-bg) text-(--primary) flex items-center justify-center text-xs font-bold transition";
         num.textContent = String(idx + 1);
 
         var content = document.createElement("div");
@@ -242,17 +242,17 @@ const skeletonRows = [0, 1, 2, 3, 4];
 
         var title = document.createElement("div");
         title.className =
-          "font-bold text-sm text-black/75 dark:text-white/75 truncate transition group-hover:text-(--primary)";
+          "font-semibold text-sm text-black/80 dark:text-white/80 truncate transition group-hover:text-(--primary)";
         title.textContent = post.title;
 
         var meta = document.createElement("div");
         meta.className =
-          "flex items-center gap-1.5 text-xs text-(--content-meta) transition mt-0.5";
+          "flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-(--content-meta) transition mt-1";
 
         if (post.category) {
           var cat = document.createElement("span");
           cat.className =
-            "shrink-0 px-1.5 py-0.5 rounded bg-black/5 dark:bg-white/10 text-(--content-meta)";
+            "shrink-0 px-1.5 py-0.5 rounded-sm bg-black/5 dark:bg-white/10 text-(--content-meta)";
           cat.textContent = post.category;
           meta.appendChild(cat);
         }

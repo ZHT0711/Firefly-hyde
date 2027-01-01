@@ -75,10 +75,10 @@ let links: NavBarLink[] = navBarConfig.links
 <header id="navbar" class="z-50" style={`--navbar-glass-blur: ${navbarBlur}px;`} data-transparent-mode={navbarTransparentMode} data-enable-blur={String(navbarEnableBlur)} data-is-home={isHomePageCheck} data-full-width={navbarWidthFull}>
     <div class:list={[
         className,
-        "overflow-visible! h-18 px-3 sm:px-4"
+        "overflow-visible! h-18 px-4"
     ]}>
         <div class="navbar-inner mx-auto h-full w-full max-w-(--page-width) grid grid-cols-[minmax(0,auto)_minmax(0,1fr)_auto] items-center">
-            <a href={url('/')} class="navbar-brand btn-plain rounded-lg active:scale-95 flex items-center gap-2 min-h-11 min-w-0">
+            <a href={url('/')} class="navbar-brand btn-plain rounded-md active:scale-95 flex items-center gap-2 min-w-0 py-1.5">
                 <img
                     src={url(profileConfig.avatar || "/assets/images/avatar.png")}
                     alt=""
@@ -103,10 +103,10 @@ let links: NavBarLink[] = navBarConfig.links
                     return <DropdownMenu link={l} />;
                 })}
             </nav>
-            <div class="flex col-start-3 justify-self-end items-center gap-1">
+            <div class="flex col-start-3 justify-self-end items-center gap-1.5 sm:gap-2">
                 {navBarSearchConfig.method !== undefined && <SearchModal />}
                 <LightDarkSwitch />
-                <button aria-label="Menu" aria-expanded="false" aria-controls="nav-menu-panel" name="Nav Menu" class="btn-plain rounded-lg w-11 h-11 active:scale-90 lg:hidden!" id="nav-menu-switch">
+                <button aria-label="Menu" aria-expanded="false" aria-controls="nav-menu-panel" name="Nav Menu" class="btn-plain rounded-md w-9 h-9 sm:w-10 sm:h-10 active:scale-90 lg:hidden!" id="nav-menu-switch">
                     <Icon is:inline name="material-symbols:menu-rounded" class="text-[1.25rem]" />
                 </button>
             </div>

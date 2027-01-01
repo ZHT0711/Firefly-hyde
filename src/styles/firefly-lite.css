@@ -89,8 +89,7 @@ body {
 .navbar-brand {
   justify-self: start;
   min-width: 0;
-  min-height: 44px;
-  padding-inline: 0.375rem !important;
+  padding-inline: 0.25rem !important;
   color: var(--deep-text) !important;
   font-size: 1rem;
   font-weight: 600;
@@ -156,14 +155,14 @@ body {
 }
 
 .float-panel {
-  border-radius: 0.75rem !important;
+  border-radius: 0.25rem !important;
   border: 1px solid var(--line-divider) !important;
   background: var(--card-bg) !important;
-  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.12) !important;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06) !important;
 }
 
 :root.dark .float-panel {
-  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45) !important;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.32) !important;
 }
 
 #post-list-container {
@@ -423,6 +422,10 @@ body {
 }
 
 @media (max-width: 600px) {
+  #navbar .navbar-inner {
+    padding-inline: 0;
+  }
+
   #content-wrapper {
     padding-top: 1.25rem;
   }
@@ -432,7 +435,12 @@ body {
   }
 
   .post-card-content {
-    padding-block: 1.05rem !important;
+    padding-block: 1.2rem !important;
+    gap: 0.25rem;
+  }
+
+  .post-card-wrapper .post-meta {
+    margin: 0.55rem 0 0 !important;
   }
 
   #post-container .markdown-content {

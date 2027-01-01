@@ -23,7 +23,7 @@ const topMaxCount = topTags.length > 0 ? topTags[0].count : 1;
 
 <MainGridLayout title={i18n(I18nKey.tags)} description={i18n(I18nKey.allTags)}>
     <!-- 页面标题 -->
-    <div class="card-base px-4 sm:px-8 py-4 sm:py-6 mb-4">
+    <div class="card-base px-0 sm:px-6 py-4 sm:py-6 mb-4">
         <h1 class="text-2xl font-bold text-(--primary) mb-2">
             {i18n(I18nKey.tags)}
         </h1>
@@ -33,19 +33,19 @@ const topMaxCount = topTags.length > 0 ? topTags[0].count : 1;
     </div>
 
     <div class="flex w-full rounded-(--radius-large) overflow-hidden relative min-h-32">
-        <div class="card-base z-10 px-4 sm:px-9 py-4 sm:py-6 relative w-full">
+        <div class="card-base z-10 px-0 sm:px-6 py-4 sm:py-6 relative w-full">
             <div class="flex flex-wrap gap-2.5">
                 {tags.map((t) => (
                     <a href={getTagUrl(t.name)}
-                       class="tag-item group inline-flex items-center gap-1.5 rounded-lg
-                              min-h-9 sm:h-8 text-sm px-3 transition-all duration-200
-                              hover:scale-105 hover:shadow-md"
+                       class="tag-item group inline-flex items-center gap-1.5 rounded-sm
+                              h-8 text-sm px-3 transition-all duration-200
+                              hover:scale-105"
                        style={`--tag-depth: ${getDepth(t.count)}`}
                     >
                         <span class="font-medium">
                             <span aria-hidden="true">#</span>{t.name.trim()}
                         </span>
-                        <span class="tag-count-badge text-xs font-bold px-1.5 rounded-md
+                        <span class="tag-count-badge text-xs font-bold px-1.5 rounded-sm
                                      min-w-[1.5rem] text-center">
                             {t.count}
                         </span>
@@ -58,7 +58,7 @@ const topMaxCount = topTags.length > 0 ? topTags[0].count : 1;
     <!-- 空状态 -->
     {
         tags.length === 0 && (
-            <div class="card-base px-4 sm:px-8 py-10 sm:py-12 text-center">
+            <div class="card-base px-0 sm:px-6 py-10 sm:py-12 text-center">
                 <Icon is:inline
                     name="material-symbols:tag-off"
                     class="text-5xl text-30 mx-auto mb-4"
@@ -70,7 +70,7 @@ const topMaxCount = topTags.length > 0 ? topTags[0].count : 1;
 
     <!-- Top 10 标签排行 -->
     {topTags.length > 0 && (
-        <div class="card-base px-4 sm:px-8 py-4 sm:py-6 mt-4">
+        <div class="card-base px-0 sm:px-6 py-4 sm:py-6 mt-4">
             <h2 class="text-lg font-bold text-75 mb-4">
                 Top 10
             </h2>

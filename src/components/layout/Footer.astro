@@ -1,6 +1,6 @@
 ---
 import fs from "node:fs";
-import path from "path";
+import path from "node:path";
 import { footerConfig, profileConfig } from "@/config";
 import { url } from "@/utils/url-utils";
 
@@ -53,41 +53,43 @@ if (footerConfig.enable) {
     <div class="mb-2">
       {customFooterHtml && <div set:html={customFooterHtml} />}
     </div>
-    <div class="m-0.5 flex items-center gap-x-2 gap-y-1 justify-center flex-wrap">
+    <div class="m-0.5 flex flex-col sm:flex-row items-center gap-x-2.5 gap-y-1.5 justify-center flex-wrap leading-relaxed">
       <span>
-        &copy; <span id="copyright-year">{currentYear}</span>
+        &copy; <span id="copyright-year">{currentYear}</span>{" "}
         {profileConfig.name}. All Rights Reserved.
       </span>
-      <span aria-hidden="true">/</span>
-      <a
-        class="transition link text-(--primary) font-medium inline-flex items-center py-1 px-1"
-        target="_blank"
-        href={url("rss.xml")}>RSS</a
-      >
-      <span aria-hidden="true">/</span>
-      <a
-        class="transition link text-(--primary) font-medium inline-flex items-center py-1 px-1"
-        target="_blank"
-        href={url("sitemap-index.xml")}>Sitemap</a
-      >
-      <span aria-hidden="true">/</span>
-      <a
-        class="transition link text-(--primary) font-medium inline-flex items-center py-1 px-1"
-        target="_blank"
-        rel="noopener noreferrer"
-        href="https://icp.gov.moe/?keyword=20269711">萌ICP备案 20269711号</a
-      >
+      <span class="hidden sm:inline" aria-hidden="true">/</span>
+      <span class="inline-flex items-center gap-x-2.5 gap-y-1 flex-wrap justify-center">
+        <a
+          class="transition link text-(--primary) font-medium"
+          target="_blank"
+          href={url("rss.xml")}>RSS</a
+        >
+        <span aria-hidden="true">/</span>
+        <a
+          class="transition link text-(--primary) font-medium"
+          target="_blank"
+          href={url("sitemap-index.xml")}>Sitemap</a
+        >
+        <span aria-hidden="true">/</span>
+        <a
+          class="transition link text-(--primary) font-medium"
+          target="_blank"
+          rel="noopener noreferrer"
+          href="https://icp.gov.moe/?keyword=20269711">萌ICP备案 20269711号</a
+        >
+      </span>
     </div>
-    <div class="m-0.5 flex items-center gap-x-2 gap-y-1 justify-center flex-wrap">
+    <div class="m-0.5 flex items-center gap-x-2 gap-y-1 justify-center flex-wrap leading-relaxed">
       <span>Powered by</span>
       <a
-        class="transition link text-(--primary) font-medium inline-flex items-center py-1 px-1"
+        class="transition link text-(--primary) font-medium"
         target="_blank"
         href="https://astro.build">Astro</a
       >
       <span aria-hidden="true">&</span>
       <a
-        class="transition link text-(--primary) font-medium inline-flex items-center py-1 px-1"
+        class="transition link text-(--primary) font-medium"
         target="_blank"
         href="https://github.com/CuteLeaf/Firefly">Firefly</a
       >
