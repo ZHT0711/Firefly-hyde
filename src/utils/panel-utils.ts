@@ -9,7 +9,6 @@ export interface FloatingPanelConfig {
 export const FLOATING_PANELS: readonly FloatingPanelConfig[] = [
 	{ panelId: "display-setting", triggerId: "display-settings-switch" },
 	{ panelId: "nav-menu-panel", triggerId: "nav-menu-switch" },
-	{ panelId: "music-nav-panel", triggerId: "music-player-switch" },
 	{ panelId: "theme-mode-panel", triggerId: "scheme-switch" },
 	{ panelId: "wallpaper-mode-panel", triggerId: "wallpaper-mode-switch" },
 	{

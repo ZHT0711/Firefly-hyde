@@ -14,7 +14,6 @@ const KEY_ROUTES = [
 	"tags/",
 	"search/?q=线性",
 	"moments/",
-	"music/",
 	"rss/",
 	"posts/cpp的for循环一些事/",
 	"posts/rime-学习笔记/patch方法论/",
@@ -117,58 +116,12 @@ test("mobile nav menu, theme panel, and search modal stay inside viewport with c
 	}
 });
 
-test("music player stacks playlists cleanly and provides 44px playback touch targets on mobile", async ({
-	page,
-}) => {
-	for (const vp of [
-		{ width: 320, height: 568 },
-		{ width: 375, height: 812 },
-	]) {
-		await page.setViewportSize(vp);
-		await page.goto("music/", { waitUntil: "domcontentloaded" });
-		await expect(page.locator("#play-btn")).toBeVisible();
-
-		// Playback buttons must be at least 44x44px
-		for (const selector of [
-			"#shuffle-btn",
-			"#prev-btn",
-			"#play-btn",
-			"#next-btn",
-			"#repeat-btn",
-		]) {
-			const box = await page.locator(selector).boundingBox();
-			expect(box, `${selector} at ${vp.width}px`).not.toBeNull();
-			expect(
-				Math.round(box?.width ?? 0),
-				`${selector} width`,
-			).toBeGreaterThanOrEqual(44);
-			expect(
-				Math.round(box?.height ?? 0),
-				`${selector} height`,
-			).toBeGreaterThanOrEqual(44);
-		}
-
-		// Playlist selector should stack in a single column on narrow mobile
-		const playlistGrid = page.locator("#playlist-list-entries");
-		const gridCols = await playlistGrid.evaluate(
-			(el) =>
-				getComputedStyle(el).gridTemplateColumns.trim().split(/\s+/).length,
-		);
-		expect(gridCols).toBe(1);
-	}
-});
-
 test("desktop layout preserves full navbar and zero overflow at 1280x800", async ({
 	page,
 }) => {
 	await page.setViewportSize({ width: 1280, height: 800 });
 
-	for (const route of [
-		"./",
-		"music/",
-		"moments/",
-		"posts/cpp的for循环一些事/",
-	]) {
+	for (const route of ["./", "moments/", "posts/cpp的for循环一些事/"]) {
 		await page.goto(route, { waitUntil: "domcontentloaded" });
 		await expect(page.locator("#navbar")).toBeVisible();
 
