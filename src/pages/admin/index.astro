@@ -17,13 +17,14 @@ if (!externalMomentsConfig.enable && !externalNotebooksConfig.enable) {
   <style is:inline>
     :root {
       --bg: #f8f8f8; --card: #fff; --border: #e8e8e8; --text: #1a1a1a;
-      --text-2: #666; --text-3: #999; --primary: #8b5cf6;
-      --input-bg: #fafafa; --hover: #f3f0ff; --danger: #ef4444;
-      --success: #22c55e; --radius: 12px;
+      --text-2: #525252; --text-3: #595959; --primary: #6d28d9; --primary-fg: #ffffff;
+      --input-bg: #fafafa; --hover: #f3f0ff; --danger: #dc2626;
+      --success: #15803d; --radius: 12px;
     }
     :root.dark {
       --bg: #111; --card: #1a1a1a; --border: #2a2a2a; --text: #eee;
-      --text-2: #aaa; --text-3: #666; --input-bg: #222; --hover: #2a2040;
+      --text-2: #b8b8b8; --text-3: #a3a3a3; --primary: #7c3aed; --primary-fg: #ffffff;
+      --input-bg: #222; --hover: #2a2040;
     }
     * { margin: 0; padding: 0; box-sizing: border-box; }
     body {
@@ -66,9 +67,9 @@ if (!externalMomentsConfig.enable && !externalNotebooksConfig.enable) {
     .left-footer {
       position: relative; z-index: 2; padding: 2rem;
       display: flex; gap: 2rem;
-      font-size: 0.8125rem; color: rgba(255,255,255,0.5);
+      font-size: 0.8125rem; color: rgba(255,255,255,0.85);
     }
-    .left-footer a { color: rgba(255,255,255,0.5); text-decoration: none; transition: color 0.2s; }
+    .left-footer a { color: rgba(255,255,255,0.85); text-decoration: none; transition: color 0.2s; }
     .left-footer a:hover { color: rgba(255,255,255,0.9); }
 
     /* ===== 角色容器 ===== */
@@ -178,7 +179,7 @@ if (!externalMomentsConfig.enable && !externalNotebooksConfig.enable) {
 
     .login-submit {
       width: 100%; height: 48px; margin-top: 0.5rem;
-      background: var(--primary); color: #fff; border: none; border-radius: 10px;
+      background: var(--primary); color: var(--primary-fg); border: none; border-radius: 10px;
       font-size: 1rem; font-weight: 600; cursor: pointer;
       transition: filter 0.15s, transform 0.15s;
     }

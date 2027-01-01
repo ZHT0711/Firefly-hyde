@@ -510,4 +510,12 @@ export const ja: Translation = {
 	[Key.videoPrev]: "前の動画",
 	[Key.videoNext]: "次の動画",
 	[Key.videoLoadError]: "動画の読み込みに失敗しました",
+
+	// アクセシビリティナビゲーションと領域ラベル
+	[Key.skipToContent]: "メインコンテンツへスキップ",
+	[Key.primaryNavigation]: "メインナビゲーション",
+	[Key.categoryNavigation]: "カテゴリーナビゲーション",
+	[Key.breadcrumbNavigation]: "パンくずリスト",
+	[Key.scrollableTable]: "スクロール可能な表",
+	[Key.scrollableMath]: "スクロール可能な数式",
 };

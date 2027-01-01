@@ -9,6 +9,10 @@
       Consolas, "Liberation Mono", "Courier New", monospace;
   }
 
+  .gutter .ln {
+    color: #5c6370 !important;
+  }
+
   /* Language Badge 样式适配主题色和亮暗色 */
   /* 覆盖 expressive-code-language-badge 插件的默认样式 */
   [data-language]::before {
@@ -32,6 +36,10 @@
       background-color: var(--btn-regular-bg-active) !important;
     }
   }
+}
+
+:root.dark .expressive-code .gutter .ln {
+  color: #9ba3b4 !important;
 }
 
 /* 透明模式下的代码块样式 */

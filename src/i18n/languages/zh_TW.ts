@@ -501,4 +501,12 @@ export const zh_TW: Translation = {
 	[Key.videoPrev]: "上一個影片",
 	[Key.videoNext]: "下一個影片",
 	[Key.videoLoadError]: "影片載入失敗",
+
+	// 無障礙導航與區域標籤
+	[Key.skipToContent]: "跳到主要內容",
+	[Key.primaryNavigation]: "主導航",
+	[Key.categoryNavigation]: "分類導航",
+	[Key.breadcrumbNavigation]: "麵包屑導航",
+	[Key.scrollableTable]: "可捲動表格",
+	[Key.scrollableMath]: "可捲動數學公式",
 };

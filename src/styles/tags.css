@@ -1,14 +1,14 @@
 .tag-item {
-    /* 浅色背景 + 主题色文字 */
-    background: color-mix(in oklch, var(--primary) calc(var(--tag-depth) * 12% + 5%), transparent);
-    color: var(--primary);
+    /* 浅色背景 + 高对比度文字 */
+    background: color-mix(in oklch, var(--primary) calc(var(--tag-depth) * 8% + 4%), transparent);
+    color: var(--deep-text);
 }
 .tag-item:hover {
     /* 悬浮时加深背景 */
-    background: color-mix(in oklch, var(--primary) calc(var(--tag-depth) * 20% + 10%), transparent);
+    background: color-mix(in oklch, var(--primary) calc(var(--tag-depth) * 14% + 8%), transparent);
 }
 .tag-item .tag-count-badge {
-    /* 徽章用更深的主题色 */
-    background: color-mix(in oklch, var(--primary) calc(var(--tag-depth) * 30% + 15%), transparent);
-    color: white;
+    /* 徽章使用语义化主题色前背景对 */
+    background: var(--primary);
+    color: var(--primary-fg);
 }

@@ -18,9 +18,10 @@ const archiveUrl = url("/archive/");
 const categoriesUrl = getCategoryPageUrl();
 ---
 
-<div
+<nav
   class="card-base category-bar p-3 onload-animation"
   id="category-bar"
+  aria-label={i18n(I18nKey.categoryNavigation)}
   data-home-path={homeUrl}
   data-archive-path={archiveUrl}
   data-current-post-category={currentPostCategory || ""}
@@ -85,7 +86,7 @@ const categoriesUrl = getCategoryPageUrl();
       <Icon is:inline name="fa7-solid:chevron-right" class="text-sm" />
     </a>
   </div>
-</div>
+</nav>
 
 <style>
   .category-bar {
@@ -223,35 +224,39 @@ const categoriesUrl = getCategoryPageUrl();
     const postCategory = (bar.getAttribute("data-current-post-category") || "").trim();
 
     const pills = bar.querySelectorAll<HTMLAnchorElement>(".category-pill");
+    const markActive = (pill: HTMLAnchorElement | null) => {
+      if (!pill) return;
+      pill.setAttribute("data-active", "");
+      pill.setAttribute("aria-current", "page");
+    };
+
     pills.forEach((pill) => {
       pill.removeAttribute("data-active");
       pill.removeAttribute("data-soft-active");
+      pill.removeAttribute("aria-current");
     });
 
     if (isHome) {
-      bar.querySelector<HTMLAnchorElement>('.category-pill[data-category-name=""]')
-        ?.setAttribute("data-active", "");
+      markActive(bar.querySelector<HTMLAnchorElement>('.category-pill[data-category-name=""]'));
       return;
     }
 
     if (isCategories) {
-      bar.querySelector<HTMLAnchorElement>('.category-pill[data-category-name="__categories__"]')
-        ?.setAttribute("data-active", "");
+      markActive(bar.querySelector<HTMLAnchorElement>('.category-pill[data-category-name="__categories__"]'));
       return;
     }
 
     if (activeCategory) {
       pills.forEach((pill) => {
         if (pill.getAttribute("data-category-name") === activeCategory) {
-          pill.setAttribute("data-active", "");
+          markActive(pill);
         }
       });
       return;
     }
 
     if (isArchive && !hasTag && !hasUncategorized) {
-      bar.querySelector<HTMLAnchorElement>('.category-pill[data-category-name="__archive__"]')
-        ?.setAttribute("data-active", "");
+      markActive(bar.querySelector<HTMLAnchorElement>('.category-pill[data-category-name="__archive__"]'));
       return;
     }
 

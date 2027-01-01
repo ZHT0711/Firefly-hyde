@@ -28,19 +28,19 @@ test("pagination failures are visible and retry preserves completed pages", asyn
 		};
 	});
 	await page.goto("search/?q=retry");
-	await expect(page.locator("h5")).toHaveCount(20);
+	await expect(page.locator("main#swup-container h2")).toHaveCount(20);
 	await page.getByRole("button", { name: /查看更多结果/ }).click();
 	await expect(page.getByRole("alert")).toBeVisible();
-	await expect(page.locator("h5")).toHaveCount(20);
+	await expect(page.locator("main#swup-container h2")).toHaveCount(20);
 	await page.getByRole("button", { name: "重试加载" }).click();
-	await expect(page.locator("h5")).toHaveCount(40);
+	await expect(page.locator("main#swup-container h2")).toHaveCount(40);
 	await expect(page.getByRole("alert")).toHaveCount(0);
 	expect(
 		await page.evaluate(() => window.__fragmentCalls.slice(0, 20)),
 	).toEqual(Array(20).fill(1));
 	expect(await page.evaluate(() => window.__queryCalls)).toBe(1);
 	await page.getByRole("button", { name: /查看更多结果/ }).click();
-	await expect(page.locator("h5")).toHaveText(
+	await expect(page.locator("main#swup-container h2")).toHaveText(
 		Array.from({ length: 43 }, (_, index) => `Result ${index}`),
 	);
 });
@@ -82,7 +82,7 @@ for (const action of ["input", "unmount"] as const) {
 		});
 		if (action === "input") {
 			await page.locator("input").fill("fast");
-			await expect(page.locator("h5")).toHaveText("fast0");
+			await expect(page.locator("main#swup-container h2")).toHaveText("fast0");
 		} else {
 			await page
 				.getByRole("link", { name: "关于", exact: true })
@@ -100,6 +100,6 @@ for (const action of ["input", "unmount"] as const) {
 		});
 		expect(await page.evaluate(() => window.__loads)).toBe(4);
 		if (action === "input")
-			await expect(page.locator("h5")).toHaveText("fast0");
+			await expect(page.locator("main#swup-container h2")).toHaveText("fast0");
 	});
 }
