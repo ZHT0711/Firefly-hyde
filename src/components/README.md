@@ -1,140 +1,84 @@
 # 📦 Components 组件目录
 
-Firefly 项目中所有可复用组件的集中管理。组件按照功能和职责进行分类，提供清晰的架构和易于维护的代码组织。
+`Firefly-hyde` 的可复用 Astro / Svelte 组件按职责分目录组织，保持全局控件零 Svelte 水合与清晰的模块边界。
 
 ## 📁 目录结构
 
-### 🏗️ layout/ - 页面布局组件
+### 🏗️ `layout/` — 页面布局组件
 
-负责整体页面框架和布局结构的组件。
+- `CategoryBar.astro` — 分类快捷筛选栏
+- `ConfigCarrier.astro` — 前端配置载体
+- `DropdownMenu.astro` — 导航栏下拉菜单
+- `Footer.astro` — 页脚组件
+- `HomeIntro.astro` — 首页简介区块（FireFly_Lite）
+- `Navbar.astro` — 顶部导航栏
+- `NavMenuPanel.astro` — 移动端导航抽屉面板
+- `PostCard.astro` — 文章列表卡片
+- `PostMeta.astro` — 文章日期、字数、分类与标签元数据
+- `PostPage.astro` — 文章列表页容器
 
-- `CategoryBar.astro` - 分类栏组件
-- `ConfigCarrier.astro` - 配置载体组件
-- `DropdownMenu.astro` - 下拉菜单组件
-- `Footer.astro` - 页脚组件
-- `Navbar.astro` - 导航栏组件
-- `NavMenuPanel.astro` - 导航菜单面板
-- `PostCard.astro` - 文章卡片组件
-- `PostMeta.astro` - 文章元数据组件
-- `PostPage.astro` - 文章页面布局组件
+### 🎮 `controls/` — 导航与交互控件（零水合）
 
-### 🎮 controls/ - 导航和交互控件
+- `BackToComment.astro` — 跳转评论区按钮
+- `BackToHome.astro` — 返回首页按钮
+- `BackToTop.astro` — 返回顶部按钮
+- `FloatingControls.astro` — 右下角悬浮控件容器
+- `FloatingTOC.astro` — 浮动文章目录
+- `LightDarkSwitch.astro` — 亮色 / 暗色 / 跟随系统主题切换
+- `ScrollDownIndicator.astro` — 向下滚动提示按钮
+- `SearchModal.astro` — 顶部 Pagefind 搜索弹窗（支持 `/` 快捷键）
 
-页面导航和用户交互功能组件。
+### 🔧 `common/` — 公共基础组件
 
-**导航控件**
-- `BackToComment.astro` - 返回评论区按钮
-- `BackToHome.astro` - 返回主页按钮
-- `BackToTop.astro` - 返回顶部按钮
-- `FloatingControls.astro` - 右下角悬浮控件容器
-- `FloatingTOC.astro` - 浮动目录组件
-- `ScrollDownIndicator.astro` - 向下滚动指示器
+- `ClientPagination.svelte` — 客户端分页组件
+- `CopyMessage.astro` — 复制提示条（受 `siteConfig.overlays.copyMessage` 控制）
+- `CoverImage.astro` — 文章封面图组件
+- `DropdownItem.astro` / `DropdownPanel.astro` — 下拉面板基础组件
+- `FloatingButton.astro` — 悬浮按钮基础组件
+- `Icon.svelte` — Svelte 图标包装组件
+- `ImageWrapper.astro` — 响应式图片与 LQIP 包装组件
+- `Markdown.astro` — Markdown 排版样式包装器
+- `Pagination.astro` — 静态路由分页组件
+- `PioMessageBox.astro` — 看板娘消息框组件
 
-**交互组件**
-- `LightDarkSwitch.astro` - 主题切换组件
+### ✨ `features/` — 功能与特效组件
 
-### 🔧 common/ - 公共可复用组件
+- `BackgroundPlayer.astro` — 背景视频播放管理
+- `EncryptedContent.astro` / `EncryptedPost.astro` — 加密文章解密组件
+- `FancyboxManager.astro` — Fancybox 图片灯箱管理
+- `FontSetup.astro` — 字体加载管理（Astro Font API）
+- `KatexManager.astro` — KaTeX 数学公式加载管理
+- `Live2DWidget.astro` / `SpineModel.astro` — 看板娘组件
+- `SakuraEffect.astro` — 樱花飘落特效（按需懒加载）
+- `ScrollProgressBar.astro` — 顶部阅读进度条
+- `TitleChange.astro` — 标签页切换标题提示（受 `siteConfig.overlays.titleChange` 控制）
+- `TypewriterText.astro` — 打字机文字动画
+- 子目录：`devices/`、`diary/`、`page-header/`、`projects/`、`skills/`、`timeline/`
 
-通用的 UI 组件和工具组件，支持跨项目复用。
+### 🧩 `widget/` — 页面小部件
 
-**基础 UI 组件**
-- `DropdownItem.astro` - 下拉选项
-- `DropdownPanel.astro` - 下拉面板容器
-- `FloatingButton.astro` - 悬浮按钮基础组件
-- `Icon.svelte` - 图标组件（带加载状态和错误处理）
+- `AiSummary.astro` — AI 文章摘要卡片
+- `WelcomeToast.astro` — 访客欢迎提示（受 `siteConfig.overlays.welcomeToast` 控制）
 
-**内容和展示组件**
-- `CoverImage.astro` - 封面图组件（支持本地图片和随机图API）
-- `ImageWrapper.astro` - 图片包装器（支持本地和远程图片）
-- `Markdown.astro` - Markdown 内容样式包装器
-- `PioMessageBox.astro` - 消息框组件（Live2D/Spine 消息显示）
+### 📃 `pages/` — 页面专属组件
 
-**分页组件**
-- `ClientPagination.svelte` - 客户端分页（JavaScript 控制）
-- `Pagination.astro` - 静态路由分页（Astro 原生）
+- `AdvancedSearch.svelte` — `/search/` 独立搜索页组件
+- `ArticleBody.astro` / `ArticlePage.astro` — 文章正文与文章页布局组件
+- `anime/` — 追番页面组件
+- `bangumi/` — Bangumi 收藏页面组件（`BangumiGrid.svelte`、`BangumiSection.svelte`、`Card.svelte`、`FilterControls.svelte`、`TabNav.svelte`）
+- `gallery/` — 相册页面组件（`AlbumCard.astro`、`PhotoCard.astro`）
 
-### 🧩 widget/ - 小部件
+### 💬 `comment/` — 评论系统集成
 
-页面中使用的功能小部件。
+- `index.astro`、`Artalk.astro`、`Disqus.astro`、`Giscus.astro`、`Twikoo.astro`、`Waline.astro`
 
-- `AiSummary.astro` - AI 摘要组件
-- `WelcomeToast.astro` - 欢迎提示组件
+### 📊 `analytics/` — 数据统计集成
 
-### ✨ features/ - 全局功能特效组件
+- `GoogleAnalytics.astro`、`La51Analytics.astro`、`MicrosoftClarity.astro`、`UmamiAnalytics.astro`
 
-全局加载的功能增强和特效组件。
+### 🔧 `misc/` — 辅助工具组件
 
-**管理器（初始化和管理功能）**
-- `FancyboxManager.astro` - Fancybox 图片查看器管理
-- `FontSetup.astro` - 字体加载和管理（基于 Astro Font API）
-- `KatexManager.astro` - Katex 数学公式渲染管理
-- `MusicManager.astro` - 全局音乐播放管理器（单例，管理唯一 audio 元素和播放状态，通过 CustomEvent 同步所有 MusicPlayer 视图实例）
-
-**功能组件**
-- `EncryptedContent.astro` - 加密内容组件
-- `EncryptedPost.astro` - 加密文章组件
-- `Live2DWidget.astro` - Live2D 看板娘组件
-- `SakuraEffect.astro` - 樱花飘落特效
-- `SpineModel.astro` - Spine 看板娘组件
-- `TypewriterText.astro` - 打字机动画效果
-
-### 📃 pages/ - 页面特定组件
-
-特定页面使用的组件，不用于其他页面。
-
-- `AdvancedSearch.svelte` - 高级搜索组件
-
-**pages/bangumi/** - 番组计划页面组件
-- `BangumiGrid.svelte` - 番组网格布局组件
-- `BangumiSection.astro` - 番组分类展示组件
-- `Card.svelte` - 番组卡片组件
-- `FilterControls.svelte` - 筛选控制组件
-- `TabNav.svelte` - 标签导航组件
-
-**pages/gallery/** - 相册页面组件
-- `AlbumCard.astro` - 相册卡片组件
-- `PhotoCard.astro` - 照片卡片组件
-
-### 💬 comment/ - 评论系统组件
-
-第三方评论系统集成组件。
-
-- `index.astro` - 评论主组件
-- `Artalk.astro` - Artalk 评论集成
-- `Disqus.astro` - Disqus 评论集成
-- `Giscus.astro` - Giscus 评论集成（GitHub 讨论）
-- `Twikoo.astro` - Twikoo 评论集成
-- `Waline.astro` - Waline 评论集成
-
-### 📊 analytics/ - 数据统计组件
-
-网站分析和统计集成组件。
-
-- `GoogleAnalytics.astro` - Google Analytics
-- `La51Analytics.astro` - 51la 统计
-- `MicrosoftClarity.astro` - Microsoft Clarity
-- `UmamiAnalytics.astro` - Umami 统计
-
-### 🔧 misc/ - 杂项工具组件
-
-其他辅助和工具类组件。
-
-- `License.astro` - 许可证信息显示
-- `RecommendedPost.astro` - 推荐文章组件
-- `SharePoster.svelte` - 分享海报生成
-
----
-
-## 🗂️ 分类原则
-
-| 分类 | 用途 | 特点 |
-|------|------|------|
-| **layout/** | 页面布局和结构 | 决定整体页面框架 |
-| **controls/** | 导航和交互 | 用户交互功能 |
-| **common/** | 通用可复用组件 | 跨多个页面/组件使用 |
-| **widget/** | 侧边栏小部件 | 侧边栏特定组件 |
-| **features/** | 全局功能特效 | 全局加载的增强功能 |
-| **pages/** | 页面特定组件 | 仅在特定页面使用 |
-| **comment/** | 评论系统 | 第三方服务集成 |
-| **analytics/** | 数据统计 | 分析和统计服务 |
-| **misc/** | 工具和辅助 | 其他杂项功能 |
+- `Icon.astro` — Astro 图标包装组件
+- `License.astro` — 文章版权许可展示
+- `RecommendedPost.astro` — 随机/推荐文章组件
+- `SharePoster.svelte` — 分享海报生成组件
