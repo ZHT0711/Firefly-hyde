@@ -10,11 +10,29 @@ interface Props {
 	id: string;
 	icon: string;
 	ariaLabel?: string;
+	buttonId?: string;
+	ariaControls?: string;
+	ariaExpanded?: "true" | "false" | boolean;
 	onclick?: string;
 	class?: string;
 }
 
-const { id, icon, ariaLabel, onclick, class: className = "" } = Astro.props;
+const {
+	id,
+	icon,
+	ariaLabel,
+	buttonId,
+	ariaControls,
+	ariaExpanded,
+	onclick,
+	class: className = "",
+} = Astro.props;
+const normalizedAriaExpanded: "true" | "false" | undefined =
+	ariaExpanded === undefined
+		? undefined
+		: ariaExpanded === true || ariaExpanded === "true"
+			? "true"
+			: "false";
 ---
 
 <div
@@ -23,7 +41,11 @@ const { id, icon, ariaLabel, onclick, class: className = "" } = Astro.props;
   onclick={onclick}
 >
   <button
+    id={buttonId}
+    type="button"
     aria-label={ariaLabel}
+    aria-controls={ariaControls}
+    aria-expanded={normalizedAriaExpanded}
     class="h-full w-full rounded-2xl"
   >
     <Icon is:inline name={icon} class="mx-auto" />
@@ -39,10 +61,11 @@ const { id, icon, ariaLabel, onclick, class: className = "" } = Astro.props;
     height: 3rem;
 
     opacity: 1;
+    visibility: visible;
     cursor: pointer;
     pointer-events: auto;
     /* 默认状态（显示）：各属性平滑过渡 */
-    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.3s cubic-bezier(0.4, 0, 0.2, 1), width 0.3s cubic-bezier(0.4, 0, 0.2, 1), height 0.3s cubic-bezier(0.4, 0, 0.2, 1), background-color 0.3s cubic-bezier(0.4, 0, 0.2, 1), color 0.3s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.3s cubic-bezier(0.4, 0, 0.2, 1);
     border-radius: 1rem;
     backdrop-filter: blur(12px);
     background-color: var(--card-bg);
@@ -61,8 +84,8 @@ const { id, icon, ariaLabel, onclick, class: className = "" } = Astro.props;
         /* 隐藏状态：缩小并收起布局 */
         transform: scale(0.5);
         opacity: 0;
+        visibility: hidden;
         pointer-events: none;
-
         /* 强制收缩布局占用 */
         height: 0 !important;
         width: 0 !important;

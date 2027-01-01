@@ -82,6 +82,7 @@
 	},
 	"devDependencies": {
 		"@astrojs/ts-plugin": "^1.10.9",
+		"@axe-core/playwright": "^4.14.1",
 		"@biomejs/biome": "2.5.0",
 		"@iconify-json/entypo": "^1.2.1",
 		"@iconify-json/iconoir": "^1.2.11",

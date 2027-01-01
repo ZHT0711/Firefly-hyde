@@ -522,4 +522,12 @@ export const zh_TW: Translation = {
 	[Key.carouselPlay]: "播放輪播",
 	[Key.carouselPrev]: "上一張桌布",
 	[Key.carouselNext]: "下一張桌布",
+
+	// 無障礙導航與區域標籤
+	[Key.skipToContent]: "跳到主要內容",
+	[Key.primaryNavigation]: "主導航",
+	[Key.categoryNavigation]: "分類導航",
+	[Key.breadcrumbNavigation]: "麵包屑導航",
+	[Key.scrollableTable]: "可捲動表格",
+	[Key.scrollableMath]: "可捲動數學公式",
 };

@@ -531,4 +531,12 @@ export const ja: Translation = {
 	[Key.carouselPlay]: "スライドショーを再生",
 	[Key.carouselPrev]: "前の壁紙",
 	[Key.carouselNext]: "次の壁紙",
+
+	// アクセシビリティナビゲーションと領域ラベル
+	[Key.skipToContent]: "メインコンテンツへスキップ",
+	[Key.primaryNavigation]: "メインナビゲーション",
+	[Key.categoryNavigation]: "カテゴリーナビゲーション",
+	[Key.breadcrumbNavigation]: "パンくずリスト",
+	[Key.scrollableTable]: "スクロール可能な表",
+	[Key.scrollableMath]: "スクロール可能な数式",
 };

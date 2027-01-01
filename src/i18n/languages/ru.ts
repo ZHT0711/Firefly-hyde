@@ -535,4 +535,12 @@ export const ru: Translation = {
 	[Key.carouselPlay]: "Запустить слайд-шоу",
 	[Key.carouselPrev]: "Предыдущие обои",
 	[Key.carouselNext]: "Следующие обои",
+
+	// Навигация и области доступности
+	[Key.skipToContent]: "Перейти к основному содержимому",
+	[Key.primaryNavigation]: "Основная навигация",
+	[Key.categoryNavigation]: "Навигация по категориям",
+	[Key.breadcrumbNavigation]: "Навигационная цепочка",
+	[Key.scrollableTable]: "Прокручиваемая таблица",
+	[Key.scrollableMath]: "Прокручиваемая математическая формула",
 };

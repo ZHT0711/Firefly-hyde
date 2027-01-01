@@ -532,4 +532,12 @@ export const en: Translation = {
 	[Key.carouselPlay]: "Play slideshow",
 	[Key.carouselPrev]: "Previous slide",
 	[Key.carouselNext]: "Next slide",
+
+	// Accessibility navigation and regions
+	[Key.skipToContent]: "Skip to main content",
+	[Key.primaryNavigation]: "Primary navigation",
+	[Key.categoryNavigation]: "Category navigation",
+	[Key.breadcrumbNavigation]: "Breadcrumb",
+	[Key.scrollableTable]: "Scrollable table",
+	[Key.scrollableMath]: "Scrollable math formula",
 };

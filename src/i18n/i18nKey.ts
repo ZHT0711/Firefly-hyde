@@ -521,6 +521,14 @@ enum I18nKey {
 	carouselPlay = "carouselPlay",
 	carouselPrev = "carouselPrev",
 	carouselNext = "carouselNext",
+
+	// 无障碍导航与区域标签
+	skipToContent = "skipToContent",
+	primaryNavigation = "primaryNavigation",
+	categoryNavigation = "categoryNavigation",
+	breadcrumbNavigation = "breadcrumbNavigation",
+	scrollableTable = "scrollableTable",
+	scrollableMath = "scrollableMath",
 }
 
 export default I18nKey;

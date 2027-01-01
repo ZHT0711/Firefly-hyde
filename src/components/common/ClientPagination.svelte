@@ -93,7 +93,7 @@ function goToPage(page: number) {
           <button
             type="button"
             class="rounded-lg overflow-hidden w-11 h-11 flex items-center justify-center font-bold {pageItem === currentPage
-              ? 'bg-(--primary) text-white dark:text-black/70'
+              ? 'bg-(--primary) text-(--primary-fg)'
               : 'btn-card active:scale-[0.85] text-neutral-700 dark:text-neutral-300'}"
             onclick={() => goToPage(pageItem as number)}
             aria-label={`${i18n(I18nKey.paginationPage)} ${String(pageItem)}`}

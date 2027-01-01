@@ -520,4 +520,12 @@ export const zh_CN: Translation = {
 	[Key.carouselPlay]: "播放轮播",
 	[Key.carouselPrev]: "上一张壁纸",
 	[Key.carouselNext]: "下一张壁纸",
+
+	// 无障碍导航与区域标签
+	[Key.skipToContent]: "跳到主要内容",
+	[Key.primaryNavigation]: "主导航",
+	[Key.categoryNavigation]: "分类导航",
+	[Key.breadcrumbNavigation]: "面包屑导航",
+	[Key.scrollableTable]: "可滚动表格",
+	[Key.scrollableMath]: "可滚动数学公式",
 };

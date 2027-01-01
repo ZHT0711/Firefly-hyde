@@ -334,7 +334,7 @@ html {
 
     .toc-hide,
     .toc-not-ready {
-        @apply opacity-0 pointer-events-none
+        @apply opacity-0 invisible pointer-events-none
     }
 
     /* #toc-inner-wrapper {
@@ -356,13 +356,13 @@ html {
         @apply text-black/75 dark:text-white/75
     }
     .text-50 {
-        @apply text-black/50 dark:text-white/50
+        color: var(--text-muted);
     }
     .text-30 {
-        @apply text-black/30 dark:text-white/30
+        color: var(--text-muted);
     }
     .text-25 {
-        @apply text-black/25 dark:text-white/25
+        color: var(--text-muted);
     }
 
     /* 下拉菜单样式 */
@@ -402,11 +402,11 @@ html {
 
     /* 移动端菜单样式 */
     .mobile-submenu {
-        @apply max-h-0 overflow-hidden transition-all duration-300 ease-in-out;
+        @apply max-h-0 overflow-hidden invisible transition-all duration-300 ease-in-out;
     }
     
     .mobile-dropdown[data-expanded="true"] .mobile-submenu {
-        @apply max-h-96;
+        @apply max-h-96 visible;
     }
     
     .mobile-dropdown[data-expanded="true"] .mobile-dropdown-arrow {
@@ -421,16 +421,41 @@ html {
     }
 
     /* 无障碍支持 */
+    .skip-link {
+        position: fixed;
+        top: 0.75rem;
+        left: 0.75rem;
+        z-index: 2000;
+        padding: 0.5rem 1rem;
+        border-radius: 0.5rem;
+        background-color: var(--primary);
+        color: var(--primary-fg, #ffffff);
+        font-size: 0.875rem;
+        font-weight: 600;
+        text-decoration: none;
+        transform: translateY(-200%);
+        transition: transform 0.15s ease-out;
+    }
+
+    .skip-link:focus,
+    .skip-link:focus-visible {
+        transform: translateY(0);
+        outline: 2px solid var(--deep-text);
+        outline-offset: 2px;
+    }
+
     .dropdown-container:focus-within .dropdown-menu {
         @apply opacity-100 visible pointer-events-auto translate-y-0;
     }
 
-    .dropdown-item:focus {
-        @apply outline-hidden;
+    :where(a, button, input, select, textarea, summary, [tabindex]:not([tabindex="-1"])):focus-visible {
+        outline: 2px solid var(--primary);
+        outline-offset: 2px;
     }
 
-    .mobile-dropdown button:focus {
-        @apply outline-hidden;
+    :where(.floating-btn button, .dropdown-item, .btn-card, .float-panel button, .float-panel a, .mobile-dropdown button):focus-visible {
+        outline: 2px solid var(--primary);
+        outline-offset: -2px;
     }
 
     .meta-icon {

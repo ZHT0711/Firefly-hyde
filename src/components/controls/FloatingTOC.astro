@@ -27,6 +27,9 @@ const hideSidebarOnPostPage =
 <div id="floating-toc-wrapper" class="floating-toc-wrapper" data-is-sidebar-toc-enabled={String(isSidebarTocEnabled)} data-sidebar-position={sidebarPosition} data-show-both-sidebars-on-post={String(sidebarLayoutConfig.showBothSidebarsOnPostPage ?? false)} data-hide-sidebar-on-post={String(hideSidebarOnPostPage)}>
   <FloatingButton
     id="floating-toc-btn"
+    buttonId="floating-toc-trigger"
+    ariaControls="floating-toc-panel"
+    ariaExpanded="false"
     icon="material-symbols:format-list-bulleted"
     ariaLabel="Table of Contents"
     onclick="window.toggleFloatingTOC()"
@@ -36,6 +39,7 @@ const hideSidebarOnPostPage =
   <!-- 悬浮TOC面板 - 移到 Wrapper 内部以便相对定位 -->
   <div
     id="floating-toc-panel"
+    inert
     class="floating-toc-panel hide w-80 max-h-96 overflow-hidden rounded-2xl shadow-2xl backdrop-blur-lg border border-white/20 dark:border-white/10 md:w-80 w-[calc(100vw-2rem)] md:max-h-96 max-h-[calc(100vh-8rem)]"
     style="background-color: var(--card-bg-transparent);"
     >
@@ -148,6 +152,12 @@ const hideSidebarOnPostPage =
 </style>
 
 <script>
+  import {
+    closePanel,
+    initFloatingPanelAccessibility,
+    syncPanelState,
+    togglePanel,
+  } from "@/utils/panel-utils";
   import { TOCManager, isPostPage } from "@/utils/toc-utils";
 
   // 从 data 属性读取配置
@@ -165,26 +175,12 @@ const hideSidebarOnPostPage =
 
   // 切换 TOC 面板
   window.toggleFloatingTOC = function () {
-    const panel = window.FloatingTOC.panel;
-    if (!panel) return;
-
-    const isHidden = panel.classList.contains("hide");
-    if (isHidden) {
-      panel.classList.remove("hide");
-      panel.classList.add("show");
-    } else {
-      panel.classList.remove("show");
-      panel.classList.add("hide");
-    }
+    togglePanel("floating-toc-panel", "floating-toc-trigger");
   };
 
   // 关闭 TOC 面板
   function closeTOC() {
-    const panel = window.FloatingTOC.panel;
-    if (panel && !panel.classList.contains("hide")) {
-      panel.classList.add("hide");
-      panel.classList.remove("show");
-    }
+    closePanel("floating-toc-panel", { triggerId: "floating-toc-trigger" });
   }
 
   // 设置自动关闭功能
@@ -291,6 +287,9 @@ const hideSidebarOnPostPage =
     if (!window.FloatingTOC.btn || !window.FloatingTOC.panel) {
       return;
     }
+
+    initFloatingPanelAccessibility();
+    syncPanelState("floating-toc-panel", "floating-toc-trigger");
 
     // 更新显示状态
     updateFloatingTOCVisibility();

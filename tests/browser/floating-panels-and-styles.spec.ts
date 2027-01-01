@@ -140,3 +140,71 @@ test("disabled optional routes redirect to /Firefly-hyde/404/ and disabled admin
 		await expect(page.locator("h1").first()).toBeVisible();
 	}
 });
+
+test("theme mode menu supports ArrowDown, ArrowUp, Home, and End keyboard navigation", async ({
+	page,
+}) => {
+	await page.goto("./");
+	await expect(page.locator("astro-island[ssr]")).toHaveCount(0);
+
+	const schemeSwitch = page.locator("#scheme-switch");
+	const menuItems = page.locator('#theme-mode-panel [role="menuitem"]');
+	await expect(menuItems).toHaveCount(3);
+
+	await schemeSwitch.focus();
+	await schemeSwitch.click();
+	await expect(schemeSwitch).toHaveAttribute("aria-expanded", "true");
+
+	await page.keyboard.press("ArrowDown");
+	await expect(menuItems.nth(0)).toBeFocused();
+
+	await page.keyboard.press("ArrowDown");
+	await expect(menuItems.nth(1)).toBeFocused();
+
+	await page.keyboard.press("End");
+	await expect(menuItems.nth(2)).toBeFocused();
+
+	await page.keyboard.press("Home");
+	await expect(menuItems.nth(0)).toBeFocused();
+
+	await page.keyboard.press("ArrowUp");
+	await expect(menuItems.nth(2)).toBeFocused();
+
+	await page.keyboard.press("Escape");
+	await expect(schemeSwitch).toHaveAttribute("aria-expanded", "false");
+	await expect(schemeSwitch).toBeFocused();
+});
+
+test("keyboard focus renders a visible focus-visible outline and skips hidden floating buttons", async ({
+	page,
+}) => {
+	await page.goto("posts/rime-学习笔记/patch方法论/");
+	await page.waitForLoadState("networkidle");
+
+	// Hidden floating buttons must not be focusable via visibility: hidden
+	const hiddenFloatingButtonsVisibility = await page.evaluate(() => {
+		return Array.from(document.querySelectorAll(".floating-btn.hide")).map(
+			(el) => getComputedStyle(el).visibility,
+		);
+	});
+	for (const vis of hiddenFloatingButtonsVisibility) {
+		expect(vis).toBe("hidden");
+	}
+
+	// Tab to the first interactive link in navbar and verify outline is visible
+	await page.keyboard.press("Tab"); // skip link
+	await page.keyboard.press("Tab"); // navbar brand
+	const outlineStyle = await page.evaluate(() => {
+		const active = document.activeElement;
+		if (!(active instanceof HTMLElement)) return null;
+		const style = getComputedStyle(active);
+		return {
+			outlineStyle: style.outlineStyle,
+			outlineWidth: style.outlineWidth,
+		};
+	});
+	expect(outlineStyle?.outlineStyle).not.toBe("none");
+	expect(
+		Number.parseFloat(outlineStyle?.outlineWidth ?? "0"),
+	).toBeGreaterThanOrEqual(2);
+});

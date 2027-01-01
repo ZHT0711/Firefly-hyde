@@ -10,7 +10,7 @@ import { url } from "@/utils/url-utils";
     <div class="flex w-full rounded-(--radius-large) overflow-hidden relative min-h-96">
         <div class="card-base z-10 px-9 py-12 relative w-full flex flex-col items-center justify-center text-center">
             <!-- 404 大号数字 -->
-            <div class="text-8xl md:text-9xl font-bold text-(--primary) opacity-20 mb-4">
+            <div class="text-8xl md:text-9xl font-bold text-(--primary) mb-4">
                 {i18n(I18nKey.notFound)}
             </div>
             
@@ -20,9 +20,9 @@ import { url } from "@/utils/url-utils";
             </div>
             
             <!-- 标题 -->
-            <div class="text-3xl md:text-4xl font-bold mb-4 text-90">
+            <h1 class="text-3xl md:text-4xl font-bold mb-4 text-90">
                 {i18n(I18nKey.notFoundTitle)}
-            </div>
+            </h1>
             
             <!-- 描述 -->
             <p class="text-lg text-75 mb-8 max-w-md">
@@ -32,7 +32,7 @@ import { url } from "@/utils/url-utils";
             <!-- 返回首页按钮 -->
             <a 
                 href={url("/")}
-                class="inline-flex items-center gap-2 px-6 py-3 bg-(--primary) text-white rounded-(--radius-large) hover:bg-(--btn-content) transition-colors duration-200 font-medium"
+                class="inline-flex items-center gap-2 px-6 py-3 bg-(--primary) text-(--primary-fg) rounded-(--radius-large) hover:opacity-90 transition-opacity duration-200 font-medium"
             >
                 <Icon is:inline name="material-symbols:home" class="text-xl" />
                 {i18n(I18nKey.backToHome)}
