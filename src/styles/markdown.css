@@ -63,7 +63,9 @@
   }
 
   code {
-    @apply bg-(--inline-code-bg) text-(--inline-code-color) px-1 py-0.5 rounded-md overflow-hidden;
+    @apply bg-(--inline-code-bg) text-(--inline-code-color) px-1 py-0.5 rounded-md;
+    overflow-wrap: anywhere;
+    word-break: break-word;
 
     font-family:
       var(--font-jetbrains-mono),
@@ -99,6 +101,11 @@
         display: none;
       }
     }
+  }
+
+  img {
+    max-width: 100%;
+    height: auto;
   }
 
   .expressive-code {
@@ -218,6 +225,22 @@
 
   tr:nth-child(even) td {
     @apply bg-(--btn-plain-bg-active);
+  }
+}
+
+@media (max-width: 640px) {
+  .custom-md {
+    h1 {
+      font-size: 1.5rem;
+      line-height: 1.35;
+    }
+
+    th,
+    td {
+      padding: 0.5rem 0.625rem;
+      min-width: 100px;
+      font-size: 0.875rem;
+    }
   }
 }
 

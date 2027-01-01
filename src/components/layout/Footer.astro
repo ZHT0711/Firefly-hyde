@@ -42,50 +42,52 @@ if (footerConfig.enable) {
 
 
 <div
-  class="transition border-t border-black/10 dark:border-white/15 my-10 border-dashed mx-32"
+  class="transition border-t border-black/10 dark:border-white/15 my-10 border-dashed mx-8 sm:mx-16 md:mx-32"
 >
 </div>
 
 <footer
-  class="transition border-dashed border-[oklch(85%_0.01_var(--hue))] dark:border-white/15 rounded-2xl mb-12 flex flex-col items-center justify-center px-6"
+  class="transition border-dashed border-[oklch(85%_0.01_var(--hue))] dark:border-white/15 rounded-2xl mb-12 flex flex-col items-center justify-center px-4 sm:px-6"
 >
   <div class="transition text-50 text-sm text-center wrap">
     <div class="mb-2">
       {customFooterHtml && <div set:html={customFooterHtml} />}
     </div>
-    <div class="m-0.5 flex gap-2 justify-center flex-wrap">
-      &copy; <span id="copyright-year">{currentYear}</span>
-      {profileConfig.name}. All Rights Reserved.
+    <div class="m-0.5 flex items-center gap-x-2 gap-y-1 justify-center flex-wrap">
+      <span>
+        &copy; <span id="copyright-year">{currentYear}</span>
+        {profileConfig.name}. All Rights Reserved.
+      </span>
       <span aria-hidden="true">/</span>
       <a
-        class="transition link text-(--primary) font-medium"
+        class="transition link text-(--primary) font-medium inline-flex items-center py-1 px-1"
         target="_blank"
         href={url("rss.xml")}>RSS</a
       >
       <span aria-hidden="true">/</span>
       <a
-        class="transition link text-(--primary) font-medium"
+        class="transition link text-(--primary) font-medium inline-flex items-center py-1 px-1"
         target="_blank"
         href={url("sitemap-index.xml")}>Sitemap</a
       >
       <span aria-hidden="true">/</span>
       <a
-        class="transition link text-(--primary) font-medium"
+        class="transition link text-(--primary) font-medium inline-flex items-center py-1 px-1"
         target="_blank"
         rel="noopener noreferrer"
         href="https://icp.gov.moe/?keyword=20269711">萌ICP备案 20269711号</a
       >
     </div>
-    <div class="m-0.5 flex gap-2 justify-center flex-wrap">
+    <div class="m-0.5 flex items-center gap-x-2 gap-y-1 justify-center flex-wrap">
       <span>Powered by</span>
       <a
-        class="transition link text-(--primary) font-medium"
+        class="transition link text-(--primary) font-medium inline-flex items-center py-1 px-1"
         target="_blank"
         href="https://astro.build">Astro</a
       >
       <span aria-hidden="true">&</span>
       <a
-        class="transition link text-(--primary) font-medium"
+        class="transition link text-(--primary) font-medium inline-flex items-center py-1 px-1"
         target="_blank"
         href="https://github.com/CuteLeaf/Firefly">Firefly</a
       >

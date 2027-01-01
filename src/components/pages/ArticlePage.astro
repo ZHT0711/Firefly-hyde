@@ -325,18 +325,18 @@ const relatedPosts = await getRelatedPosts(entry, 5);
   </script>
 
   <div
-    class="flex flex-col md:flex-row justify-between mb-4 gap-4 overflow-hidden w-full"
+    class="flex flex-col md:flex-row justify-between mb-4 gap-3 sm:gap-4 overflow-hidden w-full"
   >
     <a
       href={entry.data.nextSlug ? getPostUrlBySlug(entry.data.nextSlug) : url("/")}
-      class="w-full font-bold overflow-hidden active:scale-95"
+      class="w-full min-w-0 font-bold overflow-hidden active:scale-95"
     >
-      <div class="btn-card rounded-2xl w-full h-15 max-w-full px-4 flex items-center justify-start! gap-4">
+      <div class="btn-card rounded-2xl w-full h-15 max-w-full px-3 sm:px-4 flex items-center justify-start! gap-3 sm:gap-4">
         <Icon is:inline
           name="material-symbols:chevron-left-rounded"
-          class="text-[2rem] text-(--primary)"
+          class="text-[2rem] text-(--primary) shrink-0"
         />
-        <div class="overflow-hidden transition text-ellipsis whitespace-nowrap max-w-[calc(100%-3rem)] text-black/75 dark:text-white/75">
+        <div class="flex-1 min-w-0 overflow-hidden transition text-ellipsis whitespace-nowrap text-black/75 dark:text-white/75">
           {entry.data.nextTitle || i18n(I18nKey.home)}
         </div>
       </div>
@@ -344,15 +344,15 @@ const relatedPosts = await getRelatedPosts(entry, 5);
 
     <a
       href={entry.data.prevSlug ? getPostUrlBySlug(entry.data.prevSlug) : url("/")}
-      class="w-full font-bold overflow-hidden active:scale-95"
+      class="w-full min-w-0 font-bold overflow-hidden active:scale-95"
     >
-      <div class="btn-card rounded-2xl w-full h-15 max-w-full px-4 flex items-center justify-end! gap-4">
-        <div class="overflow-hidden transition text-ellipsis whitespace-nowrap max-w-[calc(100%-3rem)] text-black/75 dark:text-white/75">
+      <div class="btn-card rounded-2xl w-full h-15 max-w-full px-3 sm:px-4 flex items-center justify-end! gap-3 sm:gap-4">
+        <div class="flex-1 min-w-0 text-right overflow-hidden transition text-ellipsis whitespace-nowrap text-black/75 dark:text-white/75">
           {entry.data.prevTitle || i18n(I18nKey.home)}
         </div>
         <Icon is:inline
           name="material-symbols:chevron-right-rounded"
-          class="text-[2rem] text-(--primary)"
+          class="text-[2rem] text-(--primary) shrink-0"
         />
       </div>
     </a>

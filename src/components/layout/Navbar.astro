@@ -75,10 +75,10 @@ let links: NavBarLink[] = navBarConfig.links
 <header id="navbar" class="z-50" style={`--navbar-glass-blur: ${navbarBlur}px;`} data-transparent-mode={navbarTransparentMode} data-enable-blur={String(navbarEnableBlur)} data-is-home={isHomePageCheck} data-full-width={navbarWidthFull}>
     <div class:list={[
         className,
-        "overflow-visible! h-18 px-4"
+        "overflow-visible! h-18 px-3 sm:px-4"
     ]}>
-        <div class="navbar-inner mx-auto h-full w-full max-w-(--page-width) grid grid-cols-[auto_minmax(0,1fr)_auto] items-center">
-            <a href={url('/')} class="navbar-brand btn-plain rounded-lg active:scale-95 flex items-center gap-2">
+        <div class="navbar-inner mx-auto h-full w-full max-w-(--page-width) grid grid-cols-[minmax(0,auto)_minmax(0,1fr)_auto] items-center">
+            <a href={url('/')} class="navbar-brand btn-plain rounded-lg active:scale-95 flex items-center gap-2 min-h-11 min-w-0">
                 <img
                     src={url(profileConfig.avatar || "/assets/images/avatar.png")}
                     alt=""
@@ -86,9 +86,9 @@ let links: NavBarLink[] = navBarConfig.links
                     height="30"
                     loading="eager"
                     decoding="async"
-                    class="h-[1.875rem] w-[1.875rem] rounded-full object-cover"
+                    class="h-[1.875rem] w-[1.875rem] shrink-0 rounded-full object-cover"
                 />
-                {navbarTitle}
+                <span class="truncate">{navbarTitle}</span>
             </a>
             <nav
                 aria-label={i18n(I18nKey.primaryNavigation)}

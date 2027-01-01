@@ -82,15 +82,15 @@ import { Icon } from "astro-icon/components";
   data-cover={currentCover}
   data-playlist-list={playlistListData}>
 
-  <div class="bg-white dark:bg-gray-950 shadow-lg rounded-[40px] p-6 md:p-8 relative overflow-hidden">
-    <div class="flex flex-col lg:flex-row gap-8 lg:gap-10 min-h-[560px]">
+  <div class="bg-white dark:bg-gray-950 shadow-lg rounded-3xl md:rounded-[40px] p-4 sm:p-6 md:p-8 relative overflow-hidden">
+    <div class="flex flex-col lg:flex-row gap-6 sm:gap-8 lg:gap-10 min-h-0 lg:min-h-[560px]">
 
       <!-- ========== 左列（1/2）：封面 + 进度条 + 歌单列表 ========== -->
-      <div class="lg:w-1/2 flex flex-col gap-5">
+      <div class="lg:w-1/2 flex flex-col gap-5 min-w-0">
 
         <!-- 唱片封面区域 -->
         <div class="flex flex-col items-center gap-4">
-          <div class="bg-white dark:bg-gray-950 shadow-inner rounded-full w-full aspect-square max-w-[260px] relative flex items-center justify-center bg-[#18181b] shadow-2xl border-6 border-gray-200 dark:border-gray-700">
+          <div class="bg-white dark:bg-gray-950 shadow-inner rounded-full w-full aspect-square max-w-[210px] sm:max-w-[260px] relative flex items-center justify-center bg-[#18181b] shadow-2xl border-6 border-gray-200 dark:border-gray-700">
 
             <!-- 唱针：播放时旋转 30 度，暂停时归位 -->
             <div id="player-needle" class="absolute top-0 right-4 w-8 h-36 z-20 transition-transform duration-1000 ease-in-out origin-top-center pointer-events-none" style="transform: rotate(0deg); transform-origin: 16px 16px;">
@@ -134,7 +134,7 @@ import { Icon } from "astro-icon/components";
         </div>
 
         <!-- 播放进度条：当前时间 | 进度条 | 总时长 -->
-        <div class="flex items-center gap-3 px-4">
+        <div class="flex items-center gap-2.5 sm:gap-3 px-1 sm:px-4">
           <span id="current-time" class="w-10 text-right text-xs font-mono font-bold text-gray-600 dark:text-gray-300">0:00</span>
           <div class="flex-1 h-1.5 bg-gray-300 dark:bg-gray-700 rounded-full relative overflow-hidden cursor-pointer shadow-inner" id="progress-container">
             <!-- 进度条填充部分：宽度由 JS 动态设置 -->
@@ -153,13 +153,13 @@ import { Icon } from "astro-icon/components";
             </div>
 
             <!-- 歌单条目列表（网格布局，可滚动） -->
-            <div class="overflow-y-auto hide-scrollbar h-[8.25rem] [overscroll-behavior-y:contain]" id="playlist-list-scroll">
+            <div class="overflow-y-auto hide-scrollbar max-h-[8.25rem] [overscroll-behavior-y:contain]" id="playlist-list-scroll">
               {
                 playlists && playlists.length > 0 ? (
-                  <ul class="p-2 grid grid-cols-2 gap-1.5" id="playlist-list-entries">
+                  <ul class="p-2 grid grid-cols-1 sm:grid-cols-2 gap-1.5" id="playlist-list-entries">
                     {playlists.map((pl, index) => (
                       <!-- 歌单条目：点击切换歌单，第一个默认高亮 -->
-                      <li class={`playlist-entry-item group flex items-center gap-1.5 p-2 rounded-xl transition-all cursor-pointer ${index === 0 ? 'playlist-active border-0' : 'border border-transparent hover:bg-black/5 dark:hover:bg-white/5 hover:border-gray-200 dark:hover:border-gray-700/50'}`} data-playlist-index={index} data-playlist-id={pl.id} style={index === 0 ? `background-color: color-mix(in oklch, var(--primary) 15%, transparent);` : ''}>
+                      <li class={`playlist-entry-item group flex items-center gap-2 min-h-11 px-3 py-2 rounded-xl transition-all cursor-pointer ${index === 0 ? 'playlist-active border-0' : 'border border-transparent hover:bg-black/5 dark:hover:bg-white/5 hover:border-gray-200 dark:hover:border-gray-700/50'}`} data-playlist-index={index} data-playlist-id={pl.id} style={index === 0 ? `background-color: color-mix(in oklch, var(--primary) 15%, transparent);` : ''}>
                         <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class={`shrink-0 ${index === 0 ? '' : 'text-gray-500 dark:text-gray-400'}`} style={index === 0 ? `color: var(--primary);` : ''}>
                           <path d="M9 18V5l12-2v13"></path>
                           <circle cx="6" cy="18" r="3"></circle>
@@ -188,10 +188,10 @@ import { Icon } from "astro-icon/components";
       </div>
 
       <!-- ========== 右列（1/2）：歌词/播放列表 + 控制按钮 ========== -->
-      <div class="lg:w-1/2 flex flex-col">
+      <div class="lg:w-1/2 flex flex-col min-w-0">
 
         <!-- 主屏幕区域（歌词/播放列表视图） -->
-        <div class="flex-1 relative rounded-[24px] overflow-hidden flex flex-col shadow-inner border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-950 min-h-[440px] transition-colors duration-300">
+        <div class="flex-1 relative rounded-[24px] overflow-hidden flex flex-col shadow-inner border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-950 min-h-[340px] sm:min-h-[440px] transition-colors duration-300">
           <!-- 背景封面模糊图 -->
           <div class="absolute inset-0 z-0 opacity-20 dark:opacity-40 overflow-hidden">
             <img id="player-bg-cover" class="w-full h-full object-cover blur-[50px] scale-150 transition-all duration-700" alt="" src={cover || "https://music.apple.com/assets/product/1000/images/default-cover-icon-d36802.svg"}>
@@ -200,10 +200,10 @@ import { Icon } from "astro-icon/components";
           <div class="absolute inset-0 z-[1] bg-white/40 dark:bg-black/40 pointer-events-none mix-blend-overlay dark:mix-blend-normal"></div>
 
           <!-- 顶部栏：播放列表/歌词切换按钮 + 状态指示器 -->
-          <div class="relative z-10 flex justify-between items-center p-4 border-b border-gray-200 dark:border-gray-700 backdrop-blur-md rounded-t-[24px]">
+          <div class="relative z-10 flex justify-between items-center gap-2 p-3 sm:p-4 border-b border-gray-200 dark:border-gray-700 backdrop-blur-md rounded-t-[24px]">
             <!-- 视图切换按钮组 -->
             <div class="flex gap-1 p-1 bg-black/5 dark:bg-white/10 rounded-xl backdrop-blur-sm">
-              <button id="btn-show-playlist" class="px-3 py-1.5 rounded-lg text-xs font-bold transition-all flex items-center gap-1.5 text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-300">
+              <button id="btn-show-playlist" class="min-h-10 sm:min-h-0 px-3 py-2 sm:py-1.5 rounded-lg text-xs font-bold transition-all flex items-center gap-1.5 text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-300">
                 <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-list-music">
                   <path d="M21 15V6"></path>
                   <path d="M18.5 18a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5Z"></path>
@@ -212,7 +212,7 @@ import { Icon } from "astro-icon/components";
                   <path d="M12 18H3"></path>
                 </svg> 播放列表
               </button>
-              <button id="btn-show-lyrics" class="px-3 py-1.5 rounded-lg text-xs font-bold transition-all flex items-center gap-1.5 bg-gray-200 dark:bg-gray-700 text-gray-700 dark:text-gray-300 shadow-sm hover:text-gray-700 dark:hover:text-gray-300">
+              <button id="btn-show-lyrics" class="min-h-10 sm:min-h-0 px-3 py-2 sm:py-1.5 rounded-lg text-xs font-bold transition-all flex items-center gap-1.5 bg-gray-200 dark:bg-gray-700 text-gray-700 dark:text-gray-300 shadow-sm hover:text-gray-700 dark:hover:text-gray-300">
                 <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-mic-vocal">
                   <path d="m11 7.601-5.994 8.19a1 1 0 0 0 .1 1.298l.817.818a1 1 0 0 0 1.314.087L15.09 12"></path>
                   <path d="M16.5 21.174C15.5 20.5 14.372 20 13 20c-2.058 0-3.928 2.356-6 2-2.072-.356-2.775-3.369-1.5-4.5"></path>
@@ -248,7 +248,7 @@ import { Icon } from "astro-icon/components";
                     type="search"
                     placeholder="搜索歌曲、歌手"
                     autocomplete="off"
-                    class="w-full bg-transparent text-sm text-gray-700 dark:text-gray-300 placeholder:text-gray-500 dark:placeholder:text-gray-400 focus-visible:outline-2 focus-visible:outline-(--primary) focus-visible:outline-offset-2 rounded"
+                    class="w-full bg-transparent text-base sm:text-sm text-gray-700 dark:text-gray-300 placeholder:text-gray-500 dark:placeholder:text-gray-400 focus-visible:outline-2 focus-visible:outline-(--primary) focus-visible:outline-offset-2 rounded"
                   />
                 </div>
               </div>
@@ -299,11 +299,11 @@ import { Icon } from "astro-icon/components";
         </div>
 
         <!-- 播放控制按钮区域（右列底部） -->
-        <div class="bg-white dark:bg-gray-950 shadow-inner rounded-2xl border border-gray-200 dark:border-gray-700 flex flex-col items-center gap-2.5 p-4 mt-2">
-          <div class="flex items-center justify-center gap-3">
+        <div class="bg-white dark:bg-gray-950 shadow-inner rounded-2xl border border-gray-200 dark:border-gray-700 flex flex-col items-center gap-2.5 p-3 sm:p-4 mt-2">
+          <div class="flex items-center justify-center gap-2 sm:gap-3">
             <!-- 随机播放按钮 -->
-            <button id="shuffle-btn" class="w-8 h-8 rounded-full flex items-center justify-center transition-all text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-300">
-              <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-shuffle">
+            <button id="shuffle-btn" aria-label="随机播放" class="w-[44px] h-[44px] sm:w-9 sm:h-9 rounded-full flex items-center justify-center transition-all text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-300">
+              <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-shuffle">
                 <path d="M2 18h1.4c1.3 0 2.5-.6 3.3-1.7l6.1-8.6c.7-1.1 2-1.7 3.3-1.7H22"></path>
                 <path d="m18 2 4 4-4 4"></path>
                 <path d="M2 6h1.9c1.5 0 2.9.9 3.6 2.2"></path>
@@ -312,14 +312,14 @@ import { Icon } from "astro-icon/components";
               </svg>
             </button>
             <!-- 上一首按钮 -->
-            <button id="prev-btn" class="bg-white dark:bg-gray-950 shadow-lg rounded-full w-10 h-10 flex items-center justify-center cursor-pointer active:scale-95 transition-transform hover:scale-105">
-              <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-skip-back fill-current text-gray-700 dark:text-gray-300">
+            <button id="prev-btn" aria-label="上一首" class="bg-white dark:bg-gray-950 shadow-lg rounded-full w-[44px] h-[44px] flex items-center justify-center cursor-pointer active:scale-95 transition-transform hover:scale-105">
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-skip-back fill-current text-gray-700 dark:text-gray-300">
                 <polygon points="19 20 9 12 19 4 19 20"></polygon>
                 <line x1="5" x2="5" y1="19" y2="5"></line>
               </svg>
             </button>
             <!-- 播放/暂停按钮（主题色背景，白色图标） -->
-            <button id="play-btn" class="rounded-full w-14 h-14 flex items-center justify-center cursor-pointer transition-all active:scale-95 hover:scale-105" style="background-color: var(--primary); color: white;">
+            <button id="play-btn" aria-label="播放或暂停" class="rounded-full w-14 h-14 flex items-center justify-center cursor-pointer transition-all active:scale-95 hover:scale-105" style="background-color: var(--primary); color: white;">
               <!-- 播放图标：默认可见 -->
               <svg id="icon-play" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-play fill-current ml-0.5">
                 <polygon points="6 3 20 12 6 21 6 3"></polygon>
@@ -331,15 +331,15 @@ import { Icon } from "astro-icon/components";
               </svg>
             </button>
             <!-- 下一首按钮 -->
-            <button id="next-btn" class="bg-white dark:bg-gray-950 shadow-lg rounded-full w-10 h-10 flex items-center justify-center cursor-pointer active:scale-95 transition-transform hover:scale-105">
-              <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-skip-forward fill-current text-gray-700 dark:text-gray-300">
+            <button id="next-btn" aria-label="下一首" class="bg-white dark:bg-gray-950 shadow-lg rounded-full w-[44px] h-[44px] flex items-center justify-center cursor-pointer active:scale-95 transition-transform hover:scale-105">
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-skip-forward fill-current text-gray-700 dark:text-gray-300">
                 <polygon points="5 4 15 12 5 20 5 4"></polygon>
                 <line x1="19" x2="19" y1="5" y2="19"></line>
               </svg>
             </button>
             <!-- 循环模式按钮（顺序/单曲/随机，点击切换） -->
-            <button id="repeat-btn" class="w-8 h-8 rounded-full flex items-center justify-center transition-all text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-300">
-              <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-repeat">
+            <button id="repeat-btn" aria-label="切换循环模式" class="w-[44px] h-[44px] sm:w-9 sm:h-9 rounded-full flex items-center justify-center transition-all text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-300">
+              <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-repeat">
                 <path d="m17 2 4 4-4 4"></path>
                 <path d="M3 11v-1a4 4 0 0 1 4-4h14"></path>
                 <path d="m7 22-4-4 4-4"></path>
@@ -350,7 +350,7 @@ import { Icon } from "astro-icon/components";
           <!-- 音量控制：图标 + 滑块 -->
           <div class="flex items-center gap-1.5 pt-1">
             <!-- 静音按钮 -->
-            <button id="btn-volume-mute" class="hover:text-primary transition-colors p-0.5 rounded-md flex items-center" title="Toggle mute" aria-label="Toggle mute">
+            <button id="btn-volume-mute" class="hover:text-primary transition-colors w-10 h-10 sm:w-8 sm:h-8 rounded-md flex items-center justify-center" title="Toggle mute" aria-label="Toggle mute">
               <Icon name="material-symbols:volume-up-rounded" class=" icon-vol-high text-lg dark:text-neutral-100" aria-hidden="true" />
               <Icon name="material-symbols:volume-off-rounded" class="icon-vol-mute text-lg hidden" aria-hidden="true" />
             </button>
