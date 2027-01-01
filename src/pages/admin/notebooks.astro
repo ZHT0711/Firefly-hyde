@@ -1,10 +1,8 @@
 ---
 // 笔记管理页面 - 往已有笔记本里写笔记，通过 GitHub Gist 存储
 import AdminDisabledPage from "@/components/admin/AdminDisabledPage.astro";
-import AdminStatusBar from "@/components/admin/AdminStatusBar.astro";
-import AdminToast from "@/components/admin/AdminToast.astro";
 import { externalNotebooksConfig } from "@/config/externalNotebooksConfig";
-import AdminLayout from "@/layouts/AdminLayout.astro";
+import AdminGistLayout from "@/layouts/AdminGistLayout.astro";
 import { url } from "@/utils/url-utils";
 
 const isNotebooksEnabled = externalNotebooksConfig.enable;
@@ -14,14 +12,26 @@ const notebookList = Object.keys(externalNotebooksConfig.notebookGists).sort();
 {!isNotebooksEnabled ? (
   <AdminDisabledPage />
 ) : (
-  <AdminLayout title="笔记管理">
+  <AdminGistLayout
+    pageTitle="笔记管理"
+    heading="笔记管理"
+    navLabel="笔记管理导航"
+    tokenInputId="token-input"
+    tokenInputClass="input-single"
+    tokenInputStyle="flex:1;"
+    tokenRowStyle="display:flex;gap:0.5rem;"
+    tokenHintText="Token 仅保存在当前浏览器会话（sessionStorage）中，与说说后台共用，需要"
+    tokenLinkDescription="notebooks-writer"
+    adminUrl={url("/admin/")}
+    mainDataAttributes={{
+      "data-gists": JSON.stringify(externalNotebooksConfig.notebookGists || {}),
+      "data-templates": JSON.stringify(externalNotebooksConfig.templates || []),
+    }}
+  >
     <style is:inline slot="head">
       :root {
         --admin-max-width: 960px;
-      }
-
-      textarea {
-        min-height: 60px;
+        --admin-textarea-min-height: 60px;
       }
 
       /* ===== 编辑器 ===== */
@@ -121,307 +131,255 @@ const notebookList = Object.keys(externalNotebooksConfig.notebookGists).sort();
       }
     </style>
 
-    <div id="admin-main">
-      <nav class="navbar" aria-label="笔记管理导航">
-        <div class="navbar-inner">
-          <div class="navbar-left">
-            <span class="dot" aria-hidden="true"></span>
-            <h1>笔记管理</h1>
-          </div>
-          <div class="nav-right">
-            <a href={url("/admin/")} class="back-link">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><polyline points="12 19 5 12 12 5"/></svg>
-              <span>后台</span>
-            </a>
-            <button type="button" class="logout-btn" onclick="doLogout()">退出</button>
-          </div>
-        </div>
-      </nav>
-
-      <main class="container">
-        <!-- 连接状态 -->
-        <AdminStatusBar initialText="正在连接..." />
-
-        <!-- Token 输入 -->
-        <div class="card" id="token-card">
-          <div class="field">
-            <label class="field-label" for="token-input"><span class="icon" aria-hidden="true">🔑</span> GitHub Token</label>
-            <div style="display:flex;gap:0.5rem;">
-              <input type="password" id="token-input" placeholder="ghp_xxx 或 github_pat_xxx" autocomplete="off" class="input-single" style="flex:1;" />
-              <button type="button" class="btn btn-sm" onclick="applyToken()">连接</button>
-              <button type="button" class="btn btn-sm" id="disconnect-btn" onclick="disconnectToken()" style="display:none;">断开</button>
-            </div>
-            <div style="margin-top:0.5rem;font-size:0.75rem;color:var(--text-3);">
-              Token 仅保存在当前浏览器会话（sessionStorage）中，与说说后台共用，需要 <a href="https://github.com/settings/tokens/new?scopes=gist&description=notebooks-writer" target="_blank" rel="noopener noreferrer" style="color:var(--primary);">gist 权限</a>
-            </div>
-          </div>
-        </div>
-
-        <!-- 选择笔记本 -->
-        <div class="card">
-          <div class="field-label"><span class="icon" aria-hidden="true">📓</span> 选择笔记本</div>
-          <div class="notebook-tabs" id="notebook-tabs">
-            {notebookList.map((name) => {
-              const hasGist = externalNotebooksConfig.notebookGists?.[name];
-              return (
-                <button type="button" class="notebook-tab" data-notebook={name} aria-pressed="false">
-                  {hasGist ? "✅ " : "⚠️ "}{name}
-                </button>
-              );
-            })}
-          </div>
-          <div style="margin-top:0.5rem;font-size:0.75rem;color:var(--text-3);">
-            ⚠️ = 未配置 Gist（首次保存自动创建，需手动填回配置） ✅ = 已配置
-          </div>
-        </div>
-
-        <!-- 写笔记 -->
-        <div class="card" id="editor-card">
-          <div class="field-label"><span class="icon" aria-hidden="true">✍️</span> 写笔记 → <strong id="target-notebook" style="margin-left:0.25rem;">未选择</strong></div>
-          <div class="field">
-            <div class="field-label">快速模板</div>
-            <div id="template-buttons" style="display:flex;gap:0.375rem;flex-wrap:wrap;"></div>
-          </div>
-          <div class="field">
-            <label class="field-label" for="entry-title">标题</label>
-            <input type="text" class="input-single" id="entry-title" placeholder="笔记标题（可选）" />
-          </div>
-          <div class="field">
-            <label class="field-label" for="entry-date">日期</label>
-            <input type="date" id="entry-date" />
-          </div>
-          <div class="field">
-            <label class="field-label" for="content-input">内容（Markdown）</label>
-            <div class="editor-container">
-              <div class="editor-pane">
-                <div class="editor-pane-header">
-                  <span>编辑</span>
-                  <div class="editor-toolbar" role="toolbar" aria-label="Markdown 格式工具栏">
-                    <button type="button" class="toolbar-btn" onclick="insertMd('**','**')" title="加粗" aria-label="加粗">B</button>
-                    <button type="button" class="toolbar-btn" onclick="insertMd('*','*')" title="斜体" aria-label="斜体">I</button>
-                    <button type="button" class="toolbar-btn" onclick="insertMd('`','`')" title="行内代码" aria-label="行内代码">&lt;&gt;</button>
-                    <button type="button" class="toolbar-btn" onclick="insertMd('\n```\n','\n```\n')" title="代码块" aria-label="代码块">{}</button>
-                    <button type="button" class="toolbar-btn" onclick="insertMd('[','](url)')" title="链接" aria-label="链接"><span aria-hidden="true">🔗</span></button>
-                    <button type="button" class="toolbar-btn" onclick="insertMd('![','](url)')" title="图片" aria-label="图片"><span aria-hidden="true">🖼</span></button>
-                    <button type="button" class="toolbar-btn" onclick="insertMd('> ','')" title="引用" aria-label="引用"><span aria-hidden="true">❝</span></button>
-                    <button type="button" class="toolbar-btn" onclick="insertMd('- ','')" title="列表" aria-label="列表"><span aria-hidden="true">☰</span></button>
-                  </div>
-                </div>
-                <textarea class="editor-textarea" id="content-input" placeholder="用 Markdown 写下你的笔记..."></textarea>
-              </div>
-              <div class="editor-pane">
-                <div class="editor-pane-header"><span>预览</span></div>
-                <div class="preview-pane" id="preview-pane">
-                  <div class="empty-state" style="padding:2rem;"><p>开始编辑后预览内容</p></div>
-                </div>
-              </div>
-            </div>
-          </div>
-          <button type="button" class="btn btn-primary" id="submit-btn" onclick="submitEntry()">保存笔记</button>
-          <div class="hidden" id="edit-bar" style="display:flex;gap:0.5rem;margin-top:0.5rem;">
-            <button type="button" class="btn btn-sm" onclick="cancelEdit()" style="flex:1;">取消编辑</button>
-          </div>
-        </div>
-
-        <!-- 已有笔记 -->
-        <div class="card">
-          <div class="list-header">
-            <div class="field-label" style="margin:0"><span class="icon" aria-hidden="true">📋</span> <span id="list-title">已有笔记</span></div>
-            <span class="count" id="list-count"></span>
-          </div>
-          <div id="entries-list">
-            <div class="empty-state"><p>请先选择笔记本</p></div>
-          </div>
-        </div>
-      </main>
+    <!-- 选择笔记本 -->
+    <div class="card">
+      <div class="field-label"><span class="icon" aria-hidden="true">📓</span> 选择笔记本</div>
+      <div class="notebook-tabs" id="notebook-tabs">
+        {notebookList.map((name) => {
+          const hasGist = externalNotebooksConfig.notebookGists?.[name];
+          return (
+            <button type="button" class="notebook-tab" data-notebook={name} aria-pressed="false">
+              {hasGist ? "✅ " : "⚠️ "}{name}
+            </button>
+          );
+        })}
+      </div>
+      <div style="margin-top:0.5rem;font-size:0.75rem;color:var(--text-3);">
+        ⚠️ = 未配置 Gist（首次保存自动创建，需手动填回配置） ✅ = 已配置
+      </div>
     </div>
 
-    <AdminToast slot="after" />
+    <!-- 写笔记 -->
+    <div class="card" id="editor-card">
+      <div class="field-label"><span class="icon" aria-hidden="true">✍️</span> 写笔记 → <strong id="target-notebook" style="margin-left:0.25rem;">未选择</strong></div>
+      <div class="field">
+        <div class="field-label">快速模板</div>
+        <div id="template-buttons" style="display:flex;gap:0.375rem;flex-wrap:wrap;"></div>
+      </div>
+      <div class="field">
+        <label class="field-label" for="entry-title">标题</label>
+        <input type="text" class="input-single" id="entry-title" placeholder="笔记标题（可选）" />
+      </div>
+      <div class="field">
+        <label class="field-label" for="entry-date">日期</label>
+        <input type="date" id="entry-date" />
+      </div>
+      <div class="field">
+        <label class="field-label" for="content-input">内容（Markdown）</label>
+        <div class="editor-container">
+          <div class="editor-pane">
+            <div class="editor-pane-header">
+              <span>编辑</span>
+              <div class="editor-toolbar" id="editor-toolbar" role="toolbar" aria-label="Markdown 格式工具栏">
+                <button type="button" class="toolbar-btn" data-md-before="**" data-md-after="**" title="加粗" aria-label="加粗">B</button>
+                <button type="button" class="toolbar-btn" data-md-before="*" data-md-after="*" title="斜体" aria-label="斜体">I</button>
+                <button type="button" class="toolbar-btn" data-md-before="`" data-md-after="`" title="行内代码" aria-label="行内代码">&lt;&gt;</button>
+                <button type="button" class="toolbar-btn" data-md-before="&#10;```&#10;" data-md-after="&#10;```&#10;" title="代码块" aria-label="代码块">{}</button>
+                <button type="button" class="toolbar-btn" data-md-before="[" data-md-after="](url)" title="链接" aria-label="链接"><span aria-hidden="true">🔗</span></button>
+                <button type="button" class="toolbar-btn" data-md-before="![" data-md-after="](url)" title="图片" aria-label="图片"><span aria-hidden="true">🖼</span></button>
+                <button type="button" class="toolbar-btn" data-md-before="> " data-md-after="" title="引用" aria-label="引用"><span aria-hidden="true">❝</span></button>
+                <button type="button" class="toolbar-btn" data-md-before="- " data-md-after="" title="列表" aria-label="列表"><span aria-hidden="true">☰</span></button>
+              </div>
+            </div>
+            <textarea class="editor-textarea" id="content-input" placeholder="用 Markdown 写下你的笔记..."></textarea>
+          </div>
+          <div class="editor-pane">
+            <div class="editor-pane-header"><span>预览</span></div>
+            <div class="preview-pane" id="preview-pane">
+              <div class="empty-state" style="padding:2rem;"><p>开始编辑后预览内容</p></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <button type="button" class="btn btn-primary" id="submit-btn">保存笔记</button>
+      <div class="hidden" id="edit-bar" style="display:flex;gap:0.5rem;margin-top:0.5rem;">
+        <button type="button" class="btn btn-sm" id="cancel-edit-btn" style="flex:1;">取消编辑</button>
+      </div>
+    </div>
 
-    <script is:inline slot="after"
-      data-gists={JSON.stringify(externalNotebooksConfig.notebookGists || {})}
-      data-templates={JSON.stringify(externalNotebooksConfig.templates || [])}
-      data-admin-url={url("/admin/")}>
-      var _script = document.currentScript;
-      var TOKEN = sessionStorage.getItem("gh_moments_token") || "";
-      var NOTEBOOK_GISTS = JSON.parse(_script.getAttribute("data-gists") || "{}");
-      var TEMPLATES = JSON.parse(_script.getAttribute("data-templates") || "[]");
-      var ADMIN_URL = _script.getAttribute("data-admin-url") || "/admin/";
-      var FILE_NAME = "notebooks-entries.json";
-      var API = "https://api.github.com";
+    <!-- 已有笔记 -->
+    <div class="card">
+      <div class="list-header">
+        <div class="field-label" style="margin:0"><span class="icon" aria-hidden="true">📋</span> <span id="list-title">已有笔记</span></div>
+        <span class="count" id="list-count"></span>
+      </div>
+      <div id="entries-list">
+        <div class="empty-state"><p>请先选择笔记本</p></div>
+      </div>
+    </div>
 
-      var currentNotebook = "";
-      var editingEntryId = null;
-      var allEntries = [];
+    <script>
+      import {
+        $,
+        bindAdminShellControls,
+        createGistJsonArray,
+        createTokenController,
+        decodeEscapedUrl,
+        esc,
+        fetchGistJsonArray,
+        GITHUB_API_BASE,
+        patchGistJsonArray,
+        requireAdminAuth,
+        sanitizeUrl,
+        setStatus,
+        toast,
+      } from "@/utils/admin-gist-client";
 
-      function $(id) { return document.getElementById(id); }
-      function esc(t) {
-        return String(t == null ? "" : t)
-          .replace(/&/g, "&amp;")
-          .replace(/</g, "&lt;")
-          .replace(/>/g, "&gt;")
-          .replace(/"/g, "&quot;")
-          .replace(/'/g, "&#39;");
+      interface NotebookTemplate {
+        icon?: string;
+        name: string;
+        title?: string;
+        content?: string;
       }
-      function sanitizeUrl(raw) {
-        if (!raw || typeof raw !== "string") return "";
-        var trimmed = raw.trim();
-        if (!trimmed) return "";
-        if (trimmed.indexOf("/") === 0 && trimmed.indexOf("//") !== 0) {
-          return trimmed;
-        }
-        try {
-          var parsed = new URL(trimmed, window.location.origin);
-          if (parsed.protocol === "http:" || parsed.protocol === "https:") {
-            return parsed.href;
-          }
-        } catch (_e) {
-          return "";
-        }
-        return "";
+
+      interface NotebookEntry {
+        id: string;
+        notebook: string;
+        title: string;
+        date: string;
+        content: string;
+        createdAt?: string;
+        updatedAt?: string;
       }
-      function decodeEscapedUrl(u) {
-        return String(u == null ? "" : u)
-          .replace(/&amp;/g, "&")
-          .replace(/&quot;/g, '"')
-          .replace(/&#39;/g, "'")
-          .replace(/&lt;/g, "<")
-          .replace(/&gt;/g, ">");
+
+      const mainEl = $("admin-main");
+      const NOTEBOOK_GISTS: Record<string, string> = JSON.parse(
+        mainEl?.getAttribute("data-gists") || "{}",
+      );
+      const TEMPLATES: NotebookTemplate[] = JSON.parse(
+        mainEl?.getAttribute("data-templates") || "[]",
+      );
+      const ADMIN_URL = mainEl?.getAttribute("data-admin-url") || "/admin/";
+      const FILE_NAME = "notebooks-entries.json";
+
+      let currentNotebook = "";
+      let editingEntryId: string | null = null;
+      let allEntries: NotebookEntry[] = [];
+
+      bindAdminShellControls(ADMIN_URL);
+
+      function initGist(): void {
+        const configured = Object.keys(NOTEBOOK_GISTS).filter(
+          (k) => NOTEBOOK_GISTS[k],
+        );
+        setStatus(true, `已连接（${configured.length} 个笔记本已配置 Gist）`);
       }
-      function toast(msg, type) {
-        var el = $("toast");
-        el.setAttribute("role", type === "err" ? "alert" : "status");
-        el.setAttribute("aria-live", type === "err" ? "assertive" : "polite");
-        el.textContent = msg;
-        el.className = "toast " + type + " show";
-        clearTimeout(el._t);
-        el._t = setTimeout(function() { el.className = "toast"; }, 2800);
-      }
-      function toggleDark() {
-        document.documentElement.classList.toggle("dark");
-        localStorage.setItem("theme", document.documentElement.classList.contains("dark") ? "dark" : "light");
-      }
-      if (localStorage.getItem("theme") === "dark") document.documentElement.classList.add("dark");
-      function doLogout() { sessionStorage.removeItem("admin_auth"); sessionStorage.removeItem("gh_moments_token"); window.location.href = ADMIN_URL; }
-      function setStatus(ok, text) {
-        $("status-dot").className = "status-dot " + (ok ? "ok" : "err");
-        $("status-text").textContent = text;
-      }
+
+      const tokenCtrl = createTokenController({
+        tokenInputId: "token-input",
+        includeAcceptHeader: false,
+        getValidationUrl: () => `${GITHUB_API_BASE}/user`,
+        emptyTokenText: "请输入 Token",
+        invalidTokenText: "Token 无效",
+        formatHttpErrorText: (status) => `连接失败 HTTP ${status}`,
+        disconnectStatusText: "已断开",
+        onConnected: initGist,
+      });
 
       // ===== 笔记本标签切换 =====
-      var tabs = document.querySelectorAll(".notebook-tab");
-      tabs.forEach(function(tab) {
-        tab.addEventListener("click", function() {
-          tabs.forEach(function(t) {
+      const tabs = document.querySelectorAll<HTMLButtonElement>(".notebook-tab");
+      tabs.forEach((tab) => {
+        tab.addEventListener("click", () => {
+          tabs.forEach((t) => {
             t.classList.remove("active");
             t.setAttribute("aria-pressed", "false");
           });
           tab.classList.add("active");
           tab.setAttribute("aria-pressed", "true");
-          currentNotebook = tab.getAttribute("data-notebook");
-          $("target-notebook").textContent = currentNotebook;
-          $("list-title").textContent = currentNotebook + " 的笔记";
-          loadEntries();
+          currentNotebook = tab.getAttribute("data-notebook") || "";
+          const targetNotebook = $("target-notebook");
+          const listTitle = $("list-title");
+          if (targetNotebook) targetNotebook.textContent = currentNotebook;
+          if (listTitle) listTitle.textContent = `${currentNotebook} 的笔记`;
+          void loadEntries();
         });
       });
 
-      // ===== Token =====
-      function applyToken() {
-        var t = $("token-input").value.trim();
-        if (!t) { toast("请输入 Token", "err"); return; }
-        TOKEN = t;
-        sessionStorage.setItem("gh_moments_token", t);
-        validateAndLoad();
-      }
-      function disconnectToken() {
-        TOKEN = "";
-        sessionStorage.removeItem("gh_moments_token");
-        $("token-input").value = "";
-        $("disconnect-btn").style.display = "none";
-        setStatus(false, "已断开");
-      }
-      function validateAndLoad() {
-        if (!TOKEN) { setStatus(false, "请输入 Token"); return; }
-        setStatus(false, "正在连接...");
-        $("disconnect-btn").style.display = "none";
-        fetch(API + "/user", { headers: { "Authorization": "Bearer " + TOKEN } })
-          .then(function(r) {
-            if (r.ok) { setStatus(true, "已连接"); $("disconnect-btn").style.display = ""; initGist(); }
-            else if (r.status === 401) { setStatus(false, "Token 无效"); }
-            else { setStatus(false, "连接失败 HTTP " + r.status); }
-          })
-          .catch(function(e) { setStatus(false, "网络错误: " + e.message); });
-      }
-
-      // ===== 初始化 =====
-      function initGist() {
-        var configured = Object.keys(NOTEBOOK_GISTS).filter(function(k) { return NOTEBOOK_GISTS[k]; });
-        setStatus(true, "已连接（" + configured.length + " 个笔记本已配置 Gist）");
-      }
-
       // ===== 加载当前笔记本的笔记 =====
-      function loadEntries() {
+      async function loadEntries(): Promise<void> {
         if (!currentNotebook) return;
-        var gistId = NOTEBOOK_GISTS[currentNotebook];
+        const list = $("entries-list");
+        const count = $("list-count");
+        if (!list) return;
+
+        const gistId = NOTEBOOK_GISTS[currentNotebook];
         if (!gistId) {
-          $("entries-list").innerHTML = '<div class="empty-state"><div class="icon" aria-hidden="true">⚠️</div><p>该笔记本未配置 Gist<br><span style="font-size:0.75rem;">首次保存时自动创建</span></p></div>';
-          $("list-count").textContent = "";
+          list.innerHTML =
+            '<div class="empty-state"><div class="icon" aria-hidden="true">⚠️</div><p>该笔记本未配置 Gist<br><span style="font-size:0.75rem;">首次保存时自动创建</span></p></div>';
+          if (count) count.textContent = "";
           return;
         }
 
-        $("entries-list").innerHTML = '<div class="empty-state"><span class="spinner" aria-hidden="true"></span></div>';
-        fetch(API + "/gists/" + gistId, { headers: { "Authorization": "Bearer " + TOKEN } })
-          .then(function(r) { return r.json(); })
-          .then(function(gist) {
-            var file = gist.files[FILE_NAME];
-            allEntries = [];
-            if (file) { try { allEntries = JSON.parse(file.content || "[]"); } catch(e) {} }
-            renderEntries();
-          })
-          .catch(function() { $("entries-list").innerHTML = '<div class="empty-state" style="color:var(--danger)">加载失败</div>'; });
+        list.innerHTML =
+          '<div class="empty-state"><span class="spinner" aria-hidden="true"></span></div>';
+        try {
+          const { items } = await fetchGistJsonArray<NotebookEntry>(
+            gistId,
+            FILE_NAME,
+            { token: tokenCtrl.getToken(), includeAcceptHeader: false },
+          );
+          allEntries = items;
+          renderEntries();
+        } catch {
+          list.innerHTML =
+            '<div class="empty-state" style="color:var(--danger)">加载失败</div>';
+        }
       }
 
       // ===== 渲染当前笔记本的笔记 =====
-      function renderEntries() {
-        var list = $("entries-list");
+      function renderEntries(): void {
+        const list = $("entries-list");
+        const count = $("list-count");
+        if (!list) return;
+
         if (!currentNotebook) {
           list.innerHTML = '<div class="empty-state"><p>请先选择笔记本</p></div>';
-          $("list-count").textContent = "";
+          if (count) count.textContent = "";
           return;
         }
-        var filtered = allEntries.filter(function(e) { return e.notebook === currentNotebook; });
-        filtered.sort(function(a, b) { return new Date(b.date || b.createdAt) - new Date(a.date || a.createdAt); });
-        $("list-count").textContent = filtered.length + " 篇";
+        const filtered = allEntries.filter((e) => e.notebook === currentNotebook);
+        filtered.sort(
+          (a, b) =>
+            new Date(b.date || b.createdAt || 0).getTime() -
+            new Date(a.date || a.createdAt || 0).getTime(),
+        );
+        if (count) count.textContent = `${filtered.length} 篇`;
 
         if (!filtered.length) {
-          list.innerHTML = '<div class="empty-state"><div class="icon" aria-hidden="true">📝</div><p>该笔记本还没有远程笔记</p></div>';
+          list.innerHTML =
+            '<div class="empty-state"><div class="icon" aria-hidden="true">📝</div><p>该笔记本还没有远程笔记</p></div>';
           return;
         }
 
         list.replaceChildren();
-        filtered.forEach(function(e) {
-          var d = document.createElement("div");
+        filtered.forEach((e) => {
+          const d = document.createElement("div");
           d.className = "entry-row";
-          var date = e.date || (e.createdAt ? new Date(e.createdAt).toISOString().split("T")[0] : "");
-          var preview = (e.content || "").replace(/[#*`>\-\[\]!]/g, "").replace(/\n/g, " ").slice(0, 80);
+          const date =
+            e.date ||
+            (e.createdAt ? new Date(e.createdAt).toISOString().split("T")[0] : "");
+          const preview = (e.content || "")
+            .replace(/[#*`>\-[\]!]/g, "")
+            .replace(/\n/g, " ")
+            .slice(0, 80);
 
-          var info = document.createElement("div");
+          const info = document.createElement("div");
           info.className = "entry-info";
 
-          var titleEl = document.createElement("div");
+          const titleEl = document.createElement("div");
           titleEl.className = "entry-title";
           titleEl.textContent = e.title || "无标题";
           info.appendChild(titleEl);
 
-          var metaEl = document.createElement("div");
+          const metaEl = document.createElement("div");
           metaEl.className = "entry-meta";
-          var dateSpan = document.createElement("span");
+          const dateSpan = document.createElement("span");
           dateSpan.textContent = date;
           metaEl.appendChild(dateSpan);
           info.appendChild(metaEl);
 
           if (preview) {
-            var previewEl = document.createElement("div");
+            const previewEl = document.createElement("div");
             previewEl.className = "entry-preview";
             previewEl.textContent = preview;
             info.appendChild(previewEl);
@@ -429,25 +387,23 @@ const notebookList = Object.keys(externalNotebooksConfig.notebookGists).sort();
 
           d.appendChild(info);
 
-          var actions = document.createElement("div");
+          const actions = document.createElement("div");
           actions.className = "entry-actions";
 
-          var editBtn = document.createElement("button");
+          const editBtn = document.createElement("button");
           editBtn.type = "button";
           editBtn.className = "btn btn-sm";
+          editBtn.dataset.action = "edit";
+          editBtn.dataset.id = e.id;
           editBtn.textContent = "编辑";
-          editBtn.addEventListener("click", function() {
-            editEntry(e.id);
-          });
           actions.appendChild(editBtn);
 
-          var delBtn = document.createElement("button");
+          const delBtn = document.createElement("button");
           delBtn.type = "button";
           delBtn.className = "btn btn-danger-sm";
+          delBtn.dataset.action = "delete";
+          delBtn.dataset.id = e.id;
           delBtn.textContent = "删除";
-          delBtn.addEventListener("click", function() {
-            deleteEntry(e.id);
-          });
           actions.appendChild(delBtn);
 
           d.appendChild(actions);
@@ -456,54 +412,77 @@ const notebookList = Object.keys(externalNotebooksConfig.notebookGists).sort();
       }
 
       // ===== 模板 =====
-      (function() {
-        var container = document.getElementById("template-buttons");
+      function renderTemplateButtons(): void {
+        const container = $("template-buttons");
         if (!container || !TEMPLATES.length) return;
-        TEMPLATES.forEach(function(tpl) {
-          var btn = document.createElement("button");
+        TEMPLATES.forEach((tpl) => {
+          const btn = document.createElement("button");
           btn.type = "button";
           btn.className = "btn btn-sm";
-          btn.textContent = tpl.icon + " " + tpl.name;
-          btn.onclick = function() { applyTemplate(tpl); };
+          btn.textContent = `${tpl.icon || ""} ${tpl.name}`;
+          btn.addEventListener("click", () => {
+            applyTemplate(tpl);
+          });
           container.appendChild(btn);
         });
-      })();
+      }
 
-      function applyTemplate(tpl) {
-        if ($("content-input").value.trim() && !confirm("当前内容将被覆盖，确定切换模板？")) return;
-        var today = new Date().toISOString().split("T")[0];
-        $("entry-title").value = (tpl.title || "").replace(/\{name\}/g, today);
-        $("content-input").value = tpl.content || "";
+      function applyTemplate(tpl: NotebookTemplate): void {
+        const contentInput = $<HTMLTextAreaElement>("content-input");
+        const titleInput = $<HTMLInputElement>("entry-title");
+        if (!contentInput || !titleInput) return;
+        if (
+          contentInput.value.trim() &&
+          !confirm("当前内容将被覆盖，确定切换模板？")
+        ) {
+          return;
+        }
+        const today = new Date().toISOString().split("T")[0];
+        titleInput.value = (tpl.title || "").replace(/\{name\}/g, today);
+        contentInput.value = tpl.content || "";
         updatePreview();
       }
 
       // ===== 编辑器工具栏 =====
-      function insertMd(before, after) {
-        var ta = $("content-input");
-        var start = ta.selectionStart, end = ta.selectionEnd;
-        var text = ta.value, selected = text.substring(start, end) || "文本";
-        ta.value = text.substring(0, start) + before + selected + after + text.substring(end);
-        ta.focus(); ta.selectionStart = start + before.length; ta.selectionEnd = start + before.length + selected.length;
+      function insertMd(before: string, after: string): void {
+        const ta = $<HTMLTextAreaElement>("content-input");
+        if (!ta) return;
+        const start = ta.selectionStart;
+        const end = ta.selectionEnd;
+        const text = ta.value;
+        const selected = text.substring(start, end) || "文本";
+        ta.value =
+          text.substring(0, start) + before + selected + after + text.substring(end);
+        ta.focus();
+        ta.selectionStart = start + before.length;
+        ta.selectionEnd = start + before.length + selected.length;
         updatePreview();
       }
 
-      var previewTimer = null;
-      function updatePreview() {
-        clearTimeout(previewTimer);
-        previewTimer = setTimeout(function() {
-          var md = $("content-input").value;
-          $("preview-pane").innerHTML = md ? renderMarkdown(md) : '<div class="empty-state" style="padding:2rem;"><p>开始编辑后预览内容</p></div>';
+      let previewTimer: ReturnType<typeof setTimeout> | undefined;
+      function updatePreview(): void {
+        if (previewTimer !== undefined) clearTimeout(previewTimer);
+        previewTimer = setTimeout(() => {
+          const md = $<HTMLTextAreaElement>("content-input")?.value || "";
+          const pane = $("preview-pane");
+          if (!pane) return;
+          pane.innerHTML = md
+            ? renderMarkdown(md)
+            : '<div class="empty-state" style="padding:2rem;"><p>开始编辑后预览内容</p></div>';
         }, 200);
       }
 
-      function renderMarkdown(md) {
+      function renderMarkdown(md: string): string {
         if (!md) return "";
-        var codeBlocks = [];
-        var html = String(md).replace(/```(\w*)\n([\s\S]*?)```/g, function(_m, _l, c) {
-          var token = "@@CODEBLOCK" + codeBlocks.length + "@@";
-          codeBlocks.push("<pre><code>" + esc(c) + "</code></pre>");
-          return token;
-        });
+        const codeBlocks: string[] = [];
+        let html = String(md).replace(
+          /```(\w*)\n([\s\S]*?)```/g,
+          (_m, _l, c: string) => {
+            const token = `@@CODEBLOCK${codeBlocks.length}@@`;
+            codeBlocks.push(`<pre><code>${esc(c)}</code></pre>`);
+            return token;
+          },
+        );
         html = esc(html);
         html = html.replace(/`([^`]+)`/g, "<code>$1</code>");
         html = html.replace(/^### (.+)$/gm, "<h3>$1</h3>");
@@ -511,26 +490,33 @@ const notebookList = Object.keys(externalNotebooksConfig.notebookGists).sort();
         html = html.replace(/^# (.+)$/gm, "<h1>$1</h1>");
         html = html.replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>");
         html = html.replace(/\*(.+?)\*/g, "<em>$1</em>");
-        html = html.replace(/!\[([^\]]*)\]\(([^)]+)\)/g, function(_m, alt, rawUrl) {
-          var safeUrl = sanitizeUrl(decodeEscapedUrl(rawUrl));
-          if (!safeUrl) return alt;
-          return '<img src="' + esc(safeUrl) + '" alt="' + alt + '">';
-        });
-        html = html.replace(/\[([^\]]+)\]\(([^)]+)\)/g, function(_m, label, rawUrl) {
-          var safeUrl = sanitizeUrl(decodeEscapedUrl(rawUrl));
-          if (!safeUrl) return label;
-          return '<a href="' + esc(safeUrl) + '" target="_blank" rel="noopener noreferrer">' + label + "</a>";
-        });
+        html = html.replace(
+          /!\[([^\]]*)\]\(([^)]+)\)/g,
+          (_m, alt: string, rawUrl: string) => {
+            const safeUrl = sanitizeUrl(decodeEscapedUrl(rawUrl));
+            if (!safeUrl) return alt;
+            return `<img src="${esc(safeUrl)}" alt="${alt}">`;
+          },
+        );
+        html = html.replace(
+          /\[([^\]]+)\]\(([^)]+)\)/g,
+          (_m, label: string, rawUrl: string) => {
+            const safeUrl = sanitizeUrl(decodeEscapedUrl(rawUrl));
+            if (!safeUrl) return label;
+            return `<a href="${esc(safeUrl)}" target="_blank" rel="noopener noreferrer">${label}</a>`;
+          },
+        );
         html = html.replace(/^&gt; (.+)$/gm, "<blockquote>$1</blockquote>");
         html = html.replace(/^- (.+)$/gm, "<li>$1</li>");
         html = html.replace(/(<li>.*<\/li>\n?)+/g, "<ul>$&</ul>");
         html = html.replace(/^---$/gm, "<hr>");
         html = html.replace(/\n\n/g, "</p><p>");
         html = html.replace(/\n/g, "<br>");
-        html = "<p>" + html + "</p>";
-        html = html.replace(/@@CODEBLOCK(\d+)@@/g, function(_m, idx) {
-          return codeBlocks[Number(idx)] || "";
-        });
+        html = `<p>${html}</p>`;
+        html = html.replace(
+          /@@CODEBLOCK(\d+)@@/g,
+          (_m, idx: string) => codeBlocks[Number(idx)] || "",
+        );
         html = html.replace(/<p>\s*<\/p>/g, "");
         html = html.replace(/<p>\s*(<h[1-6]>)/g, "$1");
         html = html.replace(/(<\/h[1-6]>)\s*<\/p>/g, "$1");
@@ -546,147 +532,203 @@ const notebookList = Object.keys(externalNotebooksConfig.notebookGists).sort();
       }
 
       // ===== 编辑 =====
-      function editEntry(id) {
-        var entry = allEntries.find(function(e) { return e.id === id; });
-        if (!entry) { toast("未找到", "err"); return; }
+      function editEntry(id: string): void {
+        const entry = allEntries.find((e) => e.id === id);
+        if (!entry) {
+          toast("未找到", "err");
+          return;
+        }
         editingEntryId = id;
-        $("entry-title").value = entry.title || "";
-        $("entry-date").value = entry.date || "";
-        $("content-input").value = entry.content || "";
-        $("submit-btn").textContent = "保存修改";
-        $("edit-bar").classList.remove("hidden");
+        const titleInput = $<HTMLInputElement>("entry-title");
+        const dateInput = $<HTMLInputElement>("entry-date");
+        const contentInput = $<HTMLTextAreaElement>("content-input");
+        const submitBtn = $<HTMLButtonElement>("submit-btn");
+        if (titleInput) titleInput.value = entry.title || "";
+        if (dateInput) dateInput.value = entry.date || "";
+        if (contentInput) contentInput.value = entry.content || "";
+        if (submitBtn) submitBtn.textContent = "保存修改";
+        $("edit-bar")?.classList.remove("hidden");
         updatePreview();
-        window.scrollTo({ top: 0, behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
-        toast("正在编辑: " + (entry.title || "无标题"), "ok");
+        window.scrollTo({
+          top: 0,
+          behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches
+            ? "auto"
+            : "smooth",
+        });
+        toast(`正在编辑: ${entry.title || "无标题"}`, "ok");
       }
 
-      function cancelEdit() {
+      function cancelEdit(): void {
         editingEntryId = null;
-        $("entry-title").value = "";
-        $("entry-date").value = new Date().toISOString().split("T")[0];
-        $("content-input").value = "";
-        $("submit-btn").textContent = "保存笔记";
-        $("edit-bar").classList.add("hidden");
+        const titleInput = $<HTMLInputElement>("entry-title");
+        const dateInput = $<HTMLInputElement>("entry-date");
+        const contentInput = $<HTMLTextAreaElement>("content-input");
+        const submitBtn = $<HTMLButtonElement>("submit-btn");
+        if (titleInput) titleInput.value = "";
+        if (dateInput) dateInput.value = new Date().toISOString().split("T")[0];
+        if (contentInput) contentInput.value = "";
+        if (submitBtn) submitBtn.textContent = "保存笔记";
+        $("edit-bar")?.classList.add("hidden");
         updatePreview();
       }
 
       // ===== 提交 =====
-      function submitEntry() {
-        if (!currentNotebook) { toast("请先选择笔记本", "err"); return; }
-        var content = $("content-input").value.trim();
-        if (!content) { toast("请输入内容", "err"); return; }
+      async function submitEntry(): Promise<void> {
+        if (!currentNotebook) {
+          toast("请先选择笔记本", "err");
+          return;
+        }
+        const contentInput = $<HTMLTextAreaElement>("content-input");
+        const titleInput = $<HTMLInputElement>("entry-title");
+        const dateInput = $<HTMLInputElement>("entry-date");
+        const btn = $<HTMLButtonElement>("submit-btn");
+        if (!contentInput || !btn) return;
 
-        var title = $("entry-title").value.trim();
-        var date = $("entry-date").value || new Date().toISOString().split("T")[0];
-        var btn = $("submit-btn");
-        var isEdit = !!editingEntryId;
-        btn.disabled = true; btn.textContent = "保存中...";
-
-        var gistId = NOTEBOOK_GISTS[currentNotebook];
-
-        function doSave(gid) {
-          var fetchGist = gid
-            ? fetch(API + "/gists/" + gid, { headers: { "Authorization": "Bearer " + TOKEN } }).then(function(r) { return r.json(); })
-            : Promise.resolve({ files: {} });
-
-          fetchGist.then(function(gist) {
-            var file = gist.files[FILE_NAME];
-            var entries = [];
-            if (file) { try { entries = JSON.parse(file.content || "[]"); } catch(e) {} }
-
-            if (isEdit) {
-              var idx = entries.findIndex(function(e) { return e.id === editingEntryId; });
-              if (idx !== -1) {
-                entries[idx].title = title;
-                entries[idx].date = date;
-                entries[idx].content = content;
-                entries[idx].updatedAt = new Date().toISOString();
-              }
-            } else {
-              entries.push({
-                id: "nb-" + Date.now(),
-                notebook: currentNotebook,
-                title: title, date: date, content: content,
-                createdAt: new Date().toISOString(),
-                updatedAt: new Date().toISOString()
-              });
-            }
-
-            var method = gid ? "PATCH" : "POST";
-            var body = gid
-              ? JSON.stringify({ files: { [FILE_NAME]: { content: JSON.stringify(entries, null, 2) } } })
-              : JSON.stringify({ description: "firefly-notebook:" + currentNotebook, public: false, files: { [FILE_NAME]: { content: JSON.stringify(entries, null, 2) } } });
-
-            return fetch(gid ? API + "/gists/" + gid : API + "/gists", {
-              method: method,
-              headers: { "Authorization": "Bearer " + TOKEN, "Content-Type": "application/json" },
-              body: body
-            }).then(function(r) {
-              if (!r.ok) throw new Error("保存失败");
-              return r.json();
-            }).then(function(result) {
-              if (!gid) {
-                NOTEBOOK_GISTS[currentNotebook] = result.id;
-                toast("已保存 ✓ 新 Gist ID: " + result.id + "，请填回配置文件", "ok");
-                tabs.forEach(function(t) {
-                  if (t.getAttribute("data-notebook") === currentNotebook) {
-                    t.textContent = "✅ " + currentNotebook;
-                  }
-                });
-              } else {
-                toast(isEdit ? "已保存 ✓" : "保存成功 ✓", "ok");
-              }
-              allEntries = entries;
-              cancelEdit();
-              renderEntries();
-            });
-          }).catch(function(e) {
-            toast("保存失败: " + e.message, "err");
-          }).finally(function() {
-            btn.disabled = false; btn.textContent = isEdit ? "保存修改" : "保存笔记";
-          });
+        const content = contentInput.value.trim();
+        if (!content) {
+          toast("请输入内容", "err");
+          return;
         }
 
-        doSave(gistId);
+        const title = titleInput?.value.trim() || "";
+        const date = dateInput?.value || new Date().toISOString().split("T")[0];
+        const isEdit = Boolean(editingEntryId);
+        btn.disabled = true;
+        btn.textContent = "保存中...";
+
+        const gistId = NOTEBOOK_GISTS[currentNotebook];
+
+        try {
+          const entries = gistId
+            ? (
+                await fetchGistJsonArray<NotebookEntry>(gistId, FILE_NAME, {
+                  token: tokenCtrl.getToken(),
+                  includeAcceptHeader: false,
+                })
+              ).items
+            : [];
+
+          if (isEdit && editingEntryId) {
+            const idx = entries.findIndex((e) => e.id === editingEntryId);
+            if (idx !== -1) {
+              entries[idx].title = title;
+              entries[idx].date = date;
+              entries[idx].content = content;
+              entries[idx].updatedAt = new Date().toISOString();
+            }
+          } else {
+            entries.push({
+              id: `nb-${Date.now()}`,
+              notebook: currentNotebook,
+              title,
+              date,
+              content,
+              createdAt: new Date().toISOString(),
+              updatedAt: new Date().toISOString(),
+            });
+          }
+
+          if (!gistId) {
+            const created = await createGistJsonArray(
+              FILE_NAME,
+              entries,
+              `firefly-notebook:${currentNotebook}`,
+              { token: tokenCtrl.getToken(), includeAcceptHeader: false },
+            );
+            NOTEBOOK_GISTS[currentNotebook] = created.id;
+            toast(`已保存 ✓ 新 Gist ID: ${created.id}，请填回配置文件`, "ok");
+            tabs.forEach((t) => {
+              if (t.getAttribute("data-notebook") === currentNotebook) {
+                t.textContent = `✅ ${currentNotebook}`;
+              }
+            });
+          } else {
+            const r = await patchGistJsonArray(gistId, FILE_NAME, entries, {
+              token: tokenCtrl.getToken(),
+              includeAcceptHeader: false,
+            });
+            if (!r.ok) {
+              throw new Error("保存失败");
+            }
+            toast(isEdit ? "已保存 ✓" : "保存成功 ✓", "ok");
+          }
+
+          allEntries = entries;
+          cancelEdit();
+          renderEntries();
+        } catch (error) {
+          const message = error instanceof Error ? error.message : String(error);
+          toast(`保存失败: ${message}`, "err");
+        } finally {
+          btn.disabled = false;
+          btn.textContent = isEdit ? "保存修改" : "保存笔记";
+        }
       }
 
       // ===== 删除 =====
-      function deleteEntry(id) {
+      async function deleteEntry(id: string): Promise<void> {
         if (!confirm("确定删除该笔记？")) return;
-        var gistId = NOTEBOOK_GISTS[currentNotebook];
+        const gistId = NOTEBOOK_GISTS[currentNotebook];
         if (!gistId) return;
 
-        fetch(API + "/gists/" + gistId, { headers: { "Authorization": "Bearer " + TOKEN } })
-          .then(function(r) { return r.json(); })
-          .then(function(gist) {
-            var file = gist.files[FILE_NAME];
-            var entries = [];
-            if (file) { try { entries = JSON.parse(file.content || "[]"); } catch(e) {} }
-            entries = entries.filter(function(e) { return e.id !== id; });
-
-            return fetch(API + "/gists/" + gistId, {
-              method: "PATCH",
-              headers: { "Authorization": "Bearer " + TOKEN, "Content-Type": "application/json" },
-              body: JSON.stringify({ files: { [FILE_NAME]: { content: JSON.stringify(entries, null, 2) } } })
-            });
-          })
-          .then(function(r) {
-            if (!r.ok) throw new Error("删除失败");
-            allEntries = allEntries.filter(function(e) { return e.id !== id; });
-            toast("已删除", "ok");
-            renderEntries();
-          })
-          .catch(function(e) { toast("删除失败: " + e.message, "err"); });
+        try {
+          const { items } = await fetchGistJsonArray<NotebookEntry>(
+            gistId,
+            FILE_NAME,
+            { token: tokenCtrl.getToken(), includeAcceptHeader: false },
+          );
+          const entries = items.filter((e) => e.id !== id);
+          const r = await patchGistJsonArray(gistId, FILE_NAME, entries, {
+            token: tokenCtrl.getToken(),
+            includeAcceptHeader: false,
+          });
+          if (!r.ok) {
+            throw new Error("删除失败");
+          }
+          allEntries = allEntries.filter((e) => e.id !== id);
+          toast("已删除", "ok");
+          renderEntries();
+        } catch (error) {
+          const message = error instanceof Error ? error.message : String(error);
+          toast(`删除失败: ${message}`, "err");
+        }
       }
 
+      // ===== 事件绑定 =====
+      $("editor-toolbar")?.addEventListener("click", (e) => {
+        const btn = (e.target as HTMLElement | null)?.closest<HTMLButtonElement>(
+          "[data-md-before]",
+        );
+        if (!btn) return;
+        insertMd(btn.dataset.mdBefore || "", btn.dataset.mdAfter || "");
+      });
+      $("submit-btn")?.addEventListener("click", () => {
+        void submitEntry();
+      });
+      $("cancel-edit-btn")?.addEventListener("click", cancelEdit);
+      $("entries-list")?.addEventListener("click", (e) => {
+        const target = (e.target as HTMLElement | null)?.closest<HTMLButtonElement>(
+          "[data-action][data-id]",
+        );
+        if (!target) return;
+        const id = target.dataset.id;
+        if (!id) return;
+        if (target.dataset.action === "edit") {
+          editEntry(id);
+        } else if (target.dataset.action === "delete") {
+          void deleteEntry(id);
+        }
+      });
+
       // ===== 初始化 =====
-      (function() {
-        if (sessionStorage.getItem("admin_auth") !== "1") { window.location.href = ADMIN_URL; return; }
-        $("entry-date").value = new Date().toISOString().split("T")[0];
-        $("content-input").addEventListener("input", updatePreview);
-        if (TOKEN) { $("token-input").value = TOKEN; }
-        validateAndLoad();
-      })();
+      renderTemplateButtons();
+      if (requireAdminAuth(ADMIN_URL)) {
+        const dateInput = $<HTMLInputElement>("entry-date");
+        if (dateInput) dateInput.value = new Date().toISOString().split("T")[0];
+        $("content-input")?.addEventListener("input", updatePreview);
+        tokenCtrl.init();
+        void tokenCtrl.validateAndLoad();
+      }
     </script>
-  </AdminLayout>
+  </AdminGistLayout>
 )}
