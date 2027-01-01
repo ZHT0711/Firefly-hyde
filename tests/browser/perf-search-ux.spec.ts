@@ -1,52 +1,6 @@
 import { expect, test } from "@playwright/test";
 import type {} from "./globals";
 
-test("music page deduplicates playlist payload and supports playlist switching", async ({
-	page,
-}) => {
-	await page.goto("music/");
-	await page.waitForFunction(() =>
-		Boolean(
-			(window as Window & { globalMusicPlayer?: unknown }).globalMusicPlayer,
-		),
-	);
-
-	const stats = await page.evaluate(() => {
-		const widget = document.querySelector(".music-player-widget");
-		const dataScript = document.getElementById("firefly-music-data");
-		const player = (
-			window as Window & {
-				globalMusicPlayer?: {
-					playlist: unknown[];
-					playlistIndexMap: Record<string, number[]>;
-				};
-			}
-		).globalMusicPlayer;
-		return {
-			hasDataPlaylist: widget?.hasAttribute("data-playlist") ?? false,
-			hasDataPlaylistSongs:
-				widget?.hasAttribute("data-playlist-songs") ?? false,
-			hasJsonScript: Boolean(dataScript?.textContent),
-			playlistLength: player?.playlist?.length ?? 0,
-			indexMapKeys: Object.keys(player?.playlistIndexMap || {}),
-		};
-	});
-
-	expect(stats.hasDataPlaylist).toBe(false);
-	expect(stats.hasDataPlaylistSongs).toBe(false);
-	expect(stats.hasJsonScript).toBe(true);
-	expect(stats.playlistLength).toBeGreaterThan(0);
-	expect(stats.indexMapKeys.length).toBeGreaterThan(0);
-
-	const firstCustomEntry = page
-		.locator('.playlist-entry-item:not([data-playlist-id="all"])')
-		.first();
-	if ((await firstCustomEntry.count()) > 0) {
-		await firstCustomEntry.click();
-		await expect(firstCustomEntry).toHaveClass(/playlist-active/);
-	}
-});
-
 test("archive page filters posts by tag query, shows empty state, and updates on Swup", async ({
 	page,
 }) => {

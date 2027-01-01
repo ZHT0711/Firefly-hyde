@@ -337,13 +337,6 @@ content:
         format: code
         description: Google Analytics、Microsoft Clarity、Umami、51la 统计配置
 
-      - name: music-config
-        label: 🎵 音乐播放器
-        type: file
-        path: src/config/musicConfig.ts
-        format: code
-        description: 音乐播放模式（Meting API / 本地音乐）、播放列表、歌词设置
-
       - name: sponsor-config
         label: 💰 打赏页面
         type: file

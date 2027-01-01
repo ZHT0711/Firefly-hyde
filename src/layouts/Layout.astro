@@ -6,18 +6,15 @@ import UmamiAnalytics from "@components/analytics/UmamiAnalytics.astro";
 import CopyMessage from "@components/common/CopyMessage.astro"; //复制内容提示组件
 import FancyboxManager from "@components/features/FancyboxManager.astro";
 import FontSetup from "@components/features/FontSetup.astro";
-import MusicManager from "@components/features/MusicManager.astro";
 import SakuraEffect from "@components/features/SakuraEffect.astro";
 import ScrollProgressBar from "@components/features/ScrollProgressBar.astro";
 import TitleChange from "@components/features/TitleChange.astro"; //网页标题切换组件
 import ConfigCarrier from "@components/layout/ConfigCarrier.astro";
-import GlobalAudio from "@components/widgets/GlobalAudio.astro";
 
 import {
 	analyticsConfig,
 	backgroundWallpaper,
 	expressiveCodeConfig,
-	musicPlayerConfig,
 	profileConfig,
 	sakuraConfig,
 	siteConfig,
@@ -67,11 +64,6 @@ const shouldShowTopHighlight =
 	navbarTransparentMode === "full" || navbarTransparentMode === "semifull";
 
 const enableBanner = backgroundWallpaper.mode === "banner";
-const isMusicPage = /\/music\/?$/.test(Astro.url.pathname);
-const showMusicFeatures =
-	isMusicPage ||
-	musicPlayerConfig.showMiniPlayer ||
-	musicPlayerConfig.showInNavbar;
 
 let pageTitle: string;
 if (title) {
@@ -583,12 +575,10 @@ const siteLang = lang.replace("_", "-");
     <div id="progress-bar"></div>
     <ScrollProgressBar />
     {siteConfig.overlays?.titleChange?.enable && <TitleChange />}
-    {showMusicFeatures && <GlobalAudio />}
 
     <!-- 页面顶部渐变高光效果 - 只在full和semifull模式下显示 -->
     {shouldShowTopHighlight && <div class="top-gradient-highlight" />}
     <ConfigCarrier />
-    {showMusicFeatures && <MusicManager />}
     <slot />
 
 
