@@ -9,7 +9,7 @@ interface Props {
 
 const processedLinks = Astro.props.links;
 ---
-<div id="nav-menu-panel" inert class:list={["float-panel float-panel-closed transition-all fixed right-4 px-2 py-2 max-h-[80vh] overflow-y-auto"]}>
+<div id="nav-menu-panel" inert class:list={["float-panel float-panel-closed transition-all fixed right-3 sm:right-4 p-2 max-h-[80dvh] overflow-y-auto"]}>
     {processedLinks.map((link, index) => (
         <div class="mobile-menu-item">
             {link.children && link.children.length > 0 ? (
@@ -17,33 +17,33 @@ const processedLinks = Astro.props.links;
                 <div class="mobile-dropdown" data-mobile-dropdown>
                     <button
                         type="button"
-                        class="group flex justify-between items-center py-2 pl-3 pr-1 rounded-lg gap-8 w-full text-left
+                        class="group flex justify-between items-center min-h-[44px] py-2.5 pl-3 pr-2 rounded-lg gap-4 w-full text-left
                             hover:bg-(--btn-plain-bg-hover) active:bg-(--btn-plain-bg-active) transition"
                         data-mobile-dropdown-trigger
                         aria-expanded="false"
                         aria-controls={`mobile-submenu-${index}`}
                     >
-                        <div class="flex items-center transition text-black/75 dark:text-white/75 font-bold group-hover:text-(--primary) group-active:text-(--primary)">
-							{link.icon && <Icon is:inline name={link.icon} class="text-[1.1rem] mr-2" />}
-                            {link.name}
+                        <div class="flex items-center min-w-0 transition text-black/75 dark:text-white/75 font-bold group-hover:text-(--primary) group-active:text-(--primary)">
+							{link.icon && <Icon is:inline name={link.icon} class="text-[1.1rem] mr-2 shrink-0" />}
+                            <span class="truncate">{link.name}</span>
                         </div>
                         <Icon is:inline name="material-symbols:keyboard-arrow-down-rounded"
-                              class="transition text-[1.25rem] text-(--primary) mobile-dropdown-arrow duration-200"
+                              class="transition text-[1.25rem] text-(--primary) mobile-dropdown-arrow duration-200 shrink-0"
                         />
                     </button>
                     <div id={`mobile-submenu-${index}`} inert class="mobile-submenu" data-mobile-submenu>
                         {link.children.map((child) => (
                             <a href={child.external ? child.url : url(child.url)}
-                               class="group flex justify-between items-center py-2 pl-6 pr-1 rounded-lg gap-8
+                               class="group flex justify-between items-center min-h-[44px] py-2.5 pl-6 pr-2 rounded-lg gap-4
                                    hover:bg-(--btn-plain-bg-hover) active:bg-(--btn-plain-bg-active) transition"
                                target={child.external ? "_blank" : null}
                             >
-                                <div class="flex items-center transition text-black/60 dark:text-white/60 font-medium group-hover:text-(--primary) group-active:text-(--primary)">
-									{child.icon && <Icon is:inline name={child.icon} class="text-[1.1rem] mr-2" />}
-                                    {child.name}
+                                <div class="flex items-center min-w-0 transition text-black/60 dark:text-white/60 font-medium group-hover:text-(--primary) group-active:text-(--primary)">
+									{child.icon && <Icon is:inline name={child.icon} class="text-[1.1rem] mr-2 shrink-0" />}
+                                    <span class="truncate">{child.name}</span>
                                 </div>
                                 {child.external && <Icon is:inline name="fa7-solid:arrow-up-right-from-square"
-                                      class="transition text-[0.75rem] text-black/25 dark:text-white/25 -translate-x-1"
+                                      class="transition text-[0.75rem] text-black/25 dark:text-white/25 shrink-0"
                                 />}
                             </a>
                         ))}
@@ -51,20 +51,20 @@ const processedLinks = Astro.props.links;
                 </div>
             ) : (
                 /* 普通链接项目 */
-                <a href={link.external ? link.url : url(link.url)} class="group flex justify-between items-center py-2 pl-3 pr-1 rounded-lg gap-8
+                <a href={link.external ? link.url : url(link.url)} class="group flex justify-between items-center min-h-[44px] py-2.5 pl-3 pr-2 rounded-lg gap-4
                     hover:bg-(--btn-plain-bg-hover) active:bg-(--btn-plain-bg-active) transition
                 "
                    target={link.external ? "_blank" : null}
                 >
-                    <div class="flex items-center transition text-black/75 dark:text-white/75 font-bold group-hover:text-(--primary) group-active:text-(--primary)">
-						{link.icon && <Icon is:inline name={link.icon} class="text-[1.1rem] mr-2" />}
-                        {link.name}
+                    <div class="flex items-center min-w-0 transition text-black/75 dark:text-white/75 font-bold group-hover:text-(--primary) group-active:text-(--primary)">
+						{link.icon && <Icon is:inline name={link.icon} class="text-[1.1rem] mr-2 shrink-0" />}
+                        <span class="truncate">{link.name}</span>
                     </div>
 					{!link.external && <Icon is:inline name="material-symbols:chevron-right-rounded"
-                          class="transition text-[1.25rem] text-(--primary)"
+                          class="transition text-[1.25rem] text-(--primary) shrink-0"
                     />}
 					{link.external && <Icon is:inline name="fa7-solid:arrow-up-right-from-square"
-                          class="transition text-[0.75rem] text-black/25 dark:text-white/25 -translate-x-1"
+                          class="transition text-[0.75rem] text-black/25 dark:text-white/25 shrink-0"
                     />}
                 </a>
             )}

@@ -40,7 +40,7 @@ const hideSidebarOnPostPage =
   <div
     id="floating-toc-panel"
     inert
-    class="floating-toc-panel hide w-80 max-h-96 overflow-hidden rounded-2xl shadow-2xl backdrop-blur-lg border border-white/20 dark:border-white/10 md:w-80 w-[calc(100vw-2rem)] md:max-h-96 max-h-[calc(100vh-8rem)]"
+    class="floating-toc-panel hide w-[calc(100vw-1.5rem)] md:w-80 max-h-[calc(100dvh-8rem)] md:max-h-96 overflow-hidden rounded-2xl shadow-2xl backdrop-blur-lg border border-white/20 dark:border-white/10"
     style="background-color: var(--card-bg-transparent);"
     >
     <div
@@ -56,7 +56,7 @@ const hideSidebarOnPostPage =
         <button
             onclick="window.toggleFloatingTOC()"
             aria-label="Close TOC"
-            class="btn-plain rounded-lg h-8 w-8 active:scale-90"
+            class="btn-plain rounded-lg h-10 w-10 sm:h-8 sm:w-8 active:scale-90"
         >
             <Icon is:inline name="material-symbols:close" class="text-lg" />
         </button>

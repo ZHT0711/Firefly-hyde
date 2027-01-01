@@ -38,6 +38,32 @@
   }
 }
 
+@media (max-width: 640px) {
+  .expressive-code {
+    .frame pre {
+      -webkit-overflow-scrolling: touch;
+      overscroll-behavior-x: contain;
+    }
+
+    .frame code {
+      font-size: 0.8125rem;
+    }
+
+    .gutter .ln {
+      padding-inline: 0.5rem 0.65rem;
+    }
+
+    .ec-line .code {
+      padding-inline: 0.75rem;
+    }
+
+    .ec-collapse__toggle {
+      min-height: 2.75rem;
+      padding-inline: 1rem;
+    }
+  }
+}
+
 :root.dark .expressive-code .gutter .ln {
   color: #9ba3b4 !important;
 }

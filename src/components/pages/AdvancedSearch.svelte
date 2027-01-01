@@ -212,14 +212,14 @@ function handleKeydown(event: KeyboardEvent) {
 }
 </script>
 
-<div class="card-base px-6 py-6 md:px-9 md:py-6 mb-4 rounded-(--radius-large)">
+<div class="card-base px-0 py-4 sm:px-6 sm:py-6 md:px-9 md:py-6 mb-4 rounded-(--radius-large)">
     <!-- Title Section -->
     <div class="mb-4">
         <div class="flex items-center gap-3 mb-3">
-            <div class="h-8 w-8 rounded-lg bg-(--primary) flex items-center justify-center text-(--primary-fg)">
+            <div class="h-8 w-8 rounded-lg bg-(--primary) flex items-center justify-center text-(--primary-fg) shrink-0">
                 <Icon icon="material-symbols:search" class="text-[1.5rem]"></Icon>
             </div>
-            <h1 class="text-3xl font-bold text-90">
+            <h1 class="text-2xl sm:text-3xl font-bold text-90">
                 {title}
             </h1>
         </div>
@@ -232,13 +232,13 @@ function handleKeydown(event: KeyboardEvent) {
 
     <!-- Search Bar -->
     <div class="relative flex">
-        <div class="relative flex-1">
+        <div class="relative flex-1 min-w-0">
             <div class="absolute inset-y-0 left-0 flex items-center pl-3 pointer-events-none">
                 <Icon icon="material-symbols:search" class="text-2xl text-50" />
             </div>
             <input
                 type="text"
-                class="block w-full p-4 pl-10 text-sm bg-transparent border border-black/10 dark:border-white/10 rounded-lg focus:ring-2 focus:ring-(--primary) focus:border-(--primary) hover:border-black/20 dark:hover:border-white/20 text-75 placeholder:opacity-50 transition-colors outline-hidden"
+                class="block w-full p-3.5 sm:p-4 pl-10 text-base sm:text-sm bg-transparent border border-black/10 dark:border-white/10 rounded-lg focus:ring-2 focus:ring-(--primary) focus:border-(--primary) hover:border-black/20 dark:hover:border-white/20 text-75 placeholder:opacity-50 transition-colors outline-hidden"
                 placeholder={i18n(I18nKey.search)}
                 aria-label={i18n(I18nKey.search)}
                 bind:value={keyword}
@@ -253,9 +253,9 @@ function handleKeydown(event: KeyboardEvent) {
     <!-- Results Area -->
     <div>
         {#if loadError}
-            <div class="card-base p-10 text-center text-50 rounded-(--radius-large)" role="alert">
+            <div class="card-base p-6 sm:p-10 text-center text-50 rounded-(--radius-large)" role="alert">
                 <p>{i18n(I18nKey.searchUnavailable)}</p>
-                <button class="btn-plain rounded-lg px-4 py-2 mt-3" onclick={search}>{i18n(I18nKey.searchRetry)}</button>
+                <button class="btn-plain rounded-lg min-h-11 px-4 py-2 mt-3" onclick={search}>{i18n(I18nKey.searchRetry)}</button>
             </div>
         {:else if isSearching && results.length === 0}
             <div class="flex justify-center py-10">
@@ -269,13 +269,13 @@ function handleKeydown(event: KeyboardEvent) {
                         aria-selected={idx === activeIndex}
                         class:ring-2={idx === activeIndex}
                         class:ring-(--primary)={idx === activeIndex}
-                        class="card-base p-6 block rounded-(--radius-large) transition"
+                        class="card-base p-4 sm:p-6 block rounded-(--radius-large) transition"
                     >
                         <a href={result.url} class="block group" onmouseenter={() => (activeIndex = idx)}>
-                            <h2 class="mb-2 text-2xl font-bold tracking-tight text-90 group-hover:text-(--primary) transition-colors">
+                            <h2 class="mb-2 text-xl sm:text-2xl font-bold tracking-tight text-90 group-hover:text-(--primary) transition-colors break-words">
                                 {@html result.meta.title}
                             </h2>
-                            <p class="font-normal text-75">
+                            <p class="font-normal text-75 break-words">
                                 {@html result.excerpt}
                             </p>
                         </a>
