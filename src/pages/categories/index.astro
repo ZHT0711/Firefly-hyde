@@ -11,7 +11,7 @@ const totalPosts = categories.reduce((sum, cat) => sum + cat.count, 0);
 
 <MainGridLayout title={i18n(I18nKey.categories)}>
     <!-- 页面标题 -->
-    <div class="card-base px-8 py-6 mb-4">
+    <div class="card-base px-4 sm:px-8 py-4 sm:py-6 mb-4">
         <h1 class="text-2xl font-bold text-(--primary) mb-2">
             {i18n(I18nKey.categories)}
         </h1>
@@ -26,7 +26,7 @@ const totalPosts = categories.reduce((sum, cat) => sum + cat.count, 0);
             categories.map((category, index) => (
                 <a
                     href={category.url}
-                    class="card-base p-6 flex items-center gap-4 group onload-animation"
+                    class="card-base p-4 sm:p-6 flex items-center gap-4 group onload-animation"
                     style={`animation-delay: calc(var(--content-delay) + ${index * 50}ms);`}
                 >
                     <div class="shrink-0 w-14 h-14 rounded-full bg-(--primary)/10 group-hover:bg-(--primary)/20 flex items-center justify-center transition-colors">
@@ -57,7 +57,7 @@ const totalPosts = categories.reduce((sum, cat) => sum + cat.count, 0);
     <!-- 空状态 -->
     {
         categories.length === 0 && (
-            <div class="card-base px-8 py-12 text-center">
+            <div class="card-base px-4 sm:px-8 py-10 sm:py-12 text-center">
                 <Icon is:inline
                     name="material-symbols:folder-off"
                     class="text-5xl text-30 mx-auto mb-4"

@@ -17,7 +17,7 @@ const counts = { ...playlistCounts, all: musicList.length };
 
 <MainGridLayout title={i18n(I18nKey.music)} description={i18n(I18nKey.music)}>
   <h1 class="sr-only">{i18n(I18nKey.music)}</h1>
-  <div class="py-8 px-4">
+  <div class="py-4 sm:py-8 px-0 sm:px-4">
     <MusicPlayer
       list={musicList}
       playlists={playlists}

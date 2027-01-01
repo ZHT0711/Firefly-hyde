@@ -52,8 +52,8 @@ const { headings } = Astro.props;
 
   @media (max-width: 480px) {
     .floating-controls-container {
-      right: 0.5rem;
-      bottom: 4rem;
+      right: max(0.5rem, env(safe-area-inset-right));
+      bottom: calc(3.5rem + env(safe-area-inset-bottom));
     }
   }
 
