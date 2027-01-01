@@ -17,7 +17,6 @@ Firefly 项目中所有可复用组件的集中管理。组件按照功能和职
 - `PostCard.astro` - 文章卡片组件
 - `PostMeta.astro` - 文章元数据组件
 - `PostPage.astro` - 文章页面布局组件
-- `SideBar.astro` - 侧边栏组件
 
 ### 🎮 controls/ - 导航和交互控件
 
@@ -32,26 +31,17 @@ Firefly 项目中所有可复用组件的集中管理。组件按照功能和职
 - `ScrollDownIndicator.astro` - 向下滚动指示器
 
 **交互组件**
-- `ArchivePanel.svelte` - 归档面板组件
-- `DisplaySettings.svelte` - 显示设置组件
-- `DisplaySettingsIntegrated.svelte` - 集成显示设置组件
-- `LayoutSwitchButton.svelte` - 布局切换按钮
-- `LightDarkSwitch.svelte` - 主题切换组件
-- `Search.svelte` - 搜索功能组件
-- `WallpaperSwitch.svelte` - 壁纸模式切换组件
+- `LightDarkSwitch.astro` - 主题切换组件
 
 ### 🔧 common/ - 公共可复用组件
 
 通用的 UI 组件和工具组件，支持跨项目复用。
 
 **基础 UI 组件**
-- `ButtonLink.astro` - 链接按钮
-- `ButtonTag.astro` - 标签按钮
-- `DropdownItem.astro` / `.svelte` - 下拉选项
-- `DropdownPanel.astro` / `.svelte` - 下拉面板容器
+- `DropdownItem.astro` - 下拉选项
+- `DropdownPanel.astro` - 下拉面板容器
 - `FloatingButton.astro` - 悬浮按钮基础组件
 - `Icon.svelte` - 图标组件（带加载状态和错误处理）
-- `WidgetLayout.astro` - 小部件布局容器
 
 **内容和展示组件**
 - `CoverImage.astro` - 封面图组件（支持本地图片和随机图API）
@@ -65,19 +55,10 @@ Firefly 项目中所有可复用组件的集中管理。组件按照功能和职
 
 ### 🧩 widget/ - 小部件
 
-侧边栏中使用的各种功能小部件。
+页面中使用的功能小部件。
 
-- `Advertisement.astro` - 广告组件
-- `Announcement.astro` - 公告组件
-- `Calendar.astro` - 日历组件
-- `Categories.astro` - 分类组件
-- `Music.astro` - 音乐播放器小部件
-- `Profile.astro` - 个人信息/社交链接小部件
-- `SidebarTOC.astro` - 侧边栏目录组件
-- `SiteInfo.astro` - 站点信息组件
-- `SiteStats.astro` - 站点统计组件
-- `SpineModel.astro` - Spine 看板娘组件
-- `Tags.astro` - 标签组件
+- `AiSummary.astro` - AI 摘要组件
+- `WelcomeToast.astro` - 欢迎提示组件
 
 ### ✨ features/ - 全局功能特效组件
 
@@ -93,7 +74,6 @@ Firefly 项目中所有可复用组件的集中管理。组件按照功能和职
 - `EncryptedContent.astro` - 加密内容组件
 - `EncryptedPost.astro` - 加密文章组件
 - `Live2DWidget.astro` - Live2D 看板娘组件
-- `MusicPlayer.astro` - 音乐播放器 UI 视图控制器（纯 UI，委托 MusicManager 进行播放控制）
 - `SakuraEffect.astro` - 樱花飘落特效
 - `SpineModel.astro` - Spine 看板娘组件
 - `TypewriterText.astro` - 打字机动画效果

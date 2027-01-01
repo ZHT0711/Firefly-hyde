@@ -13,17 +13,21 @@ import {
 } from "@/utils/search-results";
 import { url as formatUrl } from "@/utils/url-utils";
 
-export let title = i18n(I18nKey.search);
-export let description = "";
-let keyword = "";
-let results: SearchResult[] = [];
-let isSearching = false;
-let loadError = false;
-let pageError = false;
+interface Props {
+	title?: string;
+	description?: string;
+}
+
+let { title = i18n(I18nKey.search), description = "" }: Props = $props();
+let keyword = $state("");
+let results = $state<SearchResult[]>([]);
+let isSearching = $state(false);
+let loadError = $state(false);
+let pageError = $state(false);
 let batch: AbortController | undefined;
-let remaining: ResultLoader<SearchResult>[] = [];
-let nextOffset = 0;
-let activeIndex = -1;
+let remaining = $state<ResultLoader<SearchResult>[]>([]);
+let nextOffset = $state(0);
+let activeIndex = $state(-1);
 const PAGE_SIZE = 20;
 const requests = createRequestGate();
 let debounceTimer: ReturnType<typeof setTimeout> | undefined;
@@ -214,8 +218,8 @@ function handleKeydown(event: KeyboardEvent) {
                 class="block w-full p-4 pl-10 text-sm bg-transparent border border-black/10 dark:border-white/10 rounded-lg focus:ring-2 focus:ring-(--primary) focus:border-(--primary) hover:border-black/20 dark:hover:border-white/20 text-75 placeholder:opacity-50 transition-colors outline-hidden"
                 placeholder={i18n(I18nKey.search)}
                 bind:value={keyword}
-                on:input={handleInput}
-                on:keydown={handleKeydown}
+                oninput={handleInput}
+                onkeydown={handleKeydown}
             >
         </div>
     </div>
@@ -227,7 +231,7 @@ function handleKeydown(event: KeyboardEvent) {
         {#if loadError}
             <div class="card-base p-10 text-center text-50 rounded-(--radius-large)" role="alert">
                 <p>{i18n(I18nKey.searchUnavailable)}</p>
-                <button class="btn-plain rounded-lg px-4 py-2 mt-3" on:click={search}>{i18n(I18nKey.searchRetry)}</button>
+                <button class="btn-plain rounded-lg px-4 py-2 mt-3" onclick={search}>{i18n(I18nKey.searchRetry)}</button>
             </div>
         {:else if isSearching && results.length === 0}
             <div class="flex justify-center py-10">
@@ -243,7 +247,7 @@ function handleKeydown(event: KeyboardEvent) {
                         class:ring-(--primary)={idx === activeIndex}
                         class="card-base p-6 block rounded-(--radius-large) transition"
                     >
-                        <a href={result.url} class="block group" on:mouseenter={() => (activeIndex = idx)}>
+                        <a href={result.url} class="block group" onmouseenter={() => (activeIndex = idx)}>
                             <h5 class="mb-2 text-2xl font-bold tracking-tight text-90 group-hover:text-(--primary) transition-colors">
                                 {@html result.meta.title}
                             </h5>
@@ -257,10 +261,10 @@ function handleKeydown(event: KeyboardEvent) {
             {#if pageError}
                 <div class="card-base p-6 mt-4 text-center text-50 rounded-(--radius-large)" role="alert">
                     <p>{i18n(I18nKey.searchPageUnavailable)}</p>
-                    <button class="btn-plain rounded-lg px-4 py-2 mt-3" disabled={isSearching} on:click={loadMore}>{i18n(I18nKey.searchRetryPage)}</button>
+                    <button class="btn-plain rounded-lg px-4 py-2 mt-3" disabled={isSearching} onclick={loadMore}>{i18n(I18nKey.searchRetryPage)}</button>
                 </div>
             {:else if nextOffset < remaining.length}
-                <button class="btn-plain rounded-lg px-4 py-3 mt-4" disabled={isSearching} on:click={loadMore}>
+                <button class="btn-plain rounded-lg px-4 py-3 mt-4" disabled={isSearching} onclick={loadMore}>
                     {isSearching ? i18n(I18nKey.searchLoading) : i18n(I18nKey.searchViewMore).replace("{count}", String(remaining.length - nextOffset))}
                 </button>
             {/if}

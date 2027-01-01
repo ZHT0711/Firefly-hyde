@@ -1,41 +1,127 @@
 import { readFileSync } from "node:fs";
 import path from "node:path";
 import { expect, test } from "@playwright/test";
+import ts from "typescript";
+
+const ADMIN_CLIENT_ROUTE = "/__test__/admin-gist-client.js";
+
+function transpileTsModule(source: string): string {
+	return ts.transpileModule(source, {
+		compilerOptions: {
+			module: ts.ModuleKind.ESNext,
+			target: ts.ScriptTarget.ES2022,
+		},
+	}).outputText;
+}
+
+const adminClientJs = transpileTsModule(
+	readFileSync(
+		path.resolve(process.cwd(), "src/utils/admin-gist-client.ts"),
+		"utf8",
+	),
+);
+
+interface AdminPageFixtureOptions {
+	pageTitle: string;
+	heading: string;
+	tokenInputId: string;
+	adminUrl: string;
+	mainDataAttributes: Record<string, string>;
+	replacements?: Array<[RegExp | string, string]>;
+}
+
+function escapeAttr(value: string): string {
+	return value
+		.replace(/&/g, "&amp;")
+		.replace(/"/g, "&quot;")
+		.replace(/</g, "&lt;")
+		.replace(/>/g, "&gt;");
+}
 
 function loadAdminPageHtml(
 	filePath: string,
-	replacements: Array<[RegExp | string, string]>,
+	options: AdminPageFixtureOptions,
 ): string {
-	let src = readFileSync(path.resolve(process.cwd(), filePath), "utf8");
-	// Strip Astro frontmatter block
-	src = src.replace(/^---[\s\S]*?---\s*/, "");
-	for (const [pattern, value] of replacements) {
-		src = src.replace(pattern, value);
+	let pageSrc = readFileSync(path.resolve(process.cwd(), filePath), "utf8");
+	// Strip Astro frontmatter block and <AdminGistLayout ...> wrapper
+	pageSrc = pageSrc.replace(/^---[\s\S]*?---\s*/, "");
+	pageSrc = pageSrc.replace(/^<AdminGistLayout[\s\S]*?>\s*/, "");
+	pageSrc = pageSrc.replace(/\s*<\/AdminGistLayout>\s*$/, "");
+
+	for (const [pattern, value] of options.replacements ?? []) {
+		pageSrc = pageSrc.replace(pattern, value);
 	}
-	return `<!doctype html>\n${src}`;
+
+	let headSlot = "";
+	pageSrc = pageSrc.replace(
+		/<style\s+is:inline\s+slot="head">([\s\S]*?)<\/style>/,
+		(_match, css: string) => {
+			headSlot = `<style>${css}</style>`;
+			return "";
+		},
+	);
+
+	pageSrc = pageSrc.replace(
+		/<script>([\s\S]*?)<\/script>/,
+		(_match, scriptTs: string) => {
+			const transpiled = transpileTsModule(scriptTs).replace(
+				/["']@\/utils\/admin-gist-client["']/g,
+				`"${ADMIN_CLIENT_ROUTE}"`,
+			);
+			return `<script type="module">${transpiled}</script>`;
+		},
+	);
+
+	let layoutSrc = readFileSync(
+		path.resolve(process.cwd(), "src/layouts/AdminGistLayout.astro"),
+		"utf8",
+	);
+	layoutSrc = layoutSrc.replace(/^---[\s\S]*?---\s*/, "");
+
+	const dataAttrStr = Object.entries(options.mainDataAttributes)
+		.map(([k, v]) => `${k}="${escapeAttr(v)}"`)
+		.join(" ");
+
+	layoutSrc = layoutSrc
+		.replace(/\{pageTitle\}/g, options.pageTitle)
+		.replace(/\{heading\}/g, options.heading)
+		.replace(/\{adminUrl\}/g, `"${escapeAttr(options.adminUrl)}"`)
+		.replace(/\{tokenInputId\}/g, `"${escapeAttr(options.tokenInputId)}"`)
+		.replace(/\{\.\.\.mainDataAttributes\}/g, dataAttrStr)
+		.replace(/class=\{tokenRowClass\}\s+style=\{tokenRowStyle\}/g, "")
+		.replace(/class=\{tokenInputClass\}\s+style=\{tokenInputStyle\}/g, "")
+		.replace(/\{tokenHintText\}/g, "")
+		.replace(
+			/href=\{`https:\/\/github\.com\/settings\/tokens\/new\?scopes=gist&description=\$\{encodeURIComponent\(tokenLinkDescription\)\}`\}/g,
+			'href="https://github.com/settings/tokens/new"',
+		)
+		.replace(/<slot\s+name="head"\s*\/>/, headSlot)
+		.replace(/<slot\s*\/>/, pageSrc);
+
+	return `<!doctype html>\n${layoutSrc}`;
 }
 
 test("admin moments page blocks DOM XSS from localStorage images and Gist payloads", async ({
 	page,
 }) => {
-	const momentsHtml = loadAdminPageHtml("src/pages/admin/moments.astro", [
-		[/href=\{url\("\/admin\/"\)\}/g, 'href="/Firefly-hyde/admin/"'],
-		[/href=\{url\("\/moments\/"\)\}/g, 'href="/Firefly-hyde/moments/"'],
-		[
-			/data-gist=\{externalMomentsConfig\.gistId \|\| ""\}/,
-			'data-gist="test-moments-gist"',
-		],
-		[
-			/data-file=\{externalMomentsConfig\.fileName \|\| "moments\.json"\}/,
-			'data-file="moments.json"',
-		],
-		[
-			/data-admin-url=\{url\("\/admin\/"\)\}/,
-			'data-admin-url="/Firefly-hyde/admin/"',
-		],
-		[/<style is:inline>/g, "<style>"],
-		[/<script is:inline/g, "<script"],
-	]);
+	const momentsHtml = loadAdminPageHtml("src/pages/admin/moments.astro", {
+		pageTitle: "写说说",
+		heading: "写说说",
+		tokenInputId: "token-manual",
+		adminUrl: "/Firefly-hyde/admin/",
+		mainDataAttributes: {
+			"data-gist": "test-moments-gist",
+			"data-file": "moments.json",
+		},
+	});
+
+	await page.route(`**${ADMIN_CLIENT_ROUTE}`, async (route) => {
+		await route.fulfill({
+			status: 200,
+			contentType: "application/javascript; charset=utf-8",
+			body: adminClientJs,
+		});
+	});
 
 	await page.addInitScript(() => {
 		sessionStorage.setItem("admin_auth", "1");
@@ -130,31 +216,30 @@ test("admin moments page blocks DOM XSS from localStorage images and Gist payloa
 test("admin notebooks page blocks DOM XSS in entry list and Markdown preview", async ({
 	page,
 }) => {
-	const notebooksHtml = loadAdminPageHtml("src/pages/admin/notebooks.astro", [
-		[/href=\{url\("\/admin\/"\)\}/g, 'href="/Firefly-hyde/admin/"'],
-		[
-			/href=\{url\("\/life\/notebooks\/"\)\}/g,
-			'href="/Firefly-hyde/life/notebooks/"',
+	const notebooksHtml = loadAdminPageHtml("src/pages/admin/notebooks.astro", {
+		pageTitle: "笔记管理",
+		heading: "笔记管理",
+		tokenInputId: "token-input",
+		adminUrl: "/Firefly-hyde/admin/",
+		mainDataAttributes: {
+			"data-gists": JSON.stringify({ work: "test-nb-gist" }),
+			"data-templates": "[]",
+		},
+		replacements: [
+			[
+				/\{notebookList\.map\([\s\S]*?\)\}/,
+				'<button type="button" class="notebook-tab" data-notebook="work">work</button>',
+			],
 		],
-		[
-			/\{notebookList\.map\([\s\S]*?\)\}/,
-			'<button class="notebook-tab" data-notebook="work">work</button>',
-		],
-		[
-			/data-gists=\{JSON\.stringify\(externalNotebooksConfig\.notebookGists \|\| \{\}\)\}/,
-			'data-gists="{&quot;work&quot;:&quot;test-nb-gist&quot;}"',
-		],
-		[
-			/data-templates=\{JSON\.stringify\(externalNotebooksConfig\.templates \|\| \[\]\)\}/,
-			'data-templates="[]"',
-		],
-		[
-			/data-admin-url=\{url\("\/admin\/"\)\}/,
-			'data-admin-url="/Firefly-hyde/admin/"',
-		],
-		[/<style is:inline>/g, "<style>"],
-		[/<script is:inline/g, "<script"],
-	]);
+	});
+
+	await page.route(`**${ADMIN_CLIENT_ROUTE}`, async (route) => {
+		await route.fulfill({
+			status: 200,
+			contentType: "application/javascript; charset=utf-8",
+			body: adminClientJs,
+		});
+	});
 
 	await page.addInitScript(() => {
 		sessionStorage.setItem("admin_auth", "1");
