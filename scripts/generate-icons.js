@@ -5,10 +5,10 @@
  * 使用方法：node scripts/generate-icons.js
  */
 
-import { readFileSync, writeFileSync, readdirSync, statSync } from "fs";
-import { join, dirname } from "path";
-import { fileURLToPath } from "url";
-import { getIconData, iconToSVG, iconToHTML, replaceIDs } from "@iconify/utils";
+import { readdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
+import { dirname, join, relative, resolve } from "node:path";
+import { fileURLToPath } from "node:url";
+import { getIconData, iconToHTML, iconToSVG, replaceIDs } from "@iconify/utils";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const ROOT_DIR = join(__dirname, "..");
@@ -76,8 +76,7 @@ function extractIconNames(content) {
 	];
 
 	for (const pattern of patterns) {
-		let match;
-		while ((match = pattern.exec(content)) !== null) {
+		for (const match of content.matchAll(pattern)) {
 			icons.add(match[1]);
 		}
 	}
@@ -101,7 +100,12 @@ async function loadIconSet(prefix) {
 
 	try {
 		// 动态导入图标集 JSON
-		const iconSetPath = join(ROOT_DIR, "node_modules", packageName, "icons.json");
+		const iconSetPath = join(
+			ROOT_DIR,
+			"node_modules",
+			packageName,
+			"icons.json",
+		);
 		const data = JSON.parse(readFileSync(iconSetPath, "utf-8"));
 		iconSetCache.set(prefix, data);
 		return data;
@@ -197,6 +201,56 @@ export default iconSvgData;
 }
 
 /**
+ * 解析源文件对 .svelte 文件的引用，用于检测未被引用的 Svelte 组件
+ */
+function resolveSvelteImport(specifier, importerFile) {
+	if (specifier.startsWith("@components/")) {
+		return resolve(
+			SRC_DIR,
+			"components",
+			specifier.slice("@components/".length),
+		);
+	}
+	if (specifier.startsWith("@layouts/")) {
+		return resolve(SRC_DIR, "layouts", specifier.slice("@layouts/".length));
+	}
+	if (specifier.startsWith("@/")) {
+		return resolve(SRC_DIR, specifier.slice(2));
+	}
+	if (specifier.startsWith(".")) {
+		return resolve(dirname(importerFile), specifier);
+	}
+	return null;
+}
+
+function findImportedSvelteFiles(srcDir) {
+	const imported = new Set();
+	const sourceFiles = getAllFiles(srcDir, [
+		".astro",
+		".svelte",
+		".ts",
+		".tsx",
+		".js",
+		".jsx",
+		".mjs",
+		".mdx",
+	]);
+	const importPattern = /(?:from\s+|import\s*\(\s*)["']([^"']+\.svelte)["']/g;
+
+	for (const sourceFile of sourceFiles) {
+		const content = readFileSync(sourceFile, "utf-8");
+		for (const match of content.matchAll(importPattern)) {
+			const resolved = resolveSvelteImport(match[1], sourceFile);
+			if (resolved) {
+				imported.add(resolved);
+			}
+		}
+	}
+
+	return imported;
+}
+
+/**
  * 主函数
  */
 async function main() {
@@ -205,6 +259,16 @@ async function main() {
 	// 获取所有源文件
 	const files = getAllFiles(SRC_DIR);
 	console.log(`📁 找到 ${files.length} 个源文件\n`);
+
+	// 检查是否存在未被任何源文件引用的 .svelte 组件
+	const importedSvelteFiles = findImportedSvelteFiles(SRC_DIR);
+	for (const file of files) {
+		if (!importedSvelteFiles.has(resolve(file))) {
+			console.warn(
+				`⚠️  未被引用的 Svelte 组件（可能引入无用图标）: ${relative(ROOT_DIR, file)}`,
+			);
+		}
+	}
 
 	// 收集所有使用的图标
 	const allIcons = new Set();
@@ -263,7 +327,9 @@ async function main() {
 	writeFileSync(OUTPUT_FILE, output, "utf-8");
 
 	console.log(`\n📝 已生成: ${OUTPUT_FILE}`);
-	console.log(`📦 文件大小: ${(Buffer.byteLength(output, "utf-8") / 1024).toFixed(2)} KB\n`);
+	console.log(
+		`📦 文件大小: ${(Buffer.byteLength(output, "utf-8") / 1024).toFixed(2)} KB\n`,
+	);
 }
 
 main().catch(console.error);

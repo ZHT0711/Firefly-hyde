@@ -164,9 +164,6 @@ importers:
       sharp:
         specifier: ^0.35.2
         version: 0.35.2
-      stylus:
-        specifier: ^0.64.0
-        version: 0.64.0
       svelte:
         specifier: ^5.56.3
         version: 5.56.3
@@ -5870,7 +5867,8 @@ packages:
 
 snapshots:
 
-  '@adobe/css-tools@4.3.3': {}
+  '@adobe/css-tools@4.3.3':
+    optional: true
 
   '@antfu/install-pkg@1.1.0':
     dependencies:
@@ -9389,6 +9387,7 @@ snapshots:
       minipass: 7.1.2
       package-json-from-dist: 1.0.1
       path-scurry: 1.11.1
+    optional: true
 
   glob@11.1.0:
     dependencies:
@@ -9898,6 +9897,7 @@ snapshots:
       '@isaacs/cliui': 8.0.2
     optionalDependencies:
       '@pkgjs/parseargs': 0.11.0
+    optional: true
 
   jackspeak@4.1.1:
     dependencies:
@@ -10047,7 +10047,8 @@ snapshots:
 
   longest-streak@3.1.0: {}
 
-  lru-cache@10.4.3: {}
+  lru-cache@10.4.3:
+    optional: true
 
   lru-cache@11.2.4: {}
 
@@ -10683,6 +10684,7 @@ snapshots:
   minimatch@9.0.5:
     dependencies:
       brace-expansion: 2.0.2
+    optional: true
 
   minipass@7.1.2: {}
 
@@ -10904,6 +10906,7 @@ snapshots:
     dependencies:
       lru-cache: 10.4.3
       minipass: 7.1.2
+    optional: true
 
   path-scurry@2.0.1:
     dependencies:
@@ -11676,7 +11679,8 @@ snapshots:
       '@bruits/satteri-wasm32-wasi': 0.9.1
       '@bruits/satteri-win32-x64-msvc': 0.9.1
 
-  sax@1.4.3: {}
+  sax@1.4.3:
+    optional: true
 
   sax@1.6.0: {}
 
@@ -11986,6 +11990,7 @@ snapshots:
       source-map: 0.7.6
     transitivePeerDependencies:
       - supports-color
+    optional: true
 
   subset-font@2.5.0:
     dependencies:
