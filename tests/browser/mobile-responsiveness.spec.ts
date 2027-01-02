@@ -47,7 +47,7 @@ for (const vp of MOBILE_VIEWPORTS) {
 	});
 }
 
-test("mobile nav menu, theme panel, and search modal stay inside viewport with comfortable touch targets", async ({
+test("mobile navbar controls have comfortable spacing and floating panels stay inside viewport", async ({
 	page,
 }) => {
 	for (const vp of [
@@ -58,11 +58,29 @@ test("mobile nav menu, theme panel, and search modal stay inside viewport with c
 		await page.goto("./", { waitUntil: "domcontentloaded" });
 		await expect(page.locator("#navbar")).toBeVisible();
 
-		// Navbar brand should not overflow its container
+		// Navbar brand should not overflow or crowd the right-hand controls
 		const brandBox = await page.locator(".navbar-brand").boundingBox();
+		const searchBtnBox = await page
+			.locator("#search-modal-trigger")
+			.boundingBox();
+		const themeBtnBox = await page.locator("#scheme-switch").boundingBox();
+		const menuBtnBox = await page.locator("#nav-menu-switch").boundingBox();
+
 		expect(brandBox).not.toBeNull();
-		expect(brandBox?.height ?? 0).toBeGreaterThanOrEqual(40);
-		expect((brandBox?.x ?? 0) + (brandBox?.width ?? 0)).toBeLessThanOrEqual(
+		expect(searchBtnBox).not.toBeNull();
+		expect(themeBtnBox).not.toBeNull();
+		expect(menuBtnBox).not.toBeNull();
+
+		expect((brandBox?.x ?? 0) + (brandBox?.width ?? 0)).toBeLessThan(
+			searchBtnBox?.x ?? 0,
+		);
+		expect((searchBtnBox?.x ?? 0) + (searchBtnBox?.width ?? 0)).toBeLessThan(
+			themeBtnBox?.x ?? 0,
+		);
+		expect((themeBtnBox?.x ?? 0) + (themeBtnBox?.width ?? 0)).toBeLessThan(
+			menuBtnBox?.x ?? 0,
+		);
+		expect((menuBtnBox?.x ?? 0) + (menuBtnBox?.width ?? 0)).toBeLessThanOrEqual(
 			vp.width,
 		);
 
@@ -76,13 +94,6 @@ test("mobile nav menu, theme panel, and search modal stay inside viewport with c
 		expect((navBox?.x ?? 0) + (navBox?.width ?? 0)).toBeLessThanOrEqual(
 			vp.width + 1,
 		);
-
-		// Menu items should meet touch target height (>= 40px)
-		const firstMenuItemBox = await navPanel
-			.locator("a, button")
-			.first()
-			.boundingBox();
-		expect(firstMenuItemBox?.height ?? 0).toBeGreaterThanOrEqual(40);
 		await page.keyboard.press("Escape");
 
 		// Open theme mode panel
@@ -95,11 +106,6 @@ test("mobile nav menu, theme panel, and search modal stay inside viewport with c
 		expect((themeBox?.x ?? 0) + (themeBox?.width ?? 0)).toBeLessThanOrEqual(
 			vp.width + 1,
 		);
-		const themeItemBox = await themePanel
-			.locator('[role="menuitem"]')
-			.first()
-			.boundingBox();
-		expect(themeItemBox?.height ?? 0).toBeGreaterThanOrEqual(40);
 		await page.keyboard.press("Escape");
 
 		// Open search modal

@@ -79,7 +79,7 @@ const decodedCategory = decodeURIComponent(categoryName);
 
 <MainGridLayout title={`${decodedCategory} - ${i18n(I18nKey.categories)}`}>
     <!-- 面包屑导航 -->
-    <div class="card-base px-4 sm:px-6 py-3 sm:py-4 mb-6">
+    <div class="card-base px-0 sm:px-6 py-3 sm:py-4 mb-4">
         <nav aria-label={i18n(I18nKey.breadcrumbNavigation)} class="flex flex-wrap items-center gap-2 text-sm text-30">
             <a href="/" aria-label={i18n(I18nKey.home)} class="hover:text-(--primary) transition-colors">
                 <Icon name="material-symbols:home" class="inline-block align-middle" aria-hidden="true" />
@@ -94,7 +94,7 @@ const decodedCategory = decodeURIComponent(categoryName);
     </div>
 
     <!-- 分类标题 -->
-    <div class="card-base px-4 sm:px-8 py-4 sm:py-6 mb-6">
+    <div class="card-base px-0 sm:px-6 py-4 sm:py-6 mb-4">
         <div class="flex items-center gap-4">
             <div class="w-14 h-14 rounded-full bg-(--primary)/10 flex items-center justify-center flex-shrink-0">
                 <Icon name="material-symbols:folder-open" class="text-3xl text-(--primary)" />
@@ -111,7 +111,7 @@ const decodedCategory = decodeURIComponent(categoryName);
     <!-- 标签筛选区域 -->
     {
         tags.length > 0 && (
-            <div class="card-base px-4 sm:px-6 py-4 sm:py-5 mb-6">
+            <div class="card-base px-0 sm:px-6 py-4 sm:py-5 mb-4">
                 <div class="flex items-center gap-3 mb-3">
                     <Icon name="material-symbols:label" class="text-lg text-(--primary)" />
                     <span class="text-sm font-medium text-90">{i18n(I18nKey.tags)}</span>
@@ -121,7 +121,7 @@ const decodedCategory = decodeURIComponent(categoryName);
                     {tags.map((tag: { name: string; count: number }) => (
                         <a
                             href={getTagUrl(tag.name)}
-                            class="btn-regular px-3 py-1.5 text-sm rounded-md
+                            class="btn-regular px-3 py-1.5 text-sm rounded-sm
                                      transition-all duration-200
                                      hover:scale-105 hover:bg-(--primary)/20
                                      active:scale-95"

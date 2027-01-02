@@ -229,23 +229,23 @@ function handleKeydown(event: KeyboardEvent) {
     <!-- Results Area -->
     <div>
         {#if loadError}
-            <div class="card-base p-6 sm:p-10 text-center text-50 rounded-(--radius-large)" role="alert">
+            <div class="card-base px-0 py-6 sm:p-10 text-center text-50 rounded-(--radius-large)" role="alert">
                 <p>{i18n(I18nKey.searchUnavailable)}</p>
-                <button class="btn-plain rounded-lg min-h-11 px-4 py-2 mt-3" onclick={search}>{i18n(I18nKey.searchRetry)}</button>
+                <button class="btn-plain rounded-sm px-4 py-2 mt-3" onclick={search}>{i18n(I18nKey.searchRetry)}</button>
             </div>
         {:else if isSearching && results.length === 0}
             <div class="flex justify-center py-10">
                 <Icon icon="svg-spinners:ring-resize" class="text-4xl text-(--primary)" />
             </div>
         {:else if results.length > 0}
-            <div class="space-y-4">
+            <div class="space-y-2 sm:space-y-4">
                 {#each results as result, idx}
                     <div
                         data-advanced-search-item={idx}
                         aria-selected={idx === activeIndex}
                         class:ring-2={idx === activeIndex}
                         class:ring-(--primary)={idx === activeIndex}
-                        class="card-base p-4 sm:p-6 block rounded-(--radius-large) transition"
+                        class="card-base px-0 py-4 sm:p-6 block rounded-(--radius-large) border-b border-(--line-divider) sm:border-b-0 transition"
                     >
                         <a href={result.url} class="block group" onmouseenter={() => (activeIndex = idx)}>
                             <h2 class="mb-2 text-xl sm:text-2xl font-bold tracking-tight text-90 group-hover:text-(--primary) transition-colors break-words">
