@@ -483,6 +483,18 @@ export const zh_TW: Translation = {
 	[Key.videoNext]: "下一個影片",
 	[Key.videoLoadError]: "影片載入失敗",
 
+	// 無障礙互動標籤與狀態
+	[Key.scrollToContent]: "捲動至正文內容",
+	[Key.searchResultsCount]: "找到 {count} 條搜尋結果",
+	[Key.lightboxOpenImage]: "放大檢視圖片",
+	[Key.copySuccessMessage]: "複製成功，轉載請標註本文網址",
+	[Key.paginationNav]: "分頁導覽",
+	[Key.carouselRegion]: "桌布輪播",
+	[Key.carouselPause]: "暫停輪播",
+	[Key.carouselPlay]: "播放輪播",
+	[Key.carouselPrev]: "上一張桌布",
+	[Key.carouselNext]: "下一張桌布",
+
 	// 無障礙導航與區域標籤
 	[Key.skipToContent]: "跳到主要內容",
 	[Key.primaryNavigation]: "主導航",

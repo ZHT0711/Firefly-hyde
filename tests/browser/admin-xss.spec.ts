@@ -43,10 +43,17 @@ function loadAdminPageHtml(
 	options: AdminPageFixtureOptions,
 ): string {
 	let pageSrc = readFileSync(path.resolve(process.cwd(), filePath), "utf8");
-	// Strip Astro frontmatter block and <AdminGistLayout ...> wrapper
+	// Strip Astro frontmatter block and disabled-route / <AdminGistLayout ...> wrapper
 	pageSrc = pageSrc.replace(/^---[\s\S]*?---\s*/, "");
-	pageSrc = pageSrc.replace(/^<AdminGistLayout[\s\S]*?>\s*/, "");
-	pageSrc = pageSrc.replace(/\s*<\/AdminGistLayout>\s*$/, "");
+	pageSrc = pageSrc.replace(
+		/^\{![A-Za-z0-9_]+\s*\?\s*\(\s*<AdminDisabledPage\s*\/>\s*\)\s*:\s*\(\s*<AdminGistLayout[\s\S]*?>\s*/,
+		"",
+	);
+	pageSrc = pageSrc.replace(/\s*<\/AdminGistLayout>\s*\)\}\s*$/, "");
+	pageSrc = pageSrc.replace(
+		/<AdminToggle\s+id="([^"]+)"[^>]*\/>/g,
+		'<input type="checkbox" id="$1" />',
+	);
 
 	for (const [pattern, value] of options.replacements ?? []) {
 		pageSrc = pageSrc.replace(pattern, value);
@@ -85,6 +92,7 @@ function loadAdminPageHtml(
 	layoutSrc = layoutSrc
 		.replace(/\{pageTitle\}/g, options.pageTitle)
 		.replace(/\{heading\}/g, options.heading)
+		.replace(/\{navLabel\}/g, `"${escapeAttr(options.heading)}"`)
 		.replace(/\{adminUrl\}/g, `"${escapeAttr(options.adminUrl)}"`)
 		.replace(/\{tokenInputId\}/g, `"${escapeAttr(options.tokenInputId)}"`)
 		.replace(/\{\.\.\.mainDataAttributes\}/g, dataAttrStr)
@@ -95,10 +103,20 @@ function loadAdminPageHtml(
 			/href=\{`https:\/\/github\.com\/settings\/tokens\/new\?scopes=gist&description=\$\{encodeURIComponent\(tokenLinkDescription\)\}`\}/g,
 			'href="https://github.com/settings/tokens/new"',
 		)
+		.replace(
+			/<AdminStatusBar[^>]*\/>/g,
+			'<div class="status-bar" id="status-bar" role="status" aria-live="polite" aria-atomic="true"><span class="status-dot" id="status-dot" aria-hidden="true"></span><span id="status-text"></span></div>',
+		)
+		.replace(
+			/<AdminToast[^>]*\/>/g,
+			'<div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true"></div>',
+		)
 		.replace(/<slot\s+name="head"\s*\/>/, headSlot)
 		.replace(/<slot\s*\/>/, pageSrc);
 
-	return `<!doctype html>\n${layoutSrc}`;
+	return layoutSrc.trimStart().startsWith("<!doctype")
+		? layoutSrc
+		: `<!doctype html>\n${layoutSrc}`;
 }
 
 test("admin moments page blocks DOM XSS from localStorage images and Gist payloads", async ({

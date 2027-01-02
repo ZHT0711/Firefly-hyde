@@ -1,4 +1,7 @@
 <script lang="ts">
+import I18nKey from "@i18n/i18nKey";
+import { i18n } from "@i18n/translation";
+
 interface Props {
 	totalItems: number;
 	itemsPerPage: number;
@@ -41,7 +44,7 @@ function goToPage(page: number) {
 </script>
 
 {#if totalPages > 1}
-  <div class="responsive-pagination flex justify-center items-center mt-8">
+  <nav class="responsive-pagination flex justify-center items-center mt-8" aria-label={i18n(I18nKey.paginationNav)}>
     <!-- 移动端简化版分页 -->
     <div class="mobile-pagination items-center gap-3">
       <button
@@ -49,9 +52,9 @@ function goToPage(page: number) {
         class="btn-card overflow-hidden rounded-lg text-(--primary) w-11 h-11 disabled:opacity-50 disabled:cursor-not-allowed"
         onclick={() => goToPage(currentPage - 1)}
         disabled={currentPage === 1}
-        aria-label="上一页"
+        aria-label={i18n(I18nKey.paginationPrev)}
       >
-        <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg>
+        <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
       </button>
 
       <div class="btn-card flex items-center rounded-lg px-4 h-11 gap-1.5">
@@ -65,9 +68,9 @@ function goToPage(page: number) {
         class="btn-card overflow-hidden rounded-lg text-(--primary) w-11 h-11 disabled:opacity-50 disabled:cursor-not-allowed"
         onclick={() => goToPage(currentPage + 1)}
         disabled={currentPage === totalPages}
-        aria-label="下一页"
+        aria-label={i18n(I18nKey.paginationNext)}
       >
-        <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg>
+        <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg>
       </button>
     </div>
 
@@ -78,14 +81,14 @@ function goToPage(page: number) {
         class="btn-card overflow-hidden rounded-lg text-(--primary) w-11 h-11 disabled:opacity-50 disabled:cursor-not-allowed"
         onclick={() => goToPage(currentPage - 1)}
         disabled={currentPage === 1}
-        aria-label="上一页"
+        aria-label={i18n(I18nKey.paginationPrev)}
       >
-        <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg>
+        <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
       </button>
 
       {#each pageNumbers as pageItem}
         {#if pageItem === "..."}
-          <svg class="w-11 h-11 flex items-center justify-center text-neutral-700 dark:text-neutral-300" width="24" height="24" viewBox="0 0 24 24"><path fill="currentColor" d="M6 10c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zm12 0c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zm-6 0c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2z"/></svg>
+          <svg class="w-11 h-11 flex items-center justify-center text-neutral-700 dark:text-neutral-300" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6 10c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zm12 0c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zm-6 0c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2z"/></svg>
         {:else}
           <button
             type="button"
@@ -93,7 +96,7 @@ function goToPage(page: number) {
               ? 'bg-(--primary) text-(--primary-fg)'
               : 'btn-card active:scale-[0.85] text-neutral-700 dark:text-neutral-300'}"
             onclick={() => goToPage(pageItem as number)}
-            aria-label="{String(pageItem)}"
+            aria-label={`${i18n(I18nKey.paginationPage)} ${String(pageItem)}`}
             aria-current={pageItem === currentPage ? 'page' : undefined}
           >
             {pageItem}
@@ -106,12 +109,12 @@ function goToPage(page: number) {
         class="btn-card overflow-hidden rounded-lg text-(--primary) w-11 h-11 disabled:opacity-50 disabled:cursor-not-allowed"
         onclick={() => goToPage(currentPage + 1)}
         disabled={currentPage === totalPages}
-        aria-label="下一页"
+        aria-label={i18n(I18nKey.paginationNext)}
       >
-        <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg>
+        <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg>
       </button>
     </div>
-  </div>
+  </nav>
 {/if}
 
 <style>

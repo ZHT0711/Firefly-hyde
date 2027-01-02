@@ -591,6 +591,15 @@ const siteLang = lang.replace("_", "-");
 
     <!-- 复制内容提示组件 -->
     {siteConfig.overlays?.copyMessage?.enable && <CopyMessage />}
+
+    <!-- 全局无障碍状态播报区域（位于 Swup 容器外以在页面切换时保持挂载） -->
+    <div
+      id="firefly-live-announcer"
+      class="sr-only"
+      role="status"
+      aria-live="polite"
+      aria-atomic="true"
+    ></div>
   </body>
 </html>
 

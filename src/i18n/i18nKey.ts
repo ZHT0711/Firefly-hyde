@@ -480,6 +480,18 @@ enum I18nKey {
 	videoNext = "videoNext",
 	videoLoadError = "videoLoadError",
 
+	// 无障碍交互标签与状态
+	scrollToContent = "scrollToContent",
+	searchResultsCount = "searchResultsCount",
+	lightboxOpenImage = "lightboxOpenImage",
+	copySuccessMessage = "copySuccessMessage",
+	paginationNav = "paginationNav",
+	carouselRegion = "carouselRegion",
+	carouselPause = "carouselPause",
+	carouselPlay = "carouselPlay",
+	carouselPrev = "carouselPrev",
+	carouselNext = "carouselNext",
+
 	// 无障碍导航与区域标签
 	skipToContent = "skipToContent",
 	primaryNavigation = "primaryNavigation",

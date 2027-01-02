@@ -231,6 +231,7 @@ const relatedPosts = await getRelatedPosts(entry, 5);
             <CoverImage
               id="post-cover"
               src={processedImage}
+              alt={entry.data.title}
               basePath={getFileDirFromPath(entry.filePath || '')}
               class="mb-8 rounded-xl banner-container onload-animation"
               preview={false}

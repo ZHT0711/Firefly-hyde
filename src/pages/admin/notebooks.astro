@@ -1,740 +1,734 @@
 ---
 // 笔记管理页面 - 往已有笔记本里写笔记，通过 GitHub Gist 存储
+import AdminDisabledPage from "@/components/admin/AdminDisabledPage.astro";
 import { externalNotebooksConfig } from "@/config/externalNotebooksConfig";
 import AdminGistLayout from "@/layouts/AdminGistLayout.astro";
 import { url } from "@/utils/url-utils";
 
-if (!externalNotebooksConfig.enable) {
-	return Astro.redirect(url("/404/"));
-}
-
-// 从配置读取笔记本列表
+const isNotebooksEnabled = externalNotebooksConfig.enable;
 const notebookList = Object.keys(externalNotebooksConfig.notebookGists).sort();
 ---
 
-<AdminGistLayout
-  pageTitle="笔记管理"
-  heading="笔记管理"
-  tokenInputId="token-input"
-  tokenInputClass="input-single"
-  tokenInputStyle="flex:1;"
-  tokenRowStyle="display:flex;gap:0.5rem;"
-  tokenHintText="Token 仅保存在当前浏览器会话（sessionStorage）中，与说说后台共用，需要"
-  tokenLinkDescription="notebooks-writer"
-  adminUrl={url("/admin/")}
-  mainDataAttributes={{
-    "data-gists": JSON.stringify(externalNotebooksConfig.notebookGists || {}),
-    "data-templates": JSON.stringify(externalNotebooksConfig.templates || []),
-  }}
->
-  <style is:inline slot="head">
-    :root {
-      --admin-max-width: 960px;
-      --admin-textarea-min-height: 60px;
-      --code-bg: #f6f8fa;
-    }
-    :root.dark {
-      --code-bg: #1e1e1e;
-    }
+{!isNotebooksEnabled ? (
+  <AdminDisabledPage />
+) : (
+  <AdminGistLayout
+    pageTitle="笔记管理"
+    heading="笔记管理"
+    navLabel="笔记管理导航"
+    tokenInputId="token-input"
+    tokenInputClass="input-single"
+    tokenInputStyle="flex:1;"
+    tokenRowStyle="display:flex;gap:0.5rem;"
+    tokenHintText="Token 仅保存在当前浏览器会话（sessionStorage）中，与说说后台共用，需要"
+    tokenLinkDescription="notebooks-writer"
+    adminUrl={url("/admin/")}
+    mainDataAttributes={{
+      "data-gists": JSON.stringify(externalNotebooksConfig.notebookGists || {}),
+      "data-templates": JSON.stringify(externalNotebooksConfig.templates || []),
+    }}
+  >
+    <style is:inline slot="head">
+      :root {
+        --admin-max-width: 960px;
+        --admin-textarea-min-height: 60px;
+      }
 
-    select {
-      width: 100%; padding: 0.4rem 0.625rem; border: 1px solid var(--border);
-      border-radius: 0; font-size: 0.8125rem; background: var(--bg);
-      color: var(--text); outline: none; transition: border-color 0.15s;
-      cursor: pointer; appearance: auto;
-    }
-    select:focus { border-color: var(--primary); }
+      /* ===== 编辑器 ===== */
+      .editor-container {
+        display: grid; grid-template-columns: 1fr; gap: 0;
+        border: 1px solid var(--border);
+      }
+      @media (min-width: 768px) {
+        .editor-container { grid-template-columns: 1fr 1fr; }
+      }
+      .editor-pane { display: flex; flex-direction: column; }
+      .editor-pane-header {
+        display: flex; align-items: center; justify-content: space-between;
+        padding: 0.5rem 0.75rem;
+        border-bottom: 1px solid var(--border);
+        font-size: 0.75rem; font-weight: 500; color: var(--text-2);
+      }
+      .editor-textarea {
+        width: 100%; min-height: 350px; padding: 0.75rem;
+        border: none; border-radius: 0;
+        font-size: 0.875rem; line-height: 1.8; background: var(--input-bg);
+        color: var(--text); resize: vertical;
+        font-family: 'JetBrains Mono', 'Fira Code', monospace;
+      }
+      .editor-textarea:focus-visible {
+        outline: 2px solid var(--focus-ring);
+        outline-offset: -2px;
+      }
+      .editor-textarea::placeholder { color: var(--text-3); }
+      .preview-pane {
+        border-top: 1px solid var(--border);
+        min-height: 350px; padding: 0.75rem;
+        overflow-y: auto; font-size: 0.875rem; line-height: 1.8;
+      }
+      @media (min-width: 768px) {
+        .preview-pane { border-top: none; border-left: 1px solid var(--border); }
+      }
+      .preview-pane h1, .preview-pane h2, .preview-pane h3 { margin: 1em 0 0.5em; }
+      .preview-pane h1 { font-size: 1.5rem; }
+      .preview-pane h2 { font-size: 1.25rem; }
+      .preview-pane h3 { font-size: 1.1rem; }
+      .preview-pane p { margin: 0 0 0.75em; }
+      .preview-pane ul, .preview-pane ol { margin: 0 0 0.75em; padding-left: 1.5em; }
+      .preview-pane li { margin-bottom: 0.25em; }
+      .preview-pane blockquote { border-left: 3px solid var(--primary); padding-left: 1em; margin: 0 0 0.75em; color: var(--text-2); }
+      .preview-pane code { font-family: 'JetBrains Mono', monospace; background: var(--code-bg); padding: 0.15em 0.4em; font-size: 0.85em; }
+      .preview-pane pre { background: var(--code-bg); padding: 0.75em; margin: 0 0 0.75em; overflow-x: auto; }
+      .preview-pane pre code { background: none; padding: 0; }
+      .preview-pane img { max-width: 100%; }
+      .preview-pane a { color: var(--primary); }
+      .preview-pane hr { border: none; border-top: 1px solid var(--border); margin: 1.5em 0; }
 
-    input[type="date"] {
-      width: 100%; padding: 0.4rem 0.625rem; border: 1px solid var(--border);
-      border-radius: 0; font-size: 0.8125rem; background: var(--input-bg);
-      color: var(--text); outline: none; transition: border-color 0.15s;
-      font-family: inherit;
-    }
-    input[type="date"]:focus { border-color: var(--primary); }
+      .editor-toolbar { display: flex; gap: 0.25rem; flex-wrap: wrap; }
+      .toolbar-btn {
+        width: 28px; height: 28px; display: flex; align-items: center; justify-content: center;
+        border: 1px solid var(--border); background: var(--bg); color: var(--text-2);
+        cursor: pointer; font-size: 0.8rem; transition: all 0.15s;
+      }
+      .toolbar-btn:hover { border-color: var(--primary); color: var(--primary); }
 
-    /* ===== 编辑器 ===== */
-    .editor-container {
-      display: grid; grid-template-columns: 1fr; gap: 0;
-      border: 1px solid var(--border);
-    }
-    @media (min-width: 768px) {
-      .editor-container { grid-template-columns: 1fr 1fr; }
-    }
-    .editor-pane { display: flex; flex-direction: column; }
-    .editor-pane-header {
-      display: flex; align-items: center; justify-content: space-between;
-      padding: 0.5rem 0.75rem;
-      border-bottom: 1px solid var(--border);
-      font-size: 0.75rem; font-weight: 500; color: var(--text-3);
-    }
-    .editor-textarea {
-      width: 100%; min-height: 350px; padding: 0.75rem;
-      border: none; border-radius: 0;
-      font-size: 0.875rem; line-height: 1.8; background: var(--input-bg);
-      color: var(--text); outline: none; resize: vertical;
-      font-family: 'JetBrains Mono', 'Fira Code', monospace;
-    }
-    .editor-textarea::placeholder { color: var(--text-3); }
-    .preview-pane {
-      border-top: 1px solid var(--border);
-      min-height: 350px; padding: 0.75rem;
-      overflow-y: auto; font-size: 0.875rem; line-height: 1.8;
-    }
-    @media (min-width: 768px) {
-      .preview-pane { border-top: none; border-left: 1px solid var(--border); }
-    }
-    .preview-pane h1, .preview-pane h2, .preview-pane h3 { margin: 1em 0 0.5em; }
-    .preview-pane h1 { font-size: 1.5rem; }
-    .preview-pane h2 { font-size: 1.25rem; }
-    .preview-pane h3 { font-size: 1.1rem; }
-    .preview-pane p { margin: 0 0 0.75em; }
-    .preview-pane ul, .preview-pane ol { margin: 0 0 0.75em; padding-left: 1.5em; }
-    .preview-pane li { margin-bottom: 0.25em; }
-    .preview-pane blockquote { border-left: 3px solid var(--primary); padding-left: 1em; margin: 0 0 0.75em; color: var(--text-2); }
-    .preview-pane code { font-family: 'JetBrains Mono', monospace; background: var(--code-bg); padding: 0.15em 0.4em; font-size: 0.85em; }
-    .preview-pane pre { background: var(--code-bg); padding: 0.75em; margin: 0 0 0.75em; overflow-x: auto; }
-    .preview-pane pre code { background: none; padding: 0; }
-    .preview-pane img { max-width: 100%; }
-    .preview-pane a { color: var(--primary); }
-    .preview-pane hr { border: none; border-top: 1px solid var(--border); margin: 1.5em 0; }
+      /* ===== 笔记列表 ===== */
+      .entry-row {
+        display: flex; align-items: center; justify-content: space-between; gap: 0.75rem;
+        padding: 0.625rem 0; border-bottom: 1px solid var(--border);
+      }
+      .entry-row:last-child { border-bottom: none; }
+      .entry-info { flex: 1; min-width: 0; }
+      .entry-title { font-size: 0.8125rem; font-weight: 500; color: var(--text); }
+      .entry-meta { display: flex; align-items: center; gap: 0.5rem; margin-top: 0.15rem; font-size: 0.6875rem; color: var(--text-3); }
+      .entry-meta .sep { opacity: 0.6; }
+      .entry-preview {
+        font-size: 0.75rem; color: var(--text-3); margin-top: 0.15rem;
+        display: -webkit-box; -webkit-line-clamp: 1; -webkit-box-orient: vertical; overflow: hidden;
+      }
+      .entry-actions { display: flex; gap: 0.25rem; flex-shrink: 0; }
 
-    .editor-toolbar { display: flex; gap: 0.25rem; flex-wrap: wrap; }
-    .toolbar-btn {
-      width: 28px; height: 28px; display: flex; align-items: center; justify-content: center;
-      border: 1px solid var(--border); background: var(--bg); color: var(--text-2);
-      cursor: pointer; font-size: 0.8rem; transition: all 0.15s;
-    }
-    .toolbar-btn:hover { border-color: var(--primary); color: var(--primary); }
+      .edit-bar { display: flex; gap: 0.5rem; margin-top: 0.75rem; }
 
-    /* ===== 笔记列表 ===== */
-    .entry-row {
-      display: flex; align-items: center; justify-content: space-between; gap: 0.75rem;
-      padding: 0.625rem 0; border-bottom: 1px solid var(--border);
-    }
-    .entry-row:last-child { border-bottom: none; }
-    .entry-info { flex: 1; min-width: 0; }
-    .entry-title { font-size: 0.8125rem; font-weight: 500; color: var(--text); }
-    .entry-meta { display: flex; align-items: center; gap: 0.5rem; margin-top: 0.15rem; font-size: 0.6875rem; color: var(--text-3); }
-    .entry-meta .sep { opacity: 0.4; }
-    .entry-preview {
-      font-size: 0.75rem; color: var(--text-3); margin-top: 0.15rem;
-      display: -webkit-box; -webkit-line-clamp: 1; -webkit-box-orient: vertical; overflow: hidden;
-    }
-    .entry-actions { display: flex; gap: 0.25rem; flex-shrink: 0; }
+      .notebook-tabs {
+        display: flex; gap: 0.25rem; flex-wrap: wrap; margin-bottom: 1rem;
+      }
+      .notebook-tab {
+        padding: 0.375rem 0.75rem; border: 1px solid var(--border);
+        font-size: 0.8125rem; cursor: pointer; transition: all 0.15s;
+        background: var(--bg); color: var(--text-2);
+      }
+      .notebook-tab:hover { border-color: var(--primary); color: var(--primary); }
+      .notebook-tab.active { background: var(--text); color: var(--bg); border-color: var(--text); }
 
-    .edit-bar { display: flex; gap: 0.5rem; margin-top: 0.75rem; }
+      @media (min-width: 768px) {
+        .container { padding: 2rem 1.5rem 4rem; }
+        .card { padding: 1.5rem; }
+      }
+      @media (max-width: 480px) {
+        .editor-textarea { min-height: 250px; }
+        .preview-pane { min-height: 200px; }
+      }
+    </style>
 
-    .notebook-tabs {
-      display: flex; gap: 0.25rem; flex-wrap: wrap; margin-bottom: 1rem;
-    }
-    .notebook-tab {
-      padding: 0.375rem 0.75rem; border: 1px solid var(--border);
-      font-size: 0.8125rem; cursor: pointer; transition: all 0.15s;
-      background: var(--bg); color: var(--text-2);
-    }
-    .notebook-tab:hover { border-color: var(--primary); color: var(--primary); }
-    .notebook-tab.active { background: var(--text); color: var(--bg); border-color: var(--text); }
-
-    @media (min-width: 768px) {
-      .container { padding: 2rem 1.5rem 4rem; }
-      .card { padding: 1.5rem; }
-    }
-    @media (max-width: 480px) {
-      .editor-textarea { min-height: 250px; }
-      .preview-pane { min-height: 200px; }
-    }
-  </style>
-
-  <!-- 选择笔记本 -->
-  <div class="card">
-    <div class="field-label"><span class="icon">📓</span> 选择笔记本</div>
-    <div class="notebook-tabs" id="notebook-tabs">
-      {notebookList.map((name) => {
-        const hasGist = externalNotebooksConfig.notebookGists?.[name];
-        return (
-          <button type="button" class="notebook-tab" data-notebook={name}>
-            {hasGist ? "✅ " : "⚠️ "}{name}
-          </button>
-        );
-      })}
+    <!-- 选择笔记本 -->
+    <div class="card">
+      <div class="field-label"><span class="icon" aria-hidden="true">📓</span> 选择笔记本</div>
+      <div class="notebook-tabs" id="notebook-tabs">
+        {notebookList.map((name) => {
+          const hasGist = externalNotebooksConfig.notebookGists?.[name];
+          return (
+            <button type="button" class="notebook-tab" data-notebook={name} aria-pressed="false">
+              {hasGist ? "✅ " : "⚠️ "}{name}
+            </button>
+          );
+        })}
+      </div>
+      <div style="margin-top:0.5rem;font-size:0.75rem;color:var(--text-3);">
+        ⚠️ = 未配置 Gist（首次保存自动创建，需手动填回配置） ✅ = 已配置
+      </div>
     </div>
-    <div style="margin-top:0.5rem;font-size:0.75rem;color:var(--text-3);">
-      ⚠️ = 未配置 Gist（首次保存自动创建，需手动填回配置） ✅ = 已配置
-    </div>
-  </div>
 
-  <!-- 写笔记 -->
-  <div class="card" id="editor-card">
-    <div class="field-label"><span class="icon">✍️</span> 写笔记 → <strong id="target-notebook" style="margin-left:0.25rem;">未选择</strong></div>
-    <div class="field">
-      <div class="field-label">快速模板</div>
-      <div id="template-buttons" style="display:flex;gap:0.375rem;flex-wrap:wrap;"></div>
-    </div>
-    <div class="field">
-      <div class="field-label">标题</div>
-      <input type="text" class="input-single" id="entry-title" placeholder="笔记标题（可选）" />
-    </div>
-    <div class="field">
-      <div class="field-label">日期</div>
-      <input type="date" id="entry-date" />
-    </div>
-    <div class="field">
-      <div class="field-label">内容（Markdown）</div>
-      <div class="editor-container">
-        <div class="editor-pane">
-          <div class="editor-pane-header">
-            <span>编辑</span>
-            <div class="editor-toolbar" id="editor-toolbar">
-              <button type="button" class="toolbar-btn" data-md-before="**" data-md-after="**" title="加粗">B</button>
-              <button type="button" class="toolbar-btn" data-md-before="*" data-md-after="*" title="斜体">I</button>
-              <button type="button" class="toolbar-btn" data-md-before="`" data-md-after="`" title="行内代码">&lt;&gt;</button>
-              <button type="button" class="toolbar-btn" data-md-before="&#10;```&#10;" data-md-after="&#10;```&#10;" title="代码块">{}</button>
-              <button type="button" class="toolbar-btn" data-md-before="[" data-md-after="](url)" title="链接">🔗</button>
-              <button type="button" class="toolbar-btn" data-md-before="![" data-md-after="](url)" title="图片">🖼</button>
-              <button type="button" class="toolbar-btn" data-md-before="> " data-md-after="" title="引用">❝</button>
-              <button type="button" class="toolbar-btn" data-md-before="- " data-md-after="" title="列表">☰</button>
+    <!-- 写笔记 -->
+    <div class="card" id="editor-card">
+      <div class="field-label"><span class="icon" aria-hidden="true">✍️</span> 写笔记 → <strong id="target-notebook" style="margin-left:0.25rem;">未选择</strong></div>
+      <div class="field">
+        <div class="field-label">快速模板</div>
+        <div id="template-buttons" style="display:flex;gap:0.375rem;flex-wrap:wrap;"></div>
+      </div>
+      <div class="field">
+        <label class="field-label" for="entry-title">标题</label>
+        <input type="text" class="input-single" id="entry-title" placeholder="笔记标题（可选）" />
+      </div>
+      <div class="field">
+        <label class="field-label" for="entry-date">日期</label>
+        <input type="date" id="entry-date" />
+      </div>
+      <div class="field">
+        <label class="field-label" for="content-input">内容（Markdown）</label>
+        <div class="editor-container">
+          <div class="editor-pane">
+            <div class="editor-pane-header">
+              <span>编辑</span>
+              <div class="editor-toolbar" id="editor-toolbar" role="toolbar" aria-label="Markdown 格式工具栏">
+                <button type="button" class="toolbar-btn" data-md-before="**" data-md-after="**" title="加粗" aria-label="加粗">B</button>
+                <button type="button" class="toolbar-btn" data-md-before="*" data-md-after="*" title="斜体" aria-label="斜体">I</button>
+                <button type="button" class="toolbar-btn" data-md-before="`" data-md-after="`" title="行内代码" aria-label="行内代码">&lt;&gt;</button>
+                <button type="button" class="toolbar-btn" data-md-before="&#10;```&#10;" data-md-after="&#10;```&#10;" title="代码块" aria-label="代码块">{}</button>
+                <button type="button" class="toolbar-btn" data-md-before="[" data-md-after="](url)" title="链接" aria-label="链接"><span aria-hidden="true">🔗</span></button>
+                <button type="button" class="toolbar-btn" data-md-before="![" data-md-after="](url)" title="图片" aria-label="图片"><span aria-hidden="true">🖼</span></button>
+                <button type="button" class="toolbar-btn" data-md-before="> " data-md-after="" title="引用" aria-label="引用"><span aria-hidden="true">❝</span></button>
+                <button type="button" class="toolbar-btn" data-md-before="- " data-md-after="" title="列表" aria-label="列表"><span aria-hidden="true">☰</span></button>
+              </div>
             </div>
+            <textarea class="editor-textarea" id="content-input" placeholder="用 Markdown 写下你的笔记..."></textarea>
           </div>
-          <textarea class="editor-textarea" id="content-input" placeholder="用 Markdown 写下你的笔记..."></textarea>
-        </div>
-        <div class="editor-pane">
-          <div class="editor-pane-header"><span>预览</span></div>
-          <div class="preview-pane" id="preview-pane">
-            <div class="empty-state" style="padding:2rem;"><p>开始编辑后预览内容</p></div>
+          <div class="editor-pane">
+            <div class="editor-pane-header"><span>预览</span></div>
+            <div class="preview-pane" id="preview-pane">
+              <div class="empty-state" style="padding:2rem;"><p>开始编辑后预览内容</p></div>
+            </div>
           </div>
         </div>
       </div>
+      <button type="button" class="btn btn-primary" id="submit-btn">保存笔记</button>
+      <div class="hidden" id="edit-bar" style="display:flex;gap:0.5rem;margin-top:0.5rem;">
+        <button type="button" class="btn btn-sm" id="cancel-edit-btn" style="flex:1;">取消编辑</button>
+      </div>
     </div>
-    <button type="button" class="btn btn-primary" id="submit-btn">保存笔记</button>
-    <div class="hidden" id="edit-bar" style="display:flex;gap:0.5rem;margin-top:0.5rem;">
-      <button type="button" class="btn btn-sm" id="cancel-edit-btn" style="flex:1;">取消编辑</button>
+
+    <!-- 已有笔记 -->
+    <div class="card">
+      <div class="list-header">
+        <div class="field-label" style="margin:0"><span class="icon" aria-hidden="true">📋</span> <span id="list-title">已有笔记</span></div>
+        <span class="count" id="list-count"></span>
+      </div>
+      <div id="entries-list">
+        <div class="empty-state"><p>请先选择笔记本</p></div>
+      </div>
     </div>
-  </div>
 
-  <!-- 已有笔记 -->
-  <div class="card">
-    <div class="list-header">
-      <div class="field-label" style="margin:0"><span class="icon">📋</span> <span id="list-title">已有笔记</span></div>
-      <span class="count" id="list-count"></span>
-    </div>
-    <div id="entries-list">
-      <div class="empty-state"><p>请先选择笔记本</p></div>
-    </div>
-  </div>
+    <script>
+      import {
+        $,
+        bindAdminShellControls,
+        createGistJsonArray,
+        createTokenController,
+        decodeEscapedUrl,
+        esc,
+        fetchGistJsonArray,
+        GITHUB_API_BASE,
+        patchGistJsonArray,
+        requireAdminAuth,
+        sanitizeUrl,
+        setStatus,
+        toast,
+      } from "@/utils/admin-gist-client";
 
-  <script>
-    import {
-      $,
-      bindAdminShellControls,
-      createGistJsonArray,
-      createTokenController,
-      decodeEscapedUrl,
-      esc,
-      fetchGistJsonArray,
-      GITHUB_API_BASE,
-      patchGistJsonArray,
-      requireAdminAuth,
-      sanitizeUrl,
-      setStatus,
-      toast,
-    } from "@/utils/admin-gist-client";
-
-    interface NotebookTemplate {
-      icon?: string;
-      name: string;
-      title?: string;
-      content?: string;
-    }
-
-    interface NotebookEntry {
-      id: string;
-      notebook: string;
-      title: string;
-      date: string;
-      content: string;
-      createdAt?: string;
-      updatedAt?: string;
-    }
-
-    const mainEl = $("admin-main");
-    const NOTEBOOK_GISTS: Record<string, string> = JSON.parse(
-      mainEl?.getAttribute("data-gists") || "{}",
-    );
-    const TEMPLATES: NotebookTemplate[] = JSON.parse(
-      mainEl?.getAttribute("data-templates") || "[]",
-    );
-    const ADMIN_URL = mainEl?.getAttribute("data-admin-url") || "/admin/";
-    const FILE_NAME = "notebooks-entries.json";
-
-    let currentNotebook = "";
-    let editingEntryId: string | null = null;
-    let allEntries: NotebookEntry[] = [];
-
-    bindAdminShellControls(ADMIN_URL);
-
-    function initGist(): void {
-      const configured = Object.keys(NOTEBOOK_GISTS).filter(
-        (k) => NOTEBOOK_GISTS[k],
-      );
-      setStatus(true, `已连接（${configured.length} 个笔记本已配置 Gist）`);
-    }
-
-    const tokenCtrl = createTokenController({
-      tokenInputId: "token-input",
-      includeAcceptHeader: false,
-      getValidationUrl: () => `${GITHUB_API_BASE}/user`,
-      emptyTokenText: "请输入 Token",
-      invalidTokenText: "Token 无效",
-      formatHttpErrorText: (status) => `连接失败 HTTP ${status}`,
-      disconnectStatusText: "已断开",
-      onConnected: initGist,
-    });
-
-    // ===== 笔记本标签切换 =====
-    const tabs = document.querySelectorAll<HTMLButtonElement>(".notebook-tab");
-    tabs.forEach((tab) => {
-      tab.addEventListener("click", () => {
-        tabs.forEach((t) => {
-          t.classList.remove("active");
-        });
-        tab.classList.add("active");
-        currentNotebook = tab.getAttribute("data-notebook") || "";
-        const targetNotebook = $("target-notebook");
-        const listTitle = $("list-title");
-        if (targetNotebook) targetNotebook.textContent = currentNotebook;
-        if (listTitle) listTitle.textContent = `${currentNotebook} 的笔记`;
-        void loadEntries();
-      });
-    });
-
-    // ===== 加载当前笔记本的笔记 =====
-    async function loadEntries(): Promise<void> {
-      if (!currentNotebook) return;
-      const list = $("entries-list");
-      const count = $("list-count");
-      if (!list) return;
-
-      const gistId = NOTEBOOK_GISTS[currentNotebook];
-      if (!gistId) {
-        list.innerHTML =
-          '<div class="empty-state"><div class="icon">⚠️</div><p>该笔记本未配置 Gist<br><span style="font-size:0.75rem;">首次保存时自动创建</span></p></div>';
-        if (count) count.textContent = "";
-        return;
+      interface NotebookTemplate {
+        icon?: string;
+        name: string;
+        title?: string;
+        content?: string;
       }
 
-      list.innerHTML = '<div class="empty-state"><span class="spinner"></span></div>';
-      try {
-        const { items } = await fetchGistJsonArray<NotebookEntry>(
-          gistId,
-          FILE_NAME,
-          { token: tokenCtrl.getToken(), includeAcceptHeader: false },
+      interface NotebookEntry {
+        id: string;
+        notebook: string;
+        title: string;
+        date: string;
+        content: string;
+        createdAt?: string;
+        updatedAt?: string;
+      }
+
+      const mainEl = $("admin-main");
+      const NOTEBOOK_GISTS: Record<string, string> = JSON.parse(
+        mainEl?.getAttribute("data-gists") || "{}",
+      );
+      const TEMPLATES: NotebookTemplate[] = JSON.parse(
+        mainEl?.getAttribute("data-templates") || "[]",
+      );
+      const ADMIN_URL = mainEl?.getAttribute("data-admin-url") || "/admin/";
+      const FILE_NAME = "notebooks-entries.json";
+
+      let currentNotebook = "";
+      let editingEntryId: string | null = null;
+      let allEntries: NotebookEntry[] = [];
+
+      bindAdminShellControls(ADMIN_URL);
+
+      function initGist(): void {
+        const configured = Object.keys(NOTEBOOK_GISTS).filter(
+          (k) => NOTEBOOK_GISTS[k],
         );
-        allEntries = items;
-        renderEntries();
-      } catch {
-        list.innerHTML =
-          '<div class="empty-state" style="color:var(--danger)">加载失败</div>';
-      }
-    }
-
-    // ===== 渲染当前笔记本的笔记 =====
-    function renderEntries(): void {
-      const list = $("entries-list");
-      const count = $("list-count");
-      if (!list) return;
-
-      if (!currentNotebook) {
-        list.innerHTML = '<div class="empty-state"><p>请先选择笔记本</p></div>';
-        if (count) count.textContent = "";
-        return;
-      }
-      const filtered = allEntries.filter((e) => e.notebook === currentNotebook);
-      filtered.sort(
-        (a, b) =>
-          new Date(b.date || b.createdAt || 0).getTime() -
-          new Date(a.date || a.createdAt || 0).getTime(),
-      );
-      if (count) count.textContent = `${filtered.length} 篇`;
-
-      if (!filtered.length) {
-        list.innerHTML =
-          '<div class="empty-state"><div class="icon">📝</div><p>该笔记本还没有远程笔记</p></div>';
-        return;
+        setStatus(true, `已连接（${configured.length} 个笔记本已配置 Gist）`);
       }
 
-      list.replaceChildren();
-      filtered.forEach((e) => {
-        const d = document.createElement("div");
-        d.className = "entry-row";
-        const date =
-          e.date ||
-          (e.createdAt ? new Date(e.createdAt).toISOString().split("T")[0] : "");
-        const preview = (e.content || "")
-          .replace(/[#*`>\-[\]!]/g, "")
-          .replace(/\n/g, " ")
-          .slice(0, 80);
-
-        const info = document.createElement("div");
-        info.className = "entry-info";
-
-        const titleEl = document.createElement("div");
-        titleEl.className = "entry-title";
-        titleEl.textContent = e.title || "无标题";
-        info.appendChild(titleEl);
-
-        const metaEl = document.createElement("div");
-        metaEl.className = "entry-meta";
-        const dateSpan = document.createElement("span");
-        dateSpan.textContent = date;
-        metaEl.appendChild(dateSpan);
-        info.appendChild(metaEl);
-
-        if (preview) {
-          const previewEl = document.createElement("div");
-          previewEl.className = "entry-preview";
-          previewEl.textContent = preview;
-          info.appendChild(previewEl);
-        }
-
-        d.appendChild(info);
-
-        const actions = document.createElement("div");
-        actions.className = "entry-actions";
-
-        const editBtn = document.createElement("button");
-        editBtn.type = "button";
-        editBtn.className = "btn btn-sm";
-        editBtn.dataset.action = "edit";
-        editBtn.dataset.id = e.id;
-        editBtn.textContent = "编辑";
-        actions.appendChild(editBtn);
-
-        const delBtn = document.createElement("button");
-        delBtn.type = "button";
-        delBtn.className = "btn btn-danger-sm";
-        delBtn.dataset.action = "delete";
-        delBtn.dataset.id = e.id;
-        delBtn.textContent = "删除";
-        actions.appendChild(delBtn);
-
-        d.appendChild(actions);
-        list.appendChild(d);
+      const tokenCtrl = createTokenController({
+        tokenInputId: "token-input",
+        includeAcceptHeader: false,
+        getValidationUrl: () => `${GITHUB_API_BASE}/user`,
+        emptyTokenText: "请输入 Token",
+        invalidTokenText: "Token 无效",
+        formatHttpErrorText: (status) => `连接失败 HTTP ${status}`,
+        disconnectStatusText: "已断开",
+        onConnected: initGist,
       });
-    }
 
-    // ===== 模板 =====
-    function renderTemplateButtons(): void {
-      const container = $("template-buttons");
-      if (!container || !TEMPLATES.length) return;
-      TEMPLATES.forEach((tpl) => {
-        const btn = document.createElement("button");
-        btn.type = "button";
-        btn.className = "btn btn-sm";
-        btn.textContent = `${tpl.icon || ""} ${tpl.name}`;
-        btn.addEventListener("click", () => {
-          applyTemplate(tpl);
-        });
-        container.appendChild(btn);
-      });
-    }
-
-    function applyTemplate(tpl: NotebookTemplate): void {
-      const contentInput = $<HTMLTextAreaElement>("content-input");
-      const titleInput = $<HTMLInputElement>("entry-title");
-      if (!contentInput || !titleInput) return;
-      if (
-        contentInput.value.trim() &&
-        !confirm("当前内容将被覆盖，确定切换模板？")
-      ) {
-        return;
-      }
-      const today = new Date().toISOString().split("T")[0];
-      titleInput.value = (tpl.title || "").replace(/\{name\}/g, today);
-      contentInput.value = tpl.content || "";
-      updatePreview();
-    }
-
-    // ===== 编辑器工具栏 =====
-    function insertMd(before: string, after: string): void {
-      const ta = $<HTMLTextAreaElement>("content-input");
-      if (!ta) return;
-      const start = ta.selectionStart;
-      const end = ta.selectionEnd;
-      const text = ta.value;
-      const selected = text.substring(start, end) || "文本";
-      ta.value =
-        text.substring(0, start) + before + selected + after + text.substring(end);
-      ta.focus();
-      ta.selectionStart = start + before.length;
-      ta.selectionEnd = start + before.length + selected.length;
-      updatePreview();
-    }
-
-    let previewTimer: ReturnType<typeof setTimeout> | undefined;
-    function updatePreview(): void {
-      if (previewTimer !== undefined) clearTimeout(previewTimer);
-      previewTimer = setTimeout(() => {
-        const md = $<HTMLTextAreaElement>("content-input")?.value || "";
-        const pane = $("preview-pane");
-        if (!pane) return;
-        pane.innerHTML = md
-          ? renderMarkdown(md)
-          : '<div class="empty-state" style="padding:2rem;"><p>开始编辑后预览内容</p></div>';
-      }, 200);
-    }
-
-    function renderMarkdown(md: string): string {
-      if (!md) return "";
-      const codeBlocks: string[] = [];
-      let html = String(md).replace(
-        /```(\w*)\n([\s\S]*?)```/g,
-        (_m, _l, c: string) => {
-          const token = `@@CODEBLOCK${codeBlocks.length}@@`;
-          codeBlocks.push(`<pre><code>${esc(c)}</code></pre>`);
-          return token;
-        },
-      );
-      html = esc(html);
-      html = html.replace(/`([^`]+)`/g, "<code>$1</code>");
-      html = html.replace(/^### (.+)$/gm, "<h3>$1</h3>");
-      html = html.replace(/^## (.+)$/gm, "<h2>$1</h2>");
-      html = html.replace(/^# (.+)$/gm, "<h1>$1</h1>");
-      html = html.replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>");
-      html = html.replace(/\*(.+?)\*/g, "<em>$1</em>");
-      html = html.replace(
-        /!\[([^\]]*)\]\(([^)]+)\)/g,
-        (_m, alt: string, rawUrl: string) => {
-          const safeUrl = sanitizeUrl(decodeEscapedUrl(rawUrl));
-          if (!safeUrl) return alt;
-          return `<img src="${esc(safeUrl)}" alt="${alt}">`;
-        },
-      );
-      html = html.replace(
-        /\[([^\]]+)\]\(([^)]+)\)/g,
-        (_m, label: string, rawUrl: string) => {
-          const safeUrl = sanitizeUrl(decodeEscapedUrl(rawUrl));
-          if (!safeUrl) return label;
-          return `<a href="${esc(safeUrl)}" target="_blank" rel="noopener noreferrer">${label}</a>`;
-        },
-      );
-      html = html.replace(/^&gt; (.+)$/gm, "<blockquote>$1</blockquote>");
-      html = html.replace(/^- (.+)$/gm, "<li>$1</li>");
-      html = html.replace(/(<li>.*<\/li>\n?)+/g, "<ul>$&</ul>");
-      html = html.replace(/^---$/gm, "<hr>");
-      html = html.replace(/\n\n/g, "</p><p>");
-      html = html.replace(/\n/g, "<br>");
-      html = `<p>${html}</p>`;
-      html = html.replace(
-        /@@CODEBLOCK(\d+)@@/g,
-        (_m, idx: string) => codeBlocks[Number(idx)] || "",
-      );
-      html = html.replace(/<p>\s*<\/p>/g, "");
-      html = html.replace(/<p>\s*(<h[1-6]>)/g, "$1");
-      html = html.replace(/(<\/h[1-6]>)\s*<\/p>/g, "$1");
-      html = html.replace(/<p>\s*(<pre>)/g, "$1");
-      html = html.replace(/(<\/pre>)\s*<\/p>/g, "$1");
-      html = html.replace(/<p>\s*(<ul>)/g, "$1");
-      html = html.replace(/(<\/ul>)\s*<\/p>/g, "$1");
-      html = html.replace(/<p>\s*(<blockquote>)/g, "$1");
-      html = html.replace(/(<\/blockquote>)\s*<\/p>/g, "$1");
-      html = html.replace(/<p>\s*(<hr>)/g, "$1");
-      html = html.replace(/(<hr>)\s*<\/p>/g, "$1");
-      return html;
-    }
-
-    // ===== 编辑 =====
-    function editEntry(id: string): void {
-      const entry = allEntries.find((e) => e.id === id);
-      if (!entry) {
-        toast("未找到", "err");
-        return;
-      }
-      editingEntryId = id;
-      const titleInput = $<HTMLInputElement>("entry-title");
-      const dateInput = $<HTMLInputElement>("entry-date");
-      const contentInput = $<HTMLTextAreaElement>("content-input");
-      const submitBtn = $<HTMLButtonElement>("submit-btn");
-      if (titleInput) titleInput.value = entry.title || "";
-      if (dateInput) dateInput.value = entry.date || "";
-      if (contentInput) contentInput.value = entry.content || "";
-      if (submitBtn) submitBtn.textContent = "保存修改";
-      $("edit-bar")?.classList.remove("hidden");
-      updatePreview();
-      window.scrollTo({ top: 0, behavior: "smooth" });
-      toast(`正在编辑: ${entry.title || "无标题"}`, "ok");
-    }
-
-    function cancelEdit(): void {
-      editingEntryId = null;
-      const titleInput = $<HTMLInputElement>("entry-title");
-      const dateInput = $<HTMLInputElement>("entry-date");
-      const contentInput = $<HTMLTextAreaElement>("content-input");
-      const submitBtn = $<HTMLButtonElement>("submit-btn");
-      if (titleInput) titleInput.value = "";
-      if (dateInput) dateInput.value = new Date().toISOString().split("T")[0];
-      if (contentInput) contentInput.value = "";
-      if (submitBtn) submitBtn.textContent = "保存笔记";
-      $("edit-bar")?.classList.add("hidden");
-      updatePreview();
-    }
-
-    // ===== 提交 =====
-    async function submitEntry(): Promise<void> {
-      if (!currentNotebook) {
-        toast("请先选择笔记本", "err");
-        return;
-      }
-      const contentInput = $<HTMLTextAreaElement>("content-input");
-      const titleInput = $<HTMLInputElement>("entry-title");
-      const dateInput = $<HTMLInputElement>("entry-date");
-      const btn = $<HTMLButtonElement>("submit-btn");
-      if (!contentInput || !btn) return;
-
-      const content = contentInput.value.trim();
-      if (!content) {
-        toast("请输入内容", "err");
-        return;
-      }
-
-      const title = titleInput?.value.trim() || "";
-      const date = dateInput?.value || new Date().toISOString().split("T")[0];
-      const isEdit = Boolean(editingEntryId);
-      btn.disabled = true;
-      btn.textContent = "保存中...";
-
-      const gistId = NOTEBOOK_GISTS[currentNotebook];
-
-      try {
-        const entries = gistId
-          ? (
-              await fetchGistJsonArray<NotebookEntry>(gistId, FILE_NAME, {
-                token: tokenCtrl.getToken(),
-                includeAcceptHeader: false,
-              })
-            ).items
-          : [];
-
-        if (isEdit && editingEntryId) {
-          const idx = entries.findIndex((e) => e.id === editingEntryId);
-          if (idx !== -1) {
-            entries[idx].title = title;
-            entries[idx].date = date;
-            entries[idx].content = content;
-            entries[idx].updatedAt = new Date().toISOString();
-          }
-        } else {
-          entries.push({
-            id: `nb-${Date.now()}`,
-            notebook: currentNotebook,
-            title,
-            date,
-            content,
-            createdAt: new Date().toISOString(),
-            updatedAt: new Date().toISOString(),
+      // ===== 笔记本标签切换 =====
+      const tabs = document.querySelectorAll<HTMLButtonElement>(".notebook-tab");
+      tabs.forEach((tab) => {
+        tab.addEventListener("click", () => {
+          tabs.forEach((t) => {
+            t.classList.remove("active");
+            t.setAttribute("aria-pressed", "false");
           });
+          tab.classList.add("active");
+          tab.setAttribute("aria-pressed", "true");
+          currentNotebook = tab.getAttribute("data-notebook") || "";
+          const targetNotebook = $("target-notebook");
+          const listTitle = $("list-title");
+          if (targetNotebook) targetNotebook.textContent = currentNotebook;
+          if (listTitle) listTitle.textContent = `${currentNotebook} 的笔记`;
+          void loadEntries();
+        });
+      });
+
+      // ===== 加载当前笔记本的笔记 =====
+      async function loadEntries(): Promise<void> {
+        if (!currentNotebook) return;
+        const list = $("entries-list");
+        const count = $("list-count");
+        if (!list) return;
+
+        const gistId = NOTEBOOK_GISTS[currentNotebook];
+        if (!gistId) {
+          list.innerHTML =
+            '<div class="empty-state"><div class="icon" aria-hidden="true">⚠️</div><p>该笔记本未配置 Gist<br><span style="font-size:0.75rem;">首次保存时自动创建</span></p></div>';
+          if (count) count.textContent = "";
+          return;
         }
 
-        if (!gistId) {
-          const created = await createGistJsonArray(
+        list.innerHTML =
+          '<div class="empty-state"><span class="spinner" aria-hidden="true"></span></div>';
+        try {
+          const { items } = await fetchGistJsonArray<NotebookEntry>(
+            gistId,
             FILE_NAME,
-            entries,
-            `firefly-notebook:${currentNotebook}`,
             { token: tokenCtrl.getToken(), includeAcceptHeader: false },
           );
-          NOTEBOOK_GISTS[currentNotebook] = created.id;
-          toast(`已保存 ✓ 新 Gist ID: ${created.id}，请填回配置文件`, "ok");
-          tabs.forEach((t) => {
-            if (t.getAttribute("data-notebook") === currentNotebook) {
-              t.textContent = `✅ ${currentNotebook}`;
-            }
+          allEntries = items;
+          renderEntries();
+        } catch {
+          list.innerHTML =
+            '<div class="empty-state" style="color:var(--danger)">加载失败</div>';
+        }
+      }
+
+      // ===== 渲染当前笔记本的笔记 =====
+      function renderEntries(): void {
+        const list = $("entries-list");
+        const count = $("list-count");
+        if (!list) return;
+
+        if (!currentNotebook) {
+          list.innerHTML = '<div class="empty-state"><p>请先选择笔记本</p></div>';
+          if (count) count.textContent = "";
+          return;
+        }
+        const filtered = allEntries.filter((e) => e.notebook === currentNotebook);
+        filtered.sort(
+          (a, b) =>
+            new Date(b.date || b.createdAt || 0).getTime() -
+            new Date(a.date || a.createdAt || 0).getTime(),
+        );
+        if (count) count.textContent = `${filtered.length} 篇`;
+
+        if (!filtered.length) {
+          list.innerHTML =
+            '<div class="empty-state"><div class="icon" aria-hidden="true">📝</div><p>该笔记本还没有远程笔记</p></div>';
+          return;
+        }
+
+        list.replaceChildren();
+        filtered.forEach((e) => {
+          const d = document.createElement("div");
+          d.className = "entry-row";
+          const date =
+            e.date ||
+            (e.createdAt ? new Date(e.createdAt).toISOString().split("T")[0] : "");
+          const preview = (e.content || "")
+            .replace(/[#*`>\-[\]!]/g, "")
+            .replace(/\n/g, " ")
+            .slice(0, 80);
+
+          const info = document.createElement("div");
+          info.className = "entry-info";
+
+          const titleEl = document.createElement("div");
+          titleEl.className = "entry-title";
+          titleEl.textContent = e.title || "无标题";
+          info.appendChild(titleEl);
+
+          const metaEl = document.createElement("div");
+          metaEl.className = "entry-meta";
+          const dateSpan = document.createElement("span");
+          dateSpan.textContent = date;
+          metaEl.appendChild(dateSpan);
+          info.appendChild(metaEl);
+
+          if (preview) {
+            const previewEl = document.createElement("div");
+            previewEl.className = "entry-preview";
+            previewEl.textContent = preview;
+            info.appendChild(previewEl);
+          }
+
+          d.appendChild(info);
+
+          const actions = document.createElement("div");
+          actions.className = "entry-actions";
+
+          const editBtn = document.createElement("button");
+          editBtn.type = "button";
+          editBtn.className = "btn btn-sm";
+          editBtn.dataset.action = "edit";
+          editBtn.dataset.id = e.id;
+          editBtn.textContent = "编辑";
+          actions.appendChild(editBtn);
+
+          const delBtn = document.createElement("button");
+          delBtn.type = "button";
+          delBtn.className = "btn btn-danger-sm";
+          delBtn.dataset.action = "delete";
+          delBtn.dataset.id = e.id;
+          delBtn.textContent = "删除";
+          actions.appendChild(delBtn);
+
+          d.appendChild(actions);
+          list.appendChild(d);
+        });
+      }
+
+      // ===== 模板 =====
+      function renderTemplateButtons(): void {
+        const container = $("template-buttons");
+        if (!container || !TEMPLATES.length) return;
+        TEMPLATES.forEach((tpl) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "btn btn-sm";
+          btn.textContent = `${tpl.icon || ""} ${tpl.name}`;
+          btn.addEventListener("click", () => {
+            applyTemplate(tpl);
           });
-        } else {
+          container.appendChild(btn);
+        });
+      }
+
+      function applyTemplate(tpl: NotebookTemplate): void {
+        const contentInput = $<HTMLTextAreaElement>("content-input");
+        const titleInput = $<HTMLInputElement>("entry-title");
+        if (!contentInput || !titleInput) return;
+        if (
+          contentInput.value.trim() &&
+          !confirm("当前内容将被覆盖，确定切换模板？")
+        ) {
+          return;
+        }
+        const today = new Date().toISOString().split("T")[0];
+        titleInput.value = (tpl.title || "").replace(/\{name\}/g, today);
+        contentInput.value = tpl.content || "";
+        updatePreview();
+      }
+
+      // ===== 编辑器工具栏 =====
+      function insertMd(before: string, after: string): void {
+        const ta = $<HTMLTextAreaElement>("content-input");
+        if (!ta) return;
+        const start = ta.selectionStart;
+        const end = ta.selectionEnd;
+        const text = ta.value;
+        const selected = text.substring(start, end) || "文本";
+        ta.value =
+          text.substring(0, start) + before + selected + after + text.substring(end);
+        ta.focus();
+        ta.selectionStart = start + before.length;
+        ta.selectionEnd = start + before.length + selected.length;
+        updatePreview();
+      }
+
+      let previewTimer: ReturnType<typeof setTimeout> | undefined;
+      function updatePreview(): void {
+        if (previewTimer !== undefined) clearTimeout(previewTimer);
+        previewTimer = setTimeout(() => {
+          const md = $<HTMLTextAreaElement>("content-input")?.value || "";
+          const pane = $("preview-pane");
+          if (!pane) return;
+          pane.innerHTML = md
+            ? renderMarkdown(md)
+            : '<div class="empty-state" style="padding:2rem;"><p>开始编辑后预览内容</p></div>';
+        }, 200);
+      }
+
+      function renderMarkdown(md: string): string {
+        if (!md) return "";
+        const codeBlocks: string[] = [];
+        let html = String(md).replace(
+          /```(\w*)\n([\s\S]*?)```/g,
+          (_m, _l, c: string) => {
+            const token = `@@CODEBLOCK${codeBlocks.length}@@`;
+            codeBlocks.push(`<pre><code>${esc(c)}</code></pre>`);
+            return token;
+          },
+        );
+        html = esc(html);
+        html = html.replace(/`([^`]+)`/g, "<code>$1</code>");
+        html = html.replace(/^### (.+)$/gm, "<h3>$1</h3>");
+        html = html.replace(/^## (.+)$/gm, "<h2>$1</h2>");
+        html = html.replace(/^# (.+)$/gm, "<h1>$1</h1>");
+        html = html.replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>");
+        html = html.replace(/\*(.+?)\*/g, "<em>$1</em>");
+        html = html.replace(
+          /!\[([^\]]*)\]\(([^)]+)\)/g,
+          (_m, alt: string, rawUrl: string) => {
+            const safeUrl = sanitizeUrl(decodeEscapedUrl(rawUrl));
+            if (!safeUrl) return alt;
+            return `<img src="${esc(safeUrl)}" alt="${alt}">`;
+          },
+        );
+        html = html.replace(
+          /\[([^\]]+)\]\(([^)]+)\)/g,
+          (_m, label: string, rawUrl: string) => {
+            const safeUrl = sanitizeUrl(decodeEscapedUrl(rawUrl));
+            if (!safeUrl) return label;
+            return `<a href="${esc(safeUrl)}" target="_blank" rel="noopener noreferrer">${label}</a>`;
+          },
+        );
+        html = html.replace(/^&gt; (.+)$/gm, "<blockquote>$1</blockquote>");
+        html = html.replace(/^- (.+)$/gm, "<li>$1</li>");
+        html = html.replace(/(<li>.*<\/li>\n?)+/g, "<ul>$&</ul>");
+        html = html.replace(/^---$/gm, "<hr>");
+        html = html.replace(/\n\n/g, "</p><p>");
+        html = html.replace(/\n/g, "<br>");
+        html = `<p>${html}</p>`;
+        html = html.replace(
+          /@@CODEBLOCK(\d+)@@/g,
+          (_m, idx: string) => codeBlocks[Number(idx)] || "",
+        );
+        html = html.replace(/<p>\s*<\/p>/g, "");
+        html = html.replace(/<p>\s*(<h[1-6]>)/g, "$1");
+        html = html.replace(/(<\/h[1-6]>)\s*<\/p>/g, "$1");
+        html = html.replace(/<p>\s*(<pre>)/g, "$1");
+        html = html.replace(/(<\/pre>)\s*<\/p>/g, "$1");
+        html = html.replace(/<p>\s*(<ul>)/g, "$1");
+        html = html.replace(/(<\/ul>)\s*<\/p>/g, "$1");
+        html = html.replace(/<p>\s*(<blockquote>)/g, "$1");
+        html = html.replace(/(<\/blockquote>)\s*<\/p>/g, "$1");
+        html = html.replace(/<p>\s*(<hr>)/g, "$1");
+        html = html.replace(/(<hr>)\s*<\/p>/g, "$1");
+        return html;
+      }
+
+      // ===== 编辑 =====
+      function editEntry(id: string): void {
+        const entry = allEntries.find((e) => e.id === id);
+        if (!entry) {
+          toast("未找到", "err");
+          return;
+        }
+        editingEntryId = id;
+        const titleInput = $<HTMLInputElement>("entry-title");
+        const dateInput = $<HTMLInputElement>("entry-date");
+        const contentInput = $<HTMLTextAreaElement>("content-input");
+        const submitBtn = $<HTMLButtonElement>("submit-btn");
+        if (titleInput) titleInput.value = entry.title || "";
+        if (dateInput) dateInput.value = entry.date || "";
+        if (contentInput) contentInput.value = entry.content || "";
+        if (submitBtn) submitBtn.textContent = "保存修改";
+        $("edit-bar")?.classList.remove("hidden");
+        updatePreview();
+        window.scrollTo({
+          top: 0,
+          behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches
+            ? "auto"
+            : "smooth",
+        });
+        toast(`正在编辑: ${entry.title || "无标题"}`, "ok");
+      }
+
+      function cancelEdit(): void {
+        editingEntryId = null;
+        const titleInput = $<HTMLInputElement>("entry-title");
+        const dateInput = $<HTMLInputElement>("entry-date");
+        const contentInput = $<HTMLTextAreaElement>("content-input");
+        const submitBtn = $<HTMLButtonElement>("submit-btn");
+        if (titleInput) titleInput.value = "";
+        if (dateInput) dateInput.value = new Date().toISOString().split("T")[0];
+        if (contentInput) contentInput.value = "";
+        if (submitBtn) submitBtn.textContent = "保存笔记";
+        $("edit-bar")?.classList.add("hidden");
+        updatePreview();
+      }
+
+      // ===== 提交 =====
+      async function submitEntry(): Promise<void> {
+        if (!currentNotebook) {
+          toast("请先选择笔记本", "err");
+          return;
+        }
+        const contentInput = $<HTMLTextAreaElement>("content-input");
+        const titleInput = $<HTMLInputElement>("entry-title");
+        const dateInput = $<HTMLInputElement>("entry-date");
+        const btn = $<HTMLButtonElement>("submit-btn");
+        if (!contentInput || !btn) return;
+
+        const content = contentInput.value.trim();
+        if (!content) {
+          toast("请输入内容", "err");
+          return;
+        }
+
+        const title = titleInput?.value.trim() || "";
+        const date = dateInput?.value || new Date().toISOString().split("T")[0];
+        const isEdit = Boolean(editingEntryId);
+        btn.disabled = true;
+        btn.textContent = "保存中...";
+
+        const gistId = NOTEBOOK_GISTS[currentNotebook];
+
+        try {
+          const entries = gistId
+            ? (
+                await fetchGistJsonArray<NotebookEntry>(gistId, FILE_NAME, {
+                  token: tokenCtrl.getToken(),
+                  includeAcceptHeader: false,
+                })
+              ).items
+            : [];
+
+          if (isEdit && editingEntryId) {
+            const idx = entries.findIndex((e) => e.id === editingEntryId);
+            if (idx !== -1) {
+              entries[idx].title = title;
+              entries[idx].date = date;
+              entries[idx].content = content;
+              entries[idx].updatedAt = new Date().toISOString();
+            }
+          } else {
+            entries.push({
+              id: `nb-${Date.now()}`,
+              notebook: currentNotebook,
+              title,
+              date,
+              content,
+              createdAt: new Date().toISOString(),
+              updatedAt: new Date().toISOString(),
+            });
+          }
+
+          if (!gistId) {
+            const created = await createGistJsonArray(
+              FILE_NAME,
+              entries,
+              `firefly-notebook:${currentNotebook}`,
+              { token: tokenCtrl.getToken(), includeAcceptHeader: false },
+            );
+            NOTEBOOK_GISTS[currentNotebook] = created.id;
+            toast(`已保存 ✓ 新 Gist ID: ${created.id}，请填回配置文件`, "ok");
+            tabs.forEach((t) => {
+              if (t.getAttribute("data-notebook") === currentNotebook) {
+                t.textContent = `✅ ${currentNotebook}`;
+              }
+            });
+          } else {
+            const r = await patchGistJsonArray(gistId, FILE_NAME, entries, {
+              token: tokenCtrl.getToken(),
+              includeAcceptHeader: false,
+            });
+            if (!r.ok) {
+              throw new Error("保存失败");
+            }
+            toast(isEdit ? "已保存 ✓" : "保存成功 ✓", "ok");
+          }
+
+          allEntries = entries;
+          cancelEdit();
+          renderEntries();
+        } catch (error) {
+          const message = error instanceof Error ? error.message : String(error);
+          toast(`保存失败: ${message}`, "err");
+        } finally {
+          btn.disabled = false;
+          btn.textContent = isEdit ? "保存修改" : "保存笔记";
+        }
+      }
+
+      // ===== 删除 =====
+      async function deleteEntry(id: string): Promise<void> {
+        if (!confirm("确定删除该笔记？")) return;
+        const gistId = NOTEBOOK_GISTS[currentNotebook];
+        if (!gistId) return;
+
+        try {
+          const { items } = await fetchGistJsonArray<NotebookEntry>(
+            gistId,
+            FILE_NAME,
+            { token: tokenCtrl.getToken(), includeAcceptHeader: false },
+          );
+          const entries = items.filter((e) => e.id !== id);
           const r = await patchGistJsonArray(gistId, FILE_NAME, entries, {
             token: tokenCtrl.getToken(),
             includeAcceptHeader: false,
           });
           if (!r.ok) {
-            throw new Error("保存失败");
+            throw new Error("删除失败");
           }
-          toast(isEdit ? "已保存 ✓" : "保存成功 ✓", "ok");
+          allEntries = allEntries.filter((e) => e.id !== id);
+          toast("已删除", "ok");
+          renderEntries();
+        } catch (error) {
+          const message = error instanceof Error ? error.message : String(error);
+          toast(`删除失败: ${message}`, "err");
         }
-
-        allEntries = entries;
-        cancelEdit();
-        renderEntries();
-      } catch (error) {
-        const message = error instanceof Error ? error.message : String(error);
-        toast(`保存失败: ${message}`, "err");
-      } finally {
-        btn.disabled = false;
-        btn.textContent = isEdit ? "保存修改" : "保存笔记";
       }
-    }
 
-    // ===== 删除 =====
-    async function deleteEntry(id: string): Promise<void> {
-      if (!confirm("确定删除该笔记？")) return;
-      const gistId = NOTEBOOK_GISTS[currentNotebook];
-      if (!gistId) return;
-
-      try {
-        const { items } = await fetchGistJsonArray<NotebookEntry>(
-          gistId,
-          FILE_NAME,
-          { token: tokenCtrl.getToken(), includeAcceptHeader: false },
+      // ===== 事件绑定 =====
+      $("editor-toolbar")?.addEventListener("click", (e) => {
+        const btn = (e.target as HTMLElement | null)?.closest<HTMLButtonElement>(
+          "[data-md-before]",
         );
-        const entries = items.filter((e) => e.id !== id);
-        const r = await patchGistJsonArray(gistId, FILE_NAME, entries, {
-          token: tokenCtrl.getToken(),
-          includeAcceptHeader: false,
-        });
-        if (!r.ok) {
-          throw new Error("删除失败");
+        if (!btn) return;
+        insertMd(btn.dataset.mdBefore || "", btn.dataset.mdAfter || "");
+      });
+      $("submit-btn")?.addEventListener("click", () => {
+        void submitEntry();
+      });
+      $("cancel-edit-btn")?.addEventListener("click", cancelEdit);
+      $("entries-list")?.addEventListener("click", (e) => {
+        const target = (e.target as HTMLElement | null)?.closest<HTMLButtonElement>(
+          "[data-action][data-id]",
+        );
+        if (!target) return;
+        const id = target.dataset.id;
+        if (!id) return;
+        if (target.dataset.action === "edit") {
+          editEntry(id);
+        } else if (target.dataset.action === "delete") {
+          void deleteEntry(id);
         }
-        allEntries = allEntries.filter((e) => e.id !== id);
-        toast("已删除", "ok");
-        renderEntries();
-      } catch (error) {
-        const message = error instanceof Error ? error.message : String(error);
-        toast(`删除失败: ${message}`, "err");
-      }
-    }
+      });
 
-    // ===== 事件绑定 =====
-    $("editor-toolbar")?.addEventListener("click", (e) => {
-      const btn = (e.target as HTMLElement | null)?.closest<HTMLButtonElement>(
-        "[data-md-before]",
-      );
-      if (!btn) return;
-      insertMd(btn.dataset.mdBefore || "", btn.dataset.mdAfter || "");
-    });
-    $("submit-btn")?.addEventListener("click", () => {
-      void submitEntry();
-    });
-    $("cancel-edit-btn")?.addEventListener("click", cancelEdit);
-    $("entries-list")?.addEventListener("click", (e) => {
-      const target = (e.target as HTMLElement | null)?.closest<HTMLButtonElement>(
-        "[data-action][data-id]",
-      );
-      if (!target) return;
-      const id = target.dataset.id;
-      if (!id) return;
-      if (target.dataset.action === "edit") {
-        editEntry(id);
-      } else if (target.dataset.action === "delete") {
-        void deleteEntry(id);
+      // ===== 初始化 =====
+      renderTemplateButtons();
+      if (requireAdminAuth(ADMIN_URL)) {
+        const dateInput = $<HTMLInputElement>("entry-date");
+        if (dateInput) dateInput.value = new Date().toISOString().split("T")[0];
+        $("content-input")?.addEventListener("input", updatePreview);
+        tokenCtrl.init();
+        void tokenCtrl.validateAndLoad();
       }
-    });
-
-    // ===== 初始化 =====
-    renderTemplateButtons();
-    if (requireAdminAuth(ADMIN_URL)) {
-      const dateInput = $<HTMLInputElement>("entry-date");
-      if (dateInput) dateInput.value = new Date().toISOString().split("T")[0];
-      $("content-input")?.addEventListener("input", updatePreview);
-      tokenCtrl.init();
-      void tokenCtrl.validateAndLoad();
-    }
-  </script>
-</AdminGistLayout>
+    </script>
+  </AdminGistLayout>
+)}

@@ -99,6 +99,10 @@ export function decodeEscapedUrl(url: string): string {
 export function toast(msg: string, type: ToastType): void {
 	const el = $("toast");
 	if (!el) return;
+	if (typeof el.setAttribute === "function") {
+		el.setAttribute("role", type === "err" ? "alert" : "status");
+		el.setAttribute("aria-live", type === "err" ? "assertive" : "polite");
+	}
 	el.textContent = msg;
 	el.className = `toast ${type} show`;
 	if (toastTimer !== undefined) {

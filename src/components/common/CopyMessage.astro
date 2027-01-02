@@ -6,7 +6,13 @@ const copyText = i18n(I18nKey.copyMessageText);
 ---
 
 <!-- 复制内容提示组件 -->
-<div class="copy-message" data-copy-message role="status" aria-live="polite">
+<div
+	class="copy-message"
+	data-copy-message
+	data-copy-announcement={copyText}
+	aria-hidden="true"
+	inert
+>
 	<div class="message-background">
 		<div class="progress-bar" data-copy-progress></div>
 	</div>
@@ -16,6 +22,8 @@ const copyText = i18n(I18nKey.copyMessageText);
 </div>
 
 <script>
+import { announceStatus } from "@/utils/live-announcer";
+
 const SHOW_DURATION = 3000;
 const RESTART_DELAY = 10;
 const INIT_FLAG = "__fireflyCopyMessageInitialized";
@@ -47,14 +55,26 @@ function initCopyMessage() {
 		}
 
 		container.classList.remove("show");
+		container.setAttribute("aria-hidden", "true");
+		container.inert = true;
 		progressBar?.classList.remove("active");
+
+		const announcement =
+			container.dataset.copyAnnouncement || container.textContent?.trim() || "";
+		if (announcement) {
+			announceStatus(announcement);
+		}
 
 		showTimeout = setTimeout(() => {
 			showTimeout = null;
+			container.removeAttribute("aria-hidden");
+			container.inert = false;
 			container.classList.add("show");
 			progressBar?.classList.add("active");
 			hideTimeout = setTimeout(() => {
 				container.classList.remove("show");
+				container.setAttribute("aria-hidden", "true");
+				container.inert = true;
 				progressBar?.classList.remove("active");
 				hideTimeout = null;
 			}, SHOW_DURATION);

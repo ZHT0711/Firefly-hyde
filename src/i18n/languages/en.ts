@@ -493,6 +493,18 @@ export const en: Translation = {
 	[Key.videoNext]: "Next video",
 	[Key.videoLoadError]: "Video failed to load",
 
+	// Accessibility labels and status
+	[Key.scrollToContent]: "Scroll to main content",
+	[Key.searchResultsCount]: "Found {count} search results",
+	[Key.lightboxOpenImage]: "View image in lightbox",
+	[Key.copySuccessMessage]: "Copied successfully",
+	[Key.paginationNav]: "Pagination",
+	[Key.carouselRegion]: "Wallpaper carousel",
+	[Key.carouselPause]: "Pause slideshow",
+	[Key.carouselPlay]: "Play slideshow",
+	[Key.carouselPrev]: "Previous slide",
+	[Key.carouselNext]: "Next slide",
+
 	// Accessibility navigation and regions
 	[Key.skipToContent]: "Skip to main content",
 	[Key.primaryNavigation]: "Primary navigation",

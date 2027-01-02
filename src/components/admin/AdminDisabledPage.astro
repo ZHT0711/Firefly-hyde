@@ -1,0 +1,45 @@
+---
+import { Icon } from "astro-icon/components";
+import I18nKey from "@/i18n/i18nKey";
+import { i18n } from "@/i18n/translation";
+import MainGridLayout from "@/layouts/MainGridLayout.astro";
+import { url } from "@/utils/url-utils";
+
+if (process.env.CF_WORKERS === "1") {
+	Astro.response.status = 404;
+}
+---
+
+<MainGridLayout
+	title={i18n(I18nKey.notFound)}
+	description={i18n(I18nKey.notFoundDescription)}
+>
+	<meta name="robots" content="noindex" slot="head" />
+	<div class="flex w-full rounded-(--radius-large) overflow-hidden relative min-h-96">
+		<div class="card-base z-10 px-9 py-12 relative w-full flex flex-col items-center justify-center text-center">
+			<div class="text-8xl md:text-9xl font-bold text-(--primary) opacity-20 mb-4" aria-hidden="true">
+				{i18n(I18nKey.notFound)}
+			</div>
+
+			<div class="mb-6" aria-hidden="true">
+				<Icon is:inline name="material-symbols:error-outline" class="text-6xl text-(--primary)" />
+			</div>
+
+			<h1 class="text-3xl md:text-4xl font-bold mb-4 text-90">
+				{i18n(I18nKey.notFoundTitle)}
+			</h1>
+
+			<p class="text-lg text-75 mb-8 max-w-md">
+				{i18n(I18nKey.notFoundDescription)}
+			</p>
+
+			<a
+				href={url("/")}
+				class="inline-flex items-center gap-2 px-6 py-3 bg-(--primary) text-white rounded-(--radius-large) hover:bg-(--btn-content) transition-colors duration-200 font-medium"
+			>
+				<Icon is:inline name="material-symbols:home" class="text-xl" aria-hidden="true" />
+				{i18n(I18nKey.backToHome)}
+			</a>
+		</div>
+	</div>
+</MainGridLayout>

@@ -492,6 +492,18 @@ export const ja: Translation = {
 	[Key.videoNext]: "次の動画",
 	[Key.videoLoadError]: "動画の読み込みに失敗しました",
 
+	// アクセシビリティラベルとステータス
+	[Key.scrollToContent]: "本文へスクロール",
+	[Key.searchResultsCount]: "{count} 件の検索結果が見つかりました",
+	[Key.lightboxOpenImage]: "画像を拡大表示",
+	[Key.copySuccessMessage]: "コピーしました",
+	[Key.paginationNav]: "ページネーション",
+	[Key.carouselRegion]: "壁紙カルーセル",
+	[Key.carouselPause]: "スライドショーを一時停止",
+	[Key.carouselPlay]: "スライドショーを再生",
+	[Key.carouselPrev]: "前の壁紙",
+	[Key.carouselNext]: "次の壁紙",
+
 	// アクセシビリティナビゲーションと領域ラベル
 	[Key.skipToContent]: "メインコンテンツへスキップ",
 	[Key.primaryNavigation]: "メインナビゲーション",

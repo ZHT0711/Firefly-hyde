@@ -123,13 +123,21 @@ test("Swup navigation resets open floating panels and loads article markdown CSS
 	expect(hasMarkdownStyles).toBe(true);
 });
 
-test("disabled optional and admin routes redirect inside base path to /Firefly-hyde/404/", async ({
+test("disabled optional routes redirect to /Firefly-hyde/404/ and disabled admin routes render accessible 404 pages", async ({
 	page,
 }) => {
-	for (const route of ["friends/", "admin/", "admin/moments/"]) {
+	await page.goto("friends/");
+	await page.waitForURL("**/Firefly-hyde/404/");
+	expect(page.url()).toContain("/Firefly-hyde/404/");
+
+	for (const route of ["admin/", "admin/moments/", "admin/notebooks/"]) {
 		await page.goto(route);
-		await page.waitForURL("**/Firefly-hyde/404/");
-		expect(page.url()).toContain("/Firefly-hyde/404/");
+		await expect(page.locator("html")).toHaveAttribute("lang", /.+/);
+		await expect(page.locator('meta[http-equiv="refresh"]')).toHaveCount(0);
+		await expect(
+			page.locator('meta[name="robots"][content="noindex"]'),
+		).toHaveCount(1);
+		await expect(page.locator("h1").first()).toBeVisible();
 	}
 });
 

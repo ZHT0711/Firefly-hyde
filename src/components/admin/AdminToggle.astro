@@ -1,0 +1,24 @@
+---
+interface Props {
+	id: string;
+	label: string;
+	icon?: string;
+	onchange?: string;
+}
+
+const { id, label, icon, onchange } = Astro.props;
+---
+
+<label class="toggle-row" for={id}>
+	<span class="toggle-label">
+		{icon && <span class="icon" aria-hidden="true">{icon}</span>}
+		{label}
+	</span>
+	<input
+		type="checkbox"
+		id={id}
+		class="toggle-checkbox sr-only"
+		onchange={onchange}
+	/>
+	<span class="toggle-switch" aria-hidden="true"></span>
+</label>

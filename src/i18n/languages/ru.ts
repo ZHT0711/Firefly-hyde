@@ -496,6 +496,18 @@ export const ru: Translation = {
 	[Key.videoNext]: "Следующее видео",
 	[Key.videoLoadError]: "Не удалось загрузить видео",
 
+	// Метки и статусы доступности
+	[Key.scrollToContent]: "Прокрутить к основному содержимому",
+	[Key.searchResultsCount]: "Найдено результатов: {count}",
+	[Key.lightboxOpenImage]: "Открыть изображение в лайтбоксе",
+	[Key.copySuccessMessage]: "Скопировано успешно",
+	[Key.paginationNav]: "Навигация по страницам",
+	[Key.carouselRegion]: "Карусель обоев",
+	[Key.carouselPause]: "Приостановить слайд-шоу",
+	[Key.carouselPlay]: "Запустить слайд-шоу",
+	[Key.carouselPrev]: "Предыдущие обои",
+	[Key.carouselNext]: "Следующие обои",
+
 	// Навигация и области доступности
 	[Key.skipToContent]: "Перейти к основному содержимому",
 	[Key.primaryNavigation]: "Основная навигация",

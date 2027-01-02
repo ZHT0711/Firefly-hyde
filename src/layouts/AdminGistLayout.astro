@@ -1,9 +1,12 @@
 ---
-import "@/styles/admin-gist.css";
+import AdminStatusBar from "@/components/admin/AdminStatusBar.astro";
+import AdminToast from "@/components/admin/AdminToast.astro";
+import "@/styles/admin.css";
 
 interface Props {
 	pageTitle: string;
 	heading: string;
+	navLabel?: string;
 	tokenInputId: string;
 	tokenInputClass?: string;
 	tokenInputStyle?: string;
@@ -18,6 +21,7 @@ interface Props {
 const {
 	pageTitle,
 	heading,
+	navLabel = "后台管理导航",
 	tokenInputId,
 	tokenInputClass,
 	tokenInputStyle,
@@ -30,6 +34,7 @@ const {
 } = Astro.props;
 ---
 
+<!doctype html>
 <html lang="zh-CN">
 <head>
   <meta charset="UTF-8" />
@@ -39,15 +44,15 @@ const {
 </head>
 <body>
   <div id="admin-main" data-admin-url={adminUrl} {...mainDataAttributes}>
-    <nav class="navbar">
+    <nav class="navbar" aria-label={navLabel}>
       <div class="navbar-inner">
         <div class="navbar-left">
-          <span class="dot"></span>
+          <span class="dot" aria-hidden="true"></span>
           <h1>{heading}</h1>
         </div>
         <div class="nav-right">
           <a href={adminUrl} class="back-link">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><polyline points="12 19 5 12 12 5"/></svg>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><polyline points="12 19 5 12 12 5"/></svg>
             <span>后台</span>
           </a>
           <button type="button" class="logout-btn" id="logout-btn">退出</button>
@@ -55,17 +60,14 @@ const {
       </div>
     </nav>
 
-    <div class="container">
+    <main class="container">
       <!-- 连接状态 -->
-      <div class="status-bar" id="status-bar">
-        <span class="status-dot" id="status-dot"></span>
-        <span id="status-text">正在连接...</span>
-      </div>
+      <AdminStatusBar initialText="正在连接..." />
 
       <!-- Token 输入 -->
       <div class="card" id="token-card">
         <div class="field">
-          <div class="field-label"><span class="icon">🔑</span> GitHub Token</div>
+          <label class="field-label" for={tokenInputId}><span class="icon" aria-hidden="true">🔑</span> GitHub Token</label>
           <div class={tokenRowClass} style={tokenRowStyle}>
             <input
               type="password"
@@ -79,16 +81,16 @@ const {
             <button type="button" class="btn btn-sm" id="disconnect-btn" style="display:none;">断开</button>
           </div>
           <div style="margin-top:0.5rem;font-size:0.75rem;color:var(--text-3);">
-            {tokenHintText} <a href={`https://github.com/settings/tokens/new?scopes=gist&description=${encodeURIComponent(tokenLinkDescription)}`} target="_blank" style="color:var(--primary);">gist 权限</a>
+            {tokenHintText} <a href={`https://github.com/settings/tokens/new?scopes=gist&description=${encodeURIComponent(tokenLinkDescription)}`} target="_blank" rel="noopener noreferrer" style="color:var(--primary);">gist 权限</a>
           </div>
         </div>
       </div>
 
       <slot />
-    </div>
+    </main>
   </div>
 
-  <button type="button" class="dark-fab" id="dark-fab" title="切换暗色模式">🌙</button>
-  <div class="toast" id="toast"></div>
+  <button type="button" class="dark-fab" id="dark-fab" title="切换暗色模式" aria-label="切换暗色模式"><span aria-hidden="true">🌙</span></button>
+  <AdminToast />
 </body>
 </html>

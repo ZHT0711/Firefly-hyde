@@ -1,6 +1,40 @@
 ---
+import I18nKey from "@/i18n/i18nKey";
+import { i18n } from "@/i18n/translation";
 // Fancybox 管理器组件
 ---
+
+<span
+  data-fancybox-i18n
+  data-open-image={i18n(I18nKey.lightboxOpenImage)}
+  hidden
+></span>
+
+<style is:global>
+  .firefly-lightbox-trigger {
+    display: inline-block;
+    padding: 0;
+    margin: 0;
+    border: 0;
+    background: transparent;
+    cursor: zoom-in;
+    max-width: 100%;
+    line-height: 0;
+    border-radius: inherit;
+    text-align: inherit;
+  }
+
+  .firefly-lightbox-trigger--block {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+
+  .firefly-lightbox-trigger:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 2px;
+  }
+</style>
 
 <script>
   import stylesheetUrl from "@/styles/fancybox.css?url";
@@ -26,8 +60,61 @@
 
   let Fancybox: any;
   const IMG_SELECTOR = ".custom-md img, #post-cover img, .moment-images img";
+  const TRIGGER_SELECTOR = "button[data-fancybox-trigger]";
   const LINK_SELECTOR = ".moment-images a[data-fancybox], [data-fancybox]:not(.moment-images a)";
   const svgBlobUrlCache = new Map<string, string>();
+
+  function getOpenImageLabel(alt: string): string {
+    const i18nEl = document.querySelector<HTMLElement>("[data-fancybox-i18n]");
+    const template = i18nEl?.dataset.openImage || "View image";
+    const cleanedAlt = alt.trim();
+    if (cleanedAlt) {
+      if (template.includes("{alt}")) {
+        return template.replace("{alt}", cleanedAlt);
+      }
+      return `${template}: ${cleanedAlt}`;
+    }
+    return template.replace(/[：:]\s*\{alt\}|\{alt\}/g, "").trim() || "View image";
+  }
+
+  function wrapLightboxImages() {
+    document.querySelectorAll<HTMLImageElement>(IMG_SELECTOR).forEach((img) => {
+      const existingTrigger = img.closest<HTMLButtonElement>(TRIGGER_SELECTOR);
+      if (existingTrigger) {
+        const src = img.getAttribute("src") || "";
+        if (src) existingTrigger.dataset.src = src;
+        return;
+      }
+      if (img.closest("a, button")) return;
+      const parent = img.parentNode;
+      if (!parent) return;
+
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "firefly-lightbox-trigger";
+      if (img.closest("#post-cover, .moment-images") || img.classList.contains("w-full")) {
+        btn.classList.add("firefly-lightbox-trigger--block");
+      }
+      btn.setAttribute("data-fancybox-trigger", "");
+      btn.setAttribute("aria-label", getOpenImageLabel(img.getAttribute("alt") || ""));
+      const src = img.getAttribute("src") || "";
+      if (src) btn.dataset.src = src;
+
+      parent.insertBefore(btn, img);
+      btn.appendChild(img);
+    });
+  }
+
+  function unwrapLightboxImages() {
+    document.querySelectorAll<HTMLButtonElement>(TRIGGER_SELECTOR).forEach((btn) => {
+      const parent = btn.parentNode;
+      if (!parent) return;
+      while (btn.firstChild) {
+        parent.insertBefore(btn.firstChild, btn);
+      }
+      btn.remove();
+    });
+  }
 
   function isSvgSrc(src: string): boolean {
     if (!src) return false;
@@ -176,10 +263,15 @@
     const commonOptions = getCommonOptions();
 
     await preprocessSvgImages();
+    wrapLightboxImages();
 
-    Fancybox.bind(IMG_SELECTOR, {
+    Fancybox.bind(TRIGGER_SELECTOR, {
       ...commonOptions,
       groupAll: true,
+      source: (el: HTMLElement) => {
+        const img = el.querySelector<HTMLImageElement>("img");
+        return img?.getAttribute("src") || el.getAttribute("data-src") || "";
+      },
       Carousel: {
         transition: "slide",
         preload: 2,
@@ -197,6 +289,7 @@
       Fancybox.close();
       Fancybox.unbind(document.body);
     }
+    unwrapLightboxImages();
     // 恢复原始 URL 并清除标记，避免 blob URL 被 revoke 后图片损坏
     document.querySelectorAll<HTMLElement>("[data-svg-fixed]").forEach((el) => {
       const original = el.dataset.originalSrc;

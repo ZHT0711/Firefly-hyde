@@ -204,15 +204,28 @@ export class SakuraManager {
 	private img: HTMLImageElement | null = null;
 	private isRunning = false;
 	private boundHandleResize: () => void;
+	private reducedMotionQuery: MediaQueryList | null = null;
+	private boundHandleReducedMotion:
+		| ((event: MediaQueryListEvent) => void)
+		| null = null;
 
 	constructor(config: SakuraConfig) {
 		this.config = config;
 		this.boundHandleResize = this.handleResize.bind(this);
+		if (typeof window !== "undefined" && "matchMedia" in window) {
+			this.reducedMotionQuery = window.matchMedia(
+				"(prefers-reduced-motion: reduce)",
+			);
+		}
+	}
+
+	private prefersReducedMotion(): boolean {
+		return Boolean(this.reducedMotionQuery?.matches);
 	}
 
 	// 初始化樱花特效
 	async init(): Promise<void> {
-		if (!this.config.enable || this.isRunning) {
+		if (!this.config.enable || this.isRunning || this.prefersReducedMotion()) {
 			return;
 		}
 
@@ -229,10 +242,26 @@ export class SakuraManager {
 			}
 		});
 
+		if (this.prefersReducedMotion()) {
+			return;
+		}
+
 		this.createCanvas();
 		this.createSakuraList();
 		this.startAnimation();
 		this.isRunning = true;
+
+		if (this.reducedMotionQuery?.addEventListener) {
+			this.boundHandleReducedMotion = (event: MediaQueryListEvent) => {
+				if (event.matches) {
+					this.stop();
+				}
+			};
+			this.reducedMotionQuery.addEventListener(
+				"change",
+				this.boundHandleReducedMotion,
+			);
+		}
 	}
 
 	// 创建画布
@@ -245,6 +274,7 @@ export class SakuraManager {
 			`position: fixed; left: 0; top: 0; pointer-events: none; z-index: ${this.config.zIndex};`,
 		);
 		this.canvas.setAttribute("id", "canvas_sakura");
+		this.canvas.setAttribute("aria-hidden", "true");
 		document.body.appendChild(this.canvas);
 		this.ctx = this.canvas.getContext("2d");
 
@@ -334,6 +364,16 @@ export class SakuraManager {
 		}
 
 		window.removeEventListener("resize", this.boundHandleResize);
+		if (
+			this.reducedMotionQuery?.removeEventListener &&
+			this.boundHandleReducedMotion
+		) {
+			this.reducedMotionQuery.removeEventListener(
+				"change",
+				this.boundHandleReducedMotion,
+			);
+			this.boundHandleReducedMotion = null;
+		}
 		this.isRunning = false;
 	}
 

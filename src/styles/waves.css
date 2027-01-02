@@ -202,3 +202,12 @@ html[data-waves-enabled="true"] #wallpaper-gradient {
 html[data-wallpaper-mode="none"] #wallpaper-gradient {
     display: none !important;
 }
+
+/* --------------------------------------------------------------------------
+   6. 减弱动态效果偏好 - 停止无限水波纹动画
+   -------------------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+    .waves > .parallax use {
+        animation: none !important;
+    }
+}

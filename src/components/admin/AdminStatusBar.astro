@@ -1,0 +1,18 @@
+---
+interface Props {
+	initialText?: string;
+}
+
+const { initialText = "正在连接..." } = Astro.props;
+---
+
+<div
+	class="status-bar"
+	id="status-bar"
+	role="status"
+	aria-live="polite"
+	aria-atomic="true"
+>
+	<span class="status-dot" id="status-dot" aria-hidden="true"></span>
+	<span id="status-text">{initialText}</span>
+</div>

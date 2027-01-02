@@ -481,6 +481,18 @@ export const zh_CN: Translation = {
 	[Key.videoNext]: "下一个视频",
 	[Key.videoLoadError]: "视频加载失败",
 
+	// 无障碍交互标签与状态
+	[Key.scrollToContent]: "滚动到正文内容",
+	[Key.searchResultsCount]: "找到 {count} 条搜索结果",
+	[Key.lightboxOpenImage]: "放大查看图片",
+	[Key.copySuccessMessage]: "复制成功，转载请标注本文地址",
+	[Key.paginationNav]: "分页导航",
+	[Key.carouselRegion]: "壁纸轮播",
+	[Key.carouselPause]: "暂停轮播",
+	[Key.carouselPlay]: "播放轮播",
+	[Key.carouselPrev]: "上一张壁纸",
+	[Key.carouselNext]: "下一张壁纸",
+
 	// 无障碍导航与区域标签
 	[Key.skipToContent]: "跳到主要内容",
 	[Key.primaryNavigation]: "主导航",
