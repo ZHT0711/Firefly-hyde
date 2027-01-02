@@ -1,9 +1,12 @@
 ---
+import I18nKey from "@/i18n/i18nKey";
+import { i18n } from "@/i18n/translation";
+
 interface Props {
 	initialText?: string;
 }
 
-const { initialText = "正在连接..." } = Astro.props;
+const { initialText = i18n(I18nKey.adminConnecting) } = Astro.props;
 ---
 
 <div

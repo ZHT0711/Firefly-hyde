@@ -6,6 +6,8 @@ import Comment from "@/components/comment/index.astro";
 import MomentCard from "@/components/moments/MomentCard.astro";
 import MomentsCover from "@/components/moments/MomentsCover.astro";
 import { externalMomentsConfig } from "@/config/externalMomentsConfig";
+import I18nKey from "@/i18n/i18nKey";
+import { i18n } from "@/i18n/translation";
 import MainGridLayout from "@/layouts/MainGridLayout.astro";
 import { url } from "@/utils/url-utils";
 
@@ -72,14 +74,17 @@ const pinnedData = pinnedMoments.map((m) => ({
 // const albums = await getCollection("album");
 ---
 
-<MainGridLayout title="动态" description="记录生活中的点点滴滴">
+<MainGridLayout
+  title={i18n(I18nKey.moments)}
+  description={i18n(I18nKey.momentsDescription)}
+>
   <!-- 微信朋友圈风格封面 -->
   <MomentsCover />
 
   <!-- 置顶说说（始终渲染容器，JS 可动态追加外部置顶） -->
   <a href={url("/moments/pinned/")} class="wx-pinned" id="pinned-block" style={pinnedData.length === 0 ? 'display:none' : ''}>
     <div class="wx-pinned-tag">
-      <span>置顶</span>
+      <span>{i18n(I18nKey.pinned)}</span>
     </div>
     <div class="wx-pinned-items" id="pinned-items">
       {pinnedData.map((item) => (
@@ -115,8 +120,8 @@ const pinnedData = pinnedMoments.map((m) => ({
         <div class="wx-empty-icon">
           <Icon name="material-symbols:sentiment-neutral-outline" />
         </div>
-        <h3>还没有发布任何说说</h3>
-        <p>快去记录你的生活点滴吧</p>
+        <h3>{i18n(I18nKey.momentsEmptyTitle)}</h3>
+        <p>{i18n(I18nKey.momentsEmptyDesc)}</p>
       </div>
     )}
   </div>
@@ -130,7 +135,7 @@ const pinnedData = pinnedMoments.map((m) => ({
   <div class="wx-visitor">
     <Icon name="material-symbols:visibility-outline" class="wx-visitor-icon" />
     <span class="waline-count" data-path="/moments/">-</span>
-    <span>次浏览</span>
+    <span>{i18n(I18nKey.momentsViewsSuffix)}</span>
   </div>
 
   <!-- 外部朋友圈数据获取配置 -->

@@ -2,25 +2,36 @@
 // 笔记管理页面 - 往已有笔记本里写笔记，通过 GitHub Gist 存储
 import AdminDisabledPage from "@/components/admin/AdminDisabledPage.astro";
 import { externalNotebooksConfig } from "@/config/externalNotebooksConfig";
+import I18nKey from "@/i18n/i18nKey";
+import { i18n } from "@/i18n/translation";
 import AdminGistLayout from "@/layouts/AdminGistLayout.astro";
 import { url } from "@/utils/url-utils";
 
 const isNotebooksEnabled = externalNotebooksConfig.enable;
 const notebookList = Object.keys(externalNotebooksConfig.notebookGists).sort();
+const notebooksTitle = i18n(I18nKey.adminNotebooksTitle);
+const toolbarBold = i18n(I18nKey.adminToolbarBold);
+const toolbarItalic = i18n(I18nKey.adminToolbarItalic);
+const toolbarInlineCode = i18n(I18nKey.adminToolbarInlineCode);
+const toolbarCodeBlock = i18n(I18nKey.adminToolbarCodeBlock);
+const toolbarLink = i18n(I18nKey.adminToolbarLink);
+const toolbarImage = i18n(I18nKey.adminToolbarImage);
+const toolbarQuote = i18n(I18nKey.adminToolbarQuote);
+const toolbarList = i18n(I18nKey.adminToolbarList);
 ---
 
 {!isNotebooksEnabled ? (
   <AdminDisabledPage />
 ) : (
   <AdminGistLayout
-    pageTitle="笔记管理"
-    heading="笔记管理"
-    navLabel="笔记管理导航"
+    pageTitle={notebooksTitle}
+    heading={notebooksTitle}
+    navLabel={i18n(I18nKey.adminNotebooksNavLabel)}
     tokenInputId="token-input"
     tokenInputClass="input-single"
     tokenInputStyle="flex:1;"
     tokenRowStyle="display:flex;gap:0.5rem;"
-    tokenHintText="Token 仅保存在当前浏览器会话（sessionStorage）中，与说说后台共用，需要"
+    tokenHintText={i18n(I18nKey.adminNotebooksTokenHint)}
     tokenLinkDescription="notebooks-writer"
     adminUrl={url("/admin/")}
     mainDataAttributes={{
@@ -133,7 +144,7 @@ const notebookList = Object.keys(externalNotebooksConfig.notebookGists).sort();
 
     <!-- 选择笔记本 -->
     <div class="card">
-      <div class="field-label"><span class="icon" aria-hidden="true">📓</span> 选择笔记本</div>
+      <div class="field-label"><span class="icon" aria-hidden="true">📓</span> {i18n(I18nKey.adminSelectNotebook)}</div>
       <div class="notebook-tabs" id="notebook-tabs">
         {notebookList.map((name) => {
           const hasGist = externalNotebooksConfig.notebookGists?.[name];
@@ -145,66 +156,66 @@ const notebookList = Object.keys(externalNotebooksConfig.notebookGists).sort();
         })}
       </div>
       <div style="margin-top:0.5rem;font-size:0.75rem;color:var(--text-3);">
-        ⚠️ = 未配置 Gist（首次保存自动创建，需手动填回配置） ✅ = 已配置
+        {i18n(I18nKey.adminNotebooksLegend)}
       </div>
     </div>
 
     <!-- 写笔记 -->
     <div class="card" id="editor-card">
-      <div class="field-label"><span class="icon" aria-hidden="true">✍️</span> 写笔记 → <strong id="target-notebook" style="margin-left:0.25rem;">未选择</strong></div>
+      <div class="field-label"><span class="icon" aria-hidden="true">✍️</span> {i18n(I18nKey.adminWriteNote)} → <strong id="target-notebook" style="margin-left:0.25rem;">{i18n(I18nKey.adminUnselected)}</strong></div>
       <div class="field">
-        <div class="field-label">快速模板</div>
+        <div class="field-label">{i18n(I18nKey.adminQuickTemplates)}</div>
         <div id="template-buttons" style="display:flex;gap:0.375rem;flex-wrap:wrap;"></div>
       </div>
       <div class="field">
-        <label class="field-label" for="entry-title">标题</label>
-        <input type="text" class="input-single" id="entry-title" placeholder="笔记标题（可选）" />
+        <label class="field-label" for="entry-title">{i18n(I18nKey.adminNoteTitleLabel)}</label>
+        <input type="text" class="input-single" id="entry-title" placeholder={i18n(I18nKey.adminNoteTitlePlaceholder)} />
       </div>
       <div class="field">
-        <label class="field-label" for="entry-date">日期</label>
+        <label class="field-label" for="entry-date">{i18n(I18nKey.adminDateLabel)}</label>
         <input type="date" id="entry-date" />
       </div>
       <div class="field">
-        <label class="field-label" for="content-input">内容（Markdown）</label>
+        <label class="field-label" for="content-input">{i18n(I18nKey.adminMarkdownContentLabel)}</label>
         <div class="editor-container">
           <div class="editor-pane">
             <div class="editor-pane-header">
-              <span>编辑</span>
-              <div class="editor-toolbar" id="editor-toolbar" role="toolbar" aria-label="Markdown 格式工具栏">
-                <button type="button" class="toolbar-btn" data-md-before="**" data-md-after="**" title="加粗" aria-label="加粗">B</button>
-                <button type="button" class="toolbar-btn" data-md-before="*" data-md-after="*" title="斜体" aria-label="斜体">I</button>
-                <button type="button" class="toolbar-btn" data-md-before="`" data-md-after="`" title="行内代码" aria-label="行内代码">&lt;&gt;</button>
-                <button type="button" class="toolbar-btn" data-md-before="&#10;```&#10;" data-md-after="&#10;```&#10;" title="代码块" aria-label="代码块">{}</button>
-                <button type="button" class="toolbar-btn" data-md-before="[" data-md-after="](url)" title="链接" aria-label="链接"><span aria-hidden="true">🔗</span></button>
-                <button type="button" class="toolbar-btn" data-md-before="![" data-md-after="](url)" title="图片" aria-label="图片"><span aria-hidden="true">🖼</span></button>
-                <button type="button" class="toolbar-btn" data-md-before="> " data-md-after="" title="引用" aria-label="引用"><span aria-hidden="true">❝</span></button>
-                <button type="button" class="toolbar-btn" data-md-before="- " data-md-after="" title="列表" aria-label="列表"><span aria-hidden="true">☰</span></button>
+              <span>{i18n(I18nKey.adminEdit)}</span>
+              <div class="editor-toolbar" id="editor-toolbar" role="toolbar" aria-label={i18n(I18nKey.adminToolbarLabel)}>
+                <button type="button" class="toolbar-btn" data-md-before="**" data-md-after="**" title={toolbarBold} aria-label={toolbarBold}>B</button>
+                <button type="button" class="toolbar-btn" data-md-before="*" data-md-after="*" title={toolbarItalic} aria-label={toolbarItalic}>I</button>
+                <button type="button" class="toolbar-btn" data-md-before="`" data-md-after="`" title={toolbarInlineCode} aria-label={toolbarInlineCode}>&lt;&gt;</button>
+                <button type="button" class="toolbar-btn" data-md-before="&#10;```&#10;" data-md-after="&#10;```&#10;" title={toolbarCodeBlock} aria-label={toolbarCodeBlock}>{}</button>
+                <button type="button" class="toolbar-btn" data-md-before="[" data-md-after="](url)" title={toolbarLink} aria-label={toolbarLink}><span aria-hidden="true">🔗</span></button>
+                <button type="button" class="toolbar-btn" data-md-before="![" data-md-after="](url)" title={toolbarImage} aria-label={toolbarImage}><span aria-hidden="true">🖼</span></button>
+                <button type="button" class="toolbar-btn" data-md-before="> " data-md-after="" title={toolbarQuote} aria-label={toolbarQuote}><span aria-hidden="true">❝</span></button>
+                <button type="button" class="toolbar-btn" data-md-before="- " data-md-after="" title={toolbarList} aria-label={toolbarList}><span aria-hidden="true">☰</span></button>
               </div>
             </div>
-            <textarea class="editor-textarea" id="content-input" placeholder="用 Markdown 写下你的笔记..."></textarea>
+            <textarea class="editor-textarea" id="content-input" placeholder={i18n(I18nKey.adminMarkdownPlaceholder)}></textarea>
           </div>
           <div class="editor-pane">
-            <div class="editor-pane-header"><span>预览</span></div>
+            <div class="editor-pane-header"><span>{i18n(I18nKey.adminPreview)}</span></div>
             <div class="preview-pane" id="preview-pane">
-              <div class="empty-state" style="padding:2rem;"><p>开始编辑后预览内容</p></div>
+              <div class="empty-state" style="padding:2rem;"><p>{i18n(I18nKey.adminPreviewEmpty)}</p></div>
             </div>
           </div>
         </div>
       </div>
-      <button type="button" class="btn btn-primary" id="submit-btn">保存笔记</button>
+      <button type="button" class="btn btn-primary" id="submit-btn">{i18n(I18nKey.adminSaveNote)}</button>
       <div class="hidden" id="edit-bar" style="display:flex;gap:0.5rem;margin-top:0.5rem;">
-        <button type="button" class="btn btn-sm" id="cancel-edit-btn" style="flex:1;">取消编辑</button>
+        <button type="button" class="btn btn-sm" id="cancel-edit-btn" style="flex:1;">{i18n(I18nKey.adminCancelEdit)}</button>
       </div>
     </div>
 
     <!-- 已有笔记 -->
     <div class="card">
       <div class="list-header">
-        <div class="field-label" style="margin:0"><span class="icon" aria-hidden="true">📋</span> <span id="list-title">已有笔记</span></div>
+        <div class="field-label" style="margin:0"><span class="icon" aria-hidden="true">📋</span> <span id="list-title">{i18n(I18nKey.adminExistingNotes)}</span></div>
         <span class="count" id="list-count"></span>
       </div>
       <div id="entries-list">
-        <div class="empty-state"><p>请先选择笔记本</p></div>
+        <div class="empty-state"><p>{i18n(I18nKey.adminSelectNotebookFirst)}</p></div>
       </div>
     </div>
 

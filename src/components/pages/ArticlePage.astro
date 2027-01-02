@@ -145,11 +145,11 @@ const relatedPosts = await getRelatedPosts(entry, 5);
     >
       <!-- word count and reading time -->
       <div
-        class:list={["flex flex-row flex-wrap text-black/30 dark:text-white/30 gap-x-4 gap-y-1.5 mb-4 transition onload-animation", { "post-reading-stats": !legacyBlog }]}
+        class:list={["flex flex-row flex-wrap text-50 gap-x-4 gap-y-1.5 mb-4 transition onload-animation", { "post-reading-stats": !legacyBlog }]}
       >
         <div class="flex flex-row items-center">
           <div
-            class="transition h-6 w-6 rounded-md bg-black/5 dark:bg-white/10 text-black/50 dark:text-white/50 flex items-center justify-center mr-2"
+            class="transition h-6 w-6 rounded-md bg-black/5 dark:bg-white/10 text-50 flex items-center justify-center mr-2"
           >
             <Icon is:inline name="material-symbols:notes-rounded" />
           </div>
@@ -160,7 +160,7 @@ const relatedPosts = await getRelatedPosts(entry, 5);
         </div>
         <div class="flex flex-row items-center">
           <div
-            class="transition h-6 w-6 rounded-md bg-black/5 dark:bg-white/10 text-black/50 dark:text-white/50 flex items-center justify-center mr-2"
+            class="transition h-6 w-6 rounded-md bg-black/5 dark:bg-white/10 text-50 flex items-center justify-center mr-2"
           >
             <Icon is:inline name="material-symbols:schedule-outline-rounded" />
           </div>
@@ -179,7 +179,7 @@ const relatedPosts = await getRelatedPosts(entry, 5);
         {entry.data.password && (
           <div class="flex flex-row items-center">
             <div
-              class="transition h-6 w-6 rounded-md bg-black/5 dark:bg-white/10 text-black/50 dark:text-white/50 flex items-center justify-center mr-2"
+              class="transition h-6 w-6 rounded-md bg-black/5 dark:bg-white/10 text-50 flex items-center justify-center mr-2"
             >
               <Icon is:inline name="material-symbols:lock-outline" />
             </div>

@@ -11,7 +11,10 @@ const archiveUrl = url("/archive/");
 const tagsUrl = url("/tags/");
 ---
 
-<MainGridLayout title="文章" description="文章归档">
+<MainGridLayout
+	title={i18n(I18nKey.archiveTitle)}
+	description={i18n(I18nKey.archiveDescription)}
+>
 	<section
 		class="editorial-archive"
 		aria-labelledby="archive-title"
@@ -20,7 +23,7 @@ const tagsUrl = url("/tags/");
 		data-i18n-posts-count={i18n(I18nKey.postsCount)}
 		data-i18n-uncategorized={i18n(I18nKey.uncategorized)}
 	>
-		<h1 id="archive-title">文章</h1>
+		<h1 id="archive-title">{i18n(I18nKey.archiveTitle)}</h1>
 
 		<div
 			id="archive-filter-banner"

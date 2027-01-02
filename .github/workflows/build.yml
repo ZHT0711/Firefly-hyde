@@ -20,9 +20,11 @@ permissions:
 jobs:
   check:
     strategy:
+      fail-fast: false
       matrix:
         node: [ 22, 24 ]
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     name: Astro Check for Node.js ${{ matrix.node }}
     steps:
       - name: Checkout
@@ -50,9 +52,11 @@ jobs:
 
   build:
     strategy:
+      fail-fast: false
       matrix:
         node: [ 22, 24 ]
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     name: Astro Build for Node.js ${{ matrix.node }} # Corrected job name
     steps:
       - name: Checkout

@@ -112,7 +112,8 @@ const getVideoSrc = (videoUrl: string): string => {
 							<!-- Previous Button -->
 							{imageDisplay.showControls !== false && (
 								<button
-									class="carousel-prev absolute left-2 top-1/2 -translate-y-1/2 w-8 h-8 bg-black/50 hover:bg-black/70 text-white rounded-full flex items-center justify-center transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-white/50"
+									type="button"
+									class="carousel-prev absolute left-2 top-1/2 -translate-y-1/2 w-8 h-8 bg-black/50 hover:bg-black/70 text-white rounded-full flex items-center justify-center transition-all duration-200 focus-visible:outline-2 focus-visible:outline-white focus-visible:outline-offset-2"
 									aria-label="上一张图片"
 									data-carousel-prev
 								>
@@ -123,7 +124,8 @@ const getVideoSrc = (videoUrl: string): string => {
 							<!-- Next Button -->
 							{imageDisplay.showControls !== false && (
 								<button
-									class="carousel-next absolute right-2 top-1/2 -translate-y-1/2 w-8 h-8 bg-black/50 hover:bg-black/70 text-white rounded-full flex items-center justify-center transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-white/50"
+									type="button"
+									class="carousel-next absolute right-2 top-1/2 -translate-y-1/2 w-8 h-8 bg-black/50 hover:bg-black/70 text-white rounded-full flex items-center justify-center transition-all duration-200 focus-visible:outline-2 focus-visible:outline-white focus-visible:outline-offset-2"
 									aria-label="下一张图片"
 									data-carousel-next
 								>
@@ -136,7 +138,8 @@ const getVideoSrc = (videoUrl: string): string => {
 								<div class="carousel-indicators absolute bottom-3 left-1/2 -translate-x-1/2 flex gap-2">
 									{images.map((_, imgIndex) => (
 										<button
-											class="carousel-indicator w-2 h-2 rounded-full bg-white/50 hover:bg-white/80 transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-white/50"
+											type="button"
+											class="carousel-indicator w-2 h-2 rounded-full bg-white/50 hover:bg-white/80 transition-all duration-200 focus-visible:outline-2 focus-visible:outline-white focus-visible:outline-offset-2"
 											aria-label={`切换到第 ${imgIndex + 1} 张图片`}
 											data-carousel-indicator
 											data-index={imgIndex}
@@ -231,7 +234,7 @@ const getVideoSrc = (videoUrl: string): string => {
 
 		<!-- Footer -->
 		<div
-			class="flex items-center justify-between text-xs text-black/50 dark:text-white/50 flex-wrap gap-2"
+			class="flex items-center justify-between text-xs text-50 flex-wrap gap-2"
 		>
 			<div class="flex flex-col gap-1">
 				{
@@ -493,6 +496,16 @@ const getVideoSrc = (videoUrl: string): string => {
 		height: 100%;
 		object-fit: cover;
 		object-position: center center;
+	}
+
+	.carousel-indicator {
+		position: relative;
+	}
+
+	.carousel-indicator::before {
+		content: "";
+		position: absolute;
+		inset: -8px;
 	}
 
 	.carousel-indicator.active {

@@ -2,6 +2,7 @@
 import I18nKey from "@/i18n/i18nKey";
 import { i18n } from "@/i18n/translation";
 import type { StandardizedAnime } from "@/types/anime";
+import { getTypeColor, getTypeLabel } from "./season-meta";
 
 interface Props {
 	anime: StandardizedAnime | null;
@@ -30,32 +31,6 @@ function handleKeydown(e: KeyboardEvent) {
 	if (e.key === "Escape") {
 		onclose();
 	}
-}
-
-const SEASON_TYPE_I18N: Record<number, I18nKey> = {
-	1: I18nKey.animeTypeAnime,
-	2: I18nKey.animeTypeMovie,
-	3: I18nKey.animeTypeDocumentary,
-	4: I18nKey.animeTypeChinese,
-	5: I18nKey.animeTypeDrama,
-	7: I18nKey.animeTypeConcert,
-};
-
-const SEASON_TYPE_COLORS: Record<number, string> = {
-	1: "bg-blue-500",
-	2: "bg-purple-500",
-	3: "bg-emerald-500",
-	4: "bg-orange-500",
-	5: "bg-pink-500",
-	7: "bg-yellow-500",
-};
-
-function getTypeLabel(seasonType: number): string {
-	return i18n(SEASON_TYPE_I18N[seasonType] || I18nKey.animeTypeAnime);
-}
-
-function getTypeColor(seasonType: number): string {
-	return SEASON_TYPE_COLORS[seasonType] || "bg-gray-500";
 }
 </script>
 
@@ -112,7 +87,12 @@ function getTypeColor(seasonType: number): string {
 				</div>
 
 				<!-- 详情 -->
-				<div class="flex-1 p-4 sm:p-6 overflow-y-auto max-h-[60vh] md:max-h-none">
+				<div
+					class="flex-1 p-4 sm:p-6 overflow-y-auto max-h-[60vh] md:max-h-none"
+					tabindex="0"
+					role="region"
+					aria-label={anime.title}
+				>
 					<!-- 标题 -->
 					<h2 class="mb-1 text-xl sm:text-2xl font-bold text-neutral-900 dark:text-neutral-100">
 						{anime.title}
@@ -150,7 +130,12 @@ function getTypeColor(seasonType: number): string {
 					{#if anime.overview}
 						<div class="mb-6">
 							<h3 class="mb-2 text-sm font-semibold text-neutral-700 dark:text-neutral-300">{i18n(I18nKey.animeSynopsis)}</h3>
-							<p class="text-sm text-neutral-600 dark:text-neutral-400 leading-relaxed max-h-40 overflow-y-auto">
+							<p
+								class="text-sm text-neutral-600 dark:text-neutral-400 leading-relaxed max-h-40 overflow-y-auto"
+								tabindex="0"
+								role="region"
+								aria-label={i18n(I18nKey.animeSynopsis)}
+							>
 								{anime.overview}
 							</p>
 						</div>

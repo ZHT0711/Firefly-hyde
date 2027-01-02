@@ -27,7 +27,7 @@
 	--input-bg: transparent;
 	--hover: #262626;
 	--danger: #f87171;
-	--success: #237804;
+	--success: #4ade80;
 	--code-bg: #1e1e1e;
 	--focus-ring: #a78bfa;
 }
@@ -57,7 +57,7 @@ body.admin-login-theme {
 	--input-bg: #222222;
 	--hover: #2a2040;
 	--danger: #f87171;
-	--success: #237804;
+	--success: #4ade80;
 }
 
 * {

@@ -195,15 +195,11 @@ const initialLayoutClass =
     container.style.position = "";
     container.style.display = "";
 
-    const items = container.querySelectorAll(".post-card-item");
+    const items = container.querySelectorAll<HTMLElement>(".post-card-item");
     items.forEach((item) => {
-      // @ts-ignore
       item.style.position = "";
-      // @ts-ignore
       item.style.top = "";
-      // @ts-ignore
       item.style.left = "";
-      // @ts-ignore
       item.style.width = "";
     });
   }
@@ -218,12 +214,12 @@ const initialLayoutClass =
     // 仅在 grid 模式下应用
     if (!container.classList.contains("grid-mode")) return;
 
-    const items = Array.from(container.querySelectorAll(".post-card-item"));
+    const items = Array.from(container.querySelectorAll<HTMLElement>(".post-card-item"));
     if (items.length === 0) return;
 
     // 瀑布流配置
     const gap = 16; // 1rem = 16px
-    const columnWidth = parseInt(container.getAttribute("data-column-width") || "280");
+    const columnWidth = Number.parseInt(container.getAttribute("data-column-width") || "280", 10);
 
     // 重置容器样式以允许绝对定位
     container.style.position = "relative";
@@ -235,29 +231,23 @@ const initialLayoutClass =
     const colCount = Math.max(1, Math.floor((containerWidth + gap) / (columnWidth + gap)));
     const itemWidth = (containerWidth - (colCount - 1) * gap) / colCount;
 
-    const colHeights = new Array(colCount).fill(0);
+    const colHeights = new Array<number>(colCount).fill(0);
 
     items.forEach((item) => {
       // 找到最短的列放置
       const colIndex = colHeights.indexOf(Math.min(...colHeights));
 
-      // @ts-ignore
       item.style.position = "absolute";
-      // @ts-ignore
       item.style.width = `${itemWidth}px`;
-      // @ts-ignore
-      item.style.setProperty('height', 'auto', 'important');
+      item.style.setProperty("height", "auto", "important");
 
       // 获取高度，优先使用 offsetHeight 避免 transform 影响
-      // @ts-ignore
       const height = item.offsetHeight;
 
       const top = colHeights[colIndex];
       const left = colIndex * (itemWidth + gap);
 
-      // @ts-ignore
       item.style.top = `${top}px`;
-      // @ts-ignore
       item.style.left = `${left}px`;
 
       colHeights[colIndex] += height + gap;
@@ -266,20 +256,26 @@ const initialLayoutClass =
     container.style.height = `${Math.max(...colHeights)}px`;
   }
 
+  function bindMasonryImageListeners() {
+    const imgs = document.querySelectorAll<HTMLImageElement>("#post-list-container img");
+    imgs.forEach((img) => {
+      if (img.complete || img.dataset.masonryLoadBound === "true") return;
+      img.dataset.masonryLoadBound = "true";
+      img.addEventListener(
+        "load",
+        () => {
+          applyMasonryLayout();
+        },
+        { once: true },
+      );
+    });
+  }
+
   // 页面加载时初始化布局
   document.addEventListener("DOMContentLoaded", function () {
     // 延迟一点确保DOM完全加载
     setTimeout(initLayout, 50);
-
-    // 监听图片加载以重新计算布局
-    const imgs = document.querySelectorAll('#post-list-container img');
-    imgs.forEach(img => {
-        // @ts-ignore
-        if(img.complete) return;
-        img.addEventListener('load', () => {
-            applyMasonryLayout();
-        });
-    });
+    bindMasonryImageListeners();
   });
 
   // 页面显示时也初始化布局（处理页面切换）
@@ -290,9 +286,10 @@ const initialLayoutClass =
   });
 
   // 监听布局变化事件
-  window.addEventListener("layoutChange", function (event) {
-    // @ts-ignore
-    const newLayout = event.detail.layout;
+  window.addEventListener("layoutChange", function (event: Event) {
+    const customEvent = event as CustomEvent<{ layout?: string }>;
+    const newLayout = customEvent.detail?.layout;
+    if (!newLayout) return;
     const postListContainer = document.getElementById("post-list-container");
     if (!postListContainer) return;
 
@@ -300,7 +297,7 @@ const initialLayoutClass =
   });
 
   // 监听窗口大小变化
-  let resizeTimeout: any;
+  let resizeTimeout: ReturnType<typeof setTimeout> | undefined;
   window.addEventListener("resize", function () {
     clearTimeout(resizeTimeout);
     resizeTimeout = setTimeout(function () {
@@ -311,16 +308,7 @@ const initialLayoutClass =
   // 监听页面导航事件（Astro的客户端路由）
   document.addEventListener("astro:page-load", function () {
     setTimeout(initLayout, 50);
-
-    // 监听图片加载
-    const imgs = document.querySelectorAll('#post-list-container img');
-    imgs.forEach(img => {
-        // @ts-ignore
-        if(img.complete) return;
-        img.addEventListener('load', () => {
-            applyMasonryLayout();
-        });
-    });
+    bindMasonryImageListeners();
   });
 
   document.addEventListener("astro:after-swap", function () {
