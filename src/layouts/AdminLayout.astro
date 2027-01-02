@@ -1,4 +1,7 @@
 ---
+import { siteConfig } from "@/config";
+import I18nKey from "@/i18n/i18nKey";
+import { i18n } from "@/i18n/translation";
 import "@/styles/admin.css";
 
 interface Props {
@@ -7,14 +10,23 @@ interface Props {
 }
 
 const { title, bodyClass } = Astro.props;
+const htmlLang = (siteConfig.lang || "zh_CN").replace("_", "-");
+const toggleDarkLabel = i18n(I18nKey.adminToggleDark);
 ---
 
 <!doctype html>
-<html lang="zh-CN">
+<html lang={htmlLang}>
 	<head>
 		<meta charset="UTF-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
 		<title>{title}</title>
+		<script is:inline>
+			try {
+				if (localStorage.getItem("theme") === "dark") {
+					document.documentElement.classList.add("dark");
+				}
+			} catch {}
+		</script>
 		<slot name="head" />
 	</head>
 	<body class={bodyClass}>
@@ -23,8 +35,8 @@ const { title, bodyClass } = Astro.props;
 			type="button"
 			class="dark-fab"
 			onclick="toggleDark()"
-			title="切换暗色模式"
-			aria-label="切换暗色模式"
+			title={toggleDarkLabel}
+			aria-label={toggleDarkLabel}
 		>
 			<span aria-hidden="true">🌙</span>
 		</button>

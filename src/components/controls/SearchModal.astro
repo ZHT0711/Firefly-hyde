@@ -122,10 +122,23 @@ const searchPageUrl = url("/search/");
 			);
 		};
 
+		const clearActiveHighlight = () => {
+			activeIndex = -1;
+			inputEl?.removeAttribute("aria-activedescendant");
+			for (const link of getResultLinks()) {
+				link.setAttribute("aria-selected", "false");
+				link.classList.remove(
+					"bg-(--btn-plain-bg-hover)",
+					"ring-2",
+					"ring-(--primary)",
+				);
+			}
+		};
+
 		const updateActiveHighlight = (nextIndex: number) => {
 			const links = getResultLinks();
 			if (links.length === 0) {
-				activeIndex = -1;
+				clearActiveHighlight();
 				return;
 			}
 			activeIndex = ((nextIndex % links.length) + links.length) % links.length;
@@ -136,6 +149,7 @@ const searchPageUrl = url("/search/");
 				link.classList.toggle("ring-2", isActive);
 				link.classList.toggle("ring-(--primary)", isActive);
 				if (isActive) {
+					inputEl?.setAttribute("aria-activedescendant", link.id);
 					link.scrollIntoView({ block: "nearest" });
 				}
 			});
@@ -170,6 +184,8 @@ const searchPageUrl = url("/search/");
 		const renderStateMessage = (text: string) => {
 			if (!resultsEl) return;
 			resultsEl.innerHTML = "";
+			inputEl?.setAttribute("aria-expanded", "false");
+			inputEl?.removeAttribute("aria-activedescendant");
 			const div = document.createElement("div");
 			div.className = "py-8 px-4 text-center text-sm text-50";
 			div.textContent = text;
@@ -180,6 +196,8 @@ const searchPageUrl = url("/search/");
 			if (!resultsEl) return;
 			const labels = getLabels();
 			resultsEl.innerHTML = "";
+			inputEl?.setAttribute("aria-expanded", "false");
+			inputEl?.removeAttribute("aria-activedescendant");
 			const wrapper = document.createElement("div");
 			wrapper.className = "py-8 px-4 text-center text-sm text-50";
 			wrapper.setAttribute("role", "alert");
@@ -206,6 +224,7 @@ const searchPageUrl = url("/search/");
 			const labels = getLabels();
 			resultsEl.innerHTML = "";
 			activeIndex = -1;
+			inputEl?.removeAttribute("aria-activedescendant");
 
 			if (items.length === 0) {
 				renderStateMessage(labels.noResults);
@@ -213,17 +232,20 @@ const searchPageUrl = url("/search/");
 			}
 
 			const list = document.createElement("div");
+			list.id = "search-modal-listbox";
 			list.className = "space-y-1";
 			list.setAttribute("role", "listbox");
+			list.setAttribute("aria-label", labels.search);
 
 			items.forEach((item, idx) => {
 				const link = document.createElement("a");
+				link.id = `search-modal-option-${idx}`;
 				link.href = item.url;
 				link.setAttribute("role", "option");
 				link.setAttribute("aria-selected", "false");
 				link.setAttribute("data-search-result-item", String(idx));
 				link.className =
-					"block rounded-xl px-3 py-2.5 transition hover:bg-(--btn-plain-bg-hover) focus:outline-none";
+					"block rounded-md px-3 py-2.5 transition hover:bg-(--btn-plain-bg-hover) focus-visible:outline-2 focus-visible:outline-(--primary) focus-visible:-outline-offset-2";
 
 				const title = document.createElement("div");
 				title.className =
@@ -242,6 +264,9 @@ const searchPageUrl = url("/search/");
 				link.addEventListener("mouseenter", () => {
 					updateActiveHighlight(idx);
 				});
+				link.addEventListener("focus", () => {
+					updateActiveHighlight(idx);
+				});
 				link.addEventListener("click", (e) => {
 					e.preventDefault();
 					navigateAndClose(item.url);
@@ -251,6 +276,7 @@ const searchPageUrl = url("/search/");
 			});
 
 			resultsEl.appendChild(list);
+			inputEl?.setAttribute("aria-expanded", "true");
 
 			if (footerLinkEl) {
 				const remainingCount = Math.max(0, totalMatches - items.length);
@@ -432,14 +458,18 @@ const searchPageUrl = url("/search/");
 			inputEl.type = "search";
 			inputEl.autocomplete = "off";
 			inputEl.placeholder = labels.search;
+			inputEl.setAttribute("role", "combobox");
+			inputEl.setAttribute("aria-autocomplete", "list");
+			inputEl.setAttribute("aria-controls", "search-modal-listbox");
+			inputEl.setAttribute("aria-expanded", "false");
 			inputEl.setAttribute("aria-label", labels.search);
 			inputEl.className =
-				"flex-1 bg-transparent text-base text-90 placeholder:text-50 outline-none";
+				"flex-1 bg-transparent text-base text-90 placeholder:text-50 rounded-sm focus-visible:outline-2 focus-visible:outline-(--primary) focus-visible:outline-offset-2";
 
 			const closeBtn = document.createElement("button");
 			closeBtn.type = "button";
 			closeBtn.className =
-				"btn-plain rounded-sm px-2 py-1 text-xs font-medium text-50 shrink-0";
+				"btn-plain rounded-sm border border-(--line-divider) px-2 py-1 text-xs font-medium text-50 shrink-0";
 			closeBtn.setAttribute("aria-label", labels.close);
 			closeBtn.textContent = "ESC";
 			closeBtn.addEventListener("click", () => closeModal(true));

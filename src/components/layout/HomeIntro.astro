@@ -1,4 +1,7 @@
 ---
+import I18nKey from "@/i18n/i18nKey";
+import { i18n } from "@/i18n/translation";
+
 // ANSI Shadow lettering, matching the style of the Neovim dashboard.
 const letters = {
 	s: ["███████╗", "██╔════╝", "███████╗", "╚════██║", "███████║", "╚══════╝"],
@@ -47,7 +50,7 @@ const wordmark = Array.from({ length: 6 }, (_, row) =>
   <p class="home-prompt" aria-hidden="true"><span>~</span> $ whoami</p>
   <pre class="home-wordmark" aria-hidden="true">{wordmark}</pre>
   <div class="home-signature">
-    <p>代码、学术与生活的片段。</p>
+    <p>{i18n(I18nKey.homeIntroSignature)}</p>
     <span aria-hidden="true">sk.</span>
   </div>
 </header>

@@ -1,6 +1,9 @@
 ---
 import AdminStatusBar from "@/components/admin/AdminStatusBar.astro";
 import AdminToast from "@/components/admin/AdminToast.astro";
+import { siteConfig } from "@/config";
+import I18nKey from "@/i18n/i18nKey";
+import { i18n } from "@/i18n/translation";
 import "@/styles/admin.css";
 
 interface Props {
@@ -21,7 +24,7 @@ interface Props {
 const {
 	pageTitle,
 	heading,
-	navLabel = "后台管理导航",
+	navLabel = i18n(I18nKey.adminNavLabel),
 	tokenInputId,
 	tokenInputClass,
 	tokenInputStyle,
@@ -32,14 +35,24 @@ const {
 	adminUrl,
 	mainDataAttributes = {},
 } = Astro.props;
+
+const htmlLang = (siteConfig.lang || "zh_CN").replace("_", "-");
+const toggleDarkLabel = i18n(I18nKey.adminToggleDark);
 ---
 
 <!doctype html>
-<html lang="zh-CN">
+<html lang={htmlLang}>
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>{pageTitle}</title>
+  <script is:inline>
+    try {
+      if (localStorage.getItem("theme") === "dark") {
+        document.documentElement.classList.add("dark");
+      }
+    } catch {}
+  </script>
   <slot name="head" />
 </head>
 <body>
@@ -53,16 +66,16 @@ const {
         <div class="nav-right">
           <a href={adminUrl} class="back-link">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><polyline points="12 19 5 12 12 5"/></svg>
-            <span>后台</span>
+            <span>{i18n(I18nKey.adminBackToDashboard)}</span>
           </a>
-          <button type="button" class="logout-btn" id="logout-btn">退出</button>
+          <button type="button" class="logout-btn" id="logout-btn">{i18n(I18nKey.adminLogout)}</button>
         </div>
       </div>
     </nav>
 
     <main class="container">
       <!-- 连接状态 -->
-      <AdminStatusBar initialText="正在连接..." />
+      <AdminStatusBar initialText={i18n(I18nKey.adminConnecting)} />
 
       <!-- Token 输入 -->
       <div class="card" id="token-card">
@@ -72,16 +85,16 @@ const {
             <input
               type="password"
               id={tokenInputId}
-              placeholder="ghp_xxx 或 github_pat_xxx"
+              placeholder={i18n(I18nKey.adminTokenPlaceholder)}
               autocomplete="off"
               class={tokenInputClass}
               style={tokenInputStyle}
             />
-            <button type="button" class="btn btn-sm" id="connect-token-btn">连接</button>
-            <button type="button" class="btn btn-sm" id="disconnect-btn" style="display:none;">断开</button>
+            <button type="button" class="btn btn-sm" id="connect-token-btn">{i18n(I18nKey.adminConnect)}</button>
+            <button type="button" class="btn btn-sm" id="disconnect-btn" style="display:none;">{i18n(I18nKey.adminDisconnect)}</button>
           </div>
           <div style="margin-top:0.5rem;font-size:0.75rem;color:var(--text-3);">
-            {tokenHintText} <a href={`https://github.com/settings/tokens/new?scopes=gist&description=${encodeURIComponent(tokenLinkDescription)}`} target="_blank" rel="noopener noreferrer" style="color:var(--primary);">gist 权限</a>
+            {tokenHintText} <a href={`https://github.com/settings/tokens/new?scopes=gist&description=${encodeURIComponent(tokenLinkDescription)}`} target="_blank" rel="noopener noreferrer" style="color:var(--primary);">{i18n(I18nKey.adminGistScope)}</a>
           </div>
         </div>
       </div>
@@ -90,7 +103,7 @@ const {
     </main>
   </div>
 
-  <button type="button" class="dark-fab" id="dark-fab" title="切换暗色模式" aria-label="切换暗色模式"><span aria-hidden="true">🌙</span></button>
+  <button type="button" class="dark-fab" id="dark-fab" title={toggleDarkLabel} aria-label={toggleDarkLabel}><span aria-hidden="true">🌙</span></button>
   <AdminToast />
 </body>
 </html>

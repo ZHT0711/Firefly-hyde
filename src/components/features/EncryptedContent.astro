@@ -36,10 +36,10 @@ const labels = {
       <Icon is:inline name="material-symbols:shield-lock" class="text-8xl text-(--primary)" />
 
       <h2 class="text-lg font-bold text-black/80 dark:text-white/80 m-0">{labels.protected}</h2>
-      <p class="text-sm text-black/40 dark:text-white/40 text-center m-0">{labels.desc}</p>
+      <p class="text-sm text-50 text-center m-0">{labels.desc}</p>
 
       {hint && (
-        <p class="text-xs text-black/30 dark:text-white/30 text-center m-0">{labels.hint}: {hint}</p>
+        <p class="text-xs text-50 text-center m-0">{labels.hint}: {hint}</p>
       )}
 
       <form id="password-form" class="w-full mt-2 space-y-2">
@@ -51,8 +51,8 @@ const labels = {
           autocomplete="off"
           class="w-full px-3 py-2 rounded-lg text-sm bg-black/5 dark:bg-white/10
                  border border-black/8 dark:border-white/8
-                 text-black/80 dark:text-white/80 placeholder-black/25 dark:placeholder-white/25
-                 outline-none focus:border-(--primary) transition"
+                 text-black/80 dark:text-white/80 placeholder:text-50
+                 focus:border-(--primary) transition"
         />
         <button
           type="submit"

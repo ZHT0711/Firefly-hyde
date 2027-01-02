@@ -1,9 +1,11 @@
+export type ProjectCategory = "web" | "mobile" | "desktop" | "other";
+
 export interface Project {
 	id: string;
 	title: string;
 	description: string;
 	image?: string;
-	category: string;
+	category: ProjectCategory | (string & {});
 	techStack: string[];
 	status: "completed" | "in-progress" | "planned";
 	demoUrl?: string;

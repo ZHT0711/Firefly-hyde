@@ -118,3 +118,48 @@ test("RecommendedPost renders error retry state on network failure and recovers"
 	await expect(page.locator("#random-posts-items a").first()).toBeVisible();
 	expect(attempts).toBe(2);
 });
+
+test("search modal exposes combobox ARIA contract and visible keyboard focus indicators", async ({
+	page,
+}) => {
+	await page.goto("./");
+	await page.waitForFunction(() => Boolean(window.swup));
+
+	await page.keyboard.press("/");
+	const input = page.locator("#search-modal-input");
+	await expect(input).toBeVisible();
+	await expect(input).toHaveAttribute("role", "combobox");
+	await expect(input).toHaveAttribute("aria-autocomplete", "list");
+	await expect(input).toHaveAttribute("aria-controls", "search-modal-listbox");
+	await expect(input).toHaveAttribute("aria-expanded", "false");
+
+	await input.fill("线性");
+	const firstResult = page.locator("[data-search-result-item]").first();
+	await expect(firstResult).toBeVisible();
+	await expect(input).toHaveAttribute("aria-expanded", "true");
+
+	await page.keyboard.press("ArrowDown");
+	const firstOptionId = await firstResult.getAttribute("id");
+	expect(firstOptionId).toBeTruthy();
+	if (!firstOptionId) return;
+	await expect(firstResult).toHaveAttribute("aria-selected", "true");
+	await expect(input).toHaveAttribute("aria-activedescendant", firstOptionId);
+
+	// Tab into the first result option and verify visible focus-visible ring
+	await page.keyboard.press("Tab");
+	await page.keyboard.press("Tab");
+	const activeTag = await page.evaluate(() => ({
+		role: document.activeElement?.getAttribute("role"),
+		outlineStyle: document.activeElement
+			? getComputedStyle(document.activeElement).outlineStyle
+			: "none",
+		outlineWidth: document.activeElement
+			? Number.parseFloat(getComputedStyle(document.activeElement).outlineWidth)
+			: 0,
+	}));
+	expect(activeTag.role).toBe("option");
+	expect(activeTag.outlineStyle).not.toBe("none");
+	expect(activeTag.outlineWidth).toBeGreaterThanOrEqual(2);
+
+	await page.keyboard.press("Escape");
+});

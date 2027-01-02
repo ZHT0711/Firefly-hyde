@@ -3,17 +3,20 @@
 import AdminDisabledPage from "@/components/admin/AdminDisabledPage.astro";
 import { externalMomentsConfig } from "@/config/externalMomentsConfig";
 import { externalNotebooksConfig } from "@/config/externalNotebooksConfig";
+import I18nKey from "@/i18n/i18nKey";
+import { i18n } from "@/i18n/translation";
 import AdminLayout from "@/layouts/AdminLayout.astro";
 import { url } from "@/utils/url-utils";
 
 const isAdminEnabled =
 	externalMomentsConfig.enable || externalNotebooksConfig.enable;
+const adminTitle = i18n(I18nKey.adminTitle);
 ---
 
 {!isAdminEnabled ? (
   <AdminDisabledPage />
 ) : (
-  <AdminLayout title="后台管理" bodyClass="admin-login-theme">
+  <AdminLayout title={adminTitle} bodyClass="admin-login-theme">
     <style is:inline slot="head">
       /* ===== 双栏布局 ===== */
       .login-split {
@@ -242,7 +245,7 @@ const isAdminEnabled =
       <div class="login-left">
         <div class="left-brand">
           <div class="logo" aria-hidden="true">✍️</div>
-          <span>后台管理</span>
+          <span>{adminTitle}</span>
         </div>
 
         <div class="characters" aria-hidden="true">
@@ -276,9 +279,9 @@ const isAdminEnabled =
         </div>
 
         <div class="left-footer">
-          <a href={url("/")}>首页</a>
-          <a href={url("/moments/")}>说说</a>
-          <a href={url("/life/notebooks/")}>笔记</a>
+          <a href={url("/")}>{i18n(I18nKey.home)}</a>
+          <a href={url("/moments/")}>{i18n(I18nKey.adminMomentsShort)}</a>
+          <a href={url("/life/notebooks/")}>{i18n(I18nKey.adminNotebooksShort)}</a>
         </div>
       </div>
 
@@ -286,60 +289,71 @@ const isAdminEnabled =
       <main class="login-right">
         <div class="login-form-wrap">
           <div class="login-header">
-            <h1>Welcome back!</h1>
-            <p>输入密码以进入后台</p>
+            <h1>{i18n(I18nKey.adminLoginHeading)}</h1>
+            <p>{i18n(I18nKey.adminLoginSubtitle)}</p>
           </div>
           <div class="form-group">
-            <label class="form-label" for="login-pwd">密码</label>
+            <label class="form-label" for="login-pwd">{i18n(I18nKey.adminPasswordLabel)}</label>
             <input type="password" class="form-input" id="login-pwd" placeholder="••••••••" autocomplete="off" />
           </div>
-          <button type="button" class="login-submit" onclick="doLogin()">进入后台</button>
+          <button type="button" class="login-submit" onclick="doLogin()">{i18n(I18nKey.adminLoginSubmit)}</button>
           <div class="login-error" id="login-error" role="alert" aria-live="assertive" aria-atomic="true"></div>
-          <a href={url("/")} class="login-back">← 返回首页</a>
+          <a href={url("/")} class="login-back">← {i18n(I18nKey.adminBackHome)}</a>
         </div>
       </main>
     </div>
 
     <!-- ===== 后台主页 ===== -->
     <div id="admin-main" class="hidden">
-      <nav class="navbar" aria-label="后台导航">
+      <nav class="navbar" aria-label={i18n(I18nKey.adminNavLabel)}>
         <div class="navbar-inner">
           <div class="navbar-left">
             <span class="dot" aria-hidden="true"></span>
-            <h1>后台管理</h1>
+            <h1>{adminTitle}</h1>
           </div>
           <div class="nav-right">
             <a href={url("/")} class="back-link">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><polyline points="12 19 5 12 12 5"/></svg>
-              <span>首页</span>
+              <span>{i18n(I18nKey.home)}</span>
             </a>
-            <button type="button" class="logout-btn" onclick="doLogout()">退出</button>
+            <button type="button" class="logout-btn" onclick="doLogout()">{i18n(I18nKey.adminLogout)}</button>
           </div>
         </div>
       </nav>
       <main class="container">
         <div class="admin-welcome">
-          <h2><span aria-hidden="true">👋</span> 欢迎回来</h2>
-          <p>选择要管理的功能</p>
+          <h2><span aria-hidden="true">👋</span> {i18n(I18nKey.adminWelcomeTitle)}</h2>
+          <p>{i18n(I18nKey.adminWelcomeSubtitle)}</p>
         </div>
         <div class="admin-grid">
           <a href={url("/admin/moments/")} class="admin-card">
             <div class="admin-card-icon" aria-hidden="true">✍️</div>
-            <div class="admin-card-title">说说管理</div>
-            <div class="admin-card-desc">发布、编辑、删除说说</div>
+            <div class="admin-card-title">{i18n(I18nKey.adminMomentsTitle)}</div>
+            <div class="admin-card-desc">{i18n(I18nKey.adminMomentsDesc)}</div>
           </a>
           <a href={url("/admin/notebooks/")} class="admin-card">
             <div class="admin-card-icon" aria-hidden="true">📓</div>
-            <div class="admin-card-title">笔记管理</div>
-            <div class="admin-card-desc">管理笔记本和笔记</div>
+            <div class="admin-card-title">{i18n(I18nKey.adminNotebooksTitle)}</div>
+            <div class="admin-card-desc">{i18n(I18nKey.adminNotebooksDesc)}</div>
           </a>
         </div>
       </main>
     </div>
 
-    <script is:inline slot="after" data-hash={externalMomentsConfig.adminPasswordHash || ""}>
+    <script
+      is:inline
+      slot="after"
+      data-hash={externalMomentsConfig.adminPasswordHash || ""}
+      data-err-empty={i18n(I18nKey.adminErrEmptyPassword)}
+      data-err-no-hash={i18n(I18nKey.adminErrNoHash)}
+      data-err-wrong={i18n(I18nKey.adminErrWrongPassword)}
+    >
       // ===== 工具 =====
-      var passwordHash = document.currentScript.getAttribute("data-hash") || "";
+      var scriptEl = document.currentScript;
+      var passwordHash = scriptEl.getAttribute("data-hash") || "";
+      var errEmptyPassword = scriptEl.getAttribute("data-err-empty") || "请输入密码";
+      var errNoHash = scriptEl.getAttribute("data-err-no-hash") || "未配置密码哈希";
+      var errWrongPassword = scriptEl.getAttribute("data-err-wrong") || "密码错误";
       function $(id) { return document.getElementById(id); }
       async function sha256(str) {
         var buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(str));
@@ -381,8 +395,8 @@ const isAdminEnabled =
       // ===== 登录 =====
       async function doLogin() {
         var input = $("login-pwd").value;
-        if (!input) { $("login-error").textContent = "请输入密码"; return; }
-        if (!passwordHash) { $("login-error").textContent = "未配置密码哈希"; return; }
+        if (!input) { $("login-error").textContent = errEmptyPassword; return; }
+        if (!passwordHash) { $("login-error").textContent = errNoHash; return; }
         var hash = await sha256(input);
         if (hash === passwordHash) {
           $("login-error").textContent = "";
@@ -393,7 +407,7 @@ const isAdminEnabled =
           $("admin-main").classList.remove("hidden");
           $("admin-main").style.display = "";
         } else {
-          $("login-error").textContent = "密码错误";
+          $("login-error").textContent = errWrongPassword;
           $("login-pwd").value = "";
           $("login-pwd").focus();
         }
